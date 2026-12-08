@@ -4,6 +4,7 @@ package com.couchsubs.mobile.poetv
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -271,5 +272,69 @@ class PoeTvCoreTest {
             val box = PriceBox.place(tt.box, c.getInt("width"), c.getInt("height"), 3)
             assertTrue(name, box[2] <= 1.0 && box[0] >= 0.0)
         }
+    }
+
+    /**
+     * Gợi ý giữ/bán PoE2 1.0 theo giá 0.5.0 (Plan): so với bản tham chiếu Python (cùng quy tắc, cùng dữ liệu
+     * poe_tv/data/poe2/ke-hoach-0.5.0.json); ngày theo đồng hồ (ngày 1 = 12/12 từ 02:00 giờ VN); ô đồ bán theo lô.
+     */
+    @Test fun planAdviceMatchesPython() {
+        val plan = data("poe2").plan
+        assertNotNull(plan)
+        plan!!
+        assertTrue(plan.entries.size >= 470)
+        assertEquals(null, data("poe1").plan)
+        val cases = listOf(
+            Triple("Omen of Whittling", 1, listOf("Ngày 1/21: BÁN, mua lại sau", "0.5.0: -52% tới 14/12")),
+            Triple("Omen of Whittling", 3, listOf("Ngày 3/21: MUA, giữ 18 ngày", "0.5.0: bán 1/1 +190%")),
+            Triple("Omen of Whittling", 8, listOf("Ngày 8/21: GIỮ 13 ngày", "0.5.0: bán 1/1 +112%")),
+            Triple("Omen of Whittling", 20, listOf("Ngày 20/21: ĐI NGANG", "0.5.0: tới 1/1 +4%")),
+            Triple("Omen of Whittling", 21, listOf("Ngày 21/21: hết kế hoạch")),
+            Triple("Omen of Light", 1, listOf("Ngày 1/21: MUA, giữ 20 ngày", "0.5.0: bán 1/1 +255%")),
+            Triple("Omen of Light", 8, listOf("Ngày 8/21: GIỮ 13 ngày", "0.5.0: bán 1/1 +65%")),
+            Triple("Vorana's Siege", 2, listOf("Ngày 2/21: GIỮ 3 ngày", "0.5.0: bán 16/12 +61%")),
+            Triple("Vorana's Siege", 3, listOf("Ngày 3/21: BÁN NGAY", "0.5.0: -53% tới 1/1")),
+            Triple("Vorana's Siege", 12, listOf("Ngày 12/21: ĐI NGANG", "0.5.0: tới 1/1 -28%")),
+            Triple("Chaos Orb", 1, listOf("Ngày 1/21: BÁN, mua lại sau", "0.5.0: -61% tới 13/12")),
+            Triple("Chaos Orb", 2, listOf("Ngày 2/21: MUA, giữ 19 ngày", "0.5.0: bán 1/1 +605%")),
+            Triple("Uncut Skill Gem (Level 20)", 3, listOf("Ngày 3/21: GIỮ 4 ngày", "0.5.0: bán 18/12 +58%")),
+            Triple("Uncut Skill Gem (Level 20)", 8, listOf("Ngày 8/21: ĐI NGANG", "0.5.0: tới 1/1 -12%")),
+            Triple("The Runebinder's Alloy", 8, listOf("Ngày 8/21: BÁN NGAY", "0.5.0: -98% tới 1/1")),
+            Triple("Exalted Orb", 1, listOf("Ngày 1/21: BÁN NGAY", "0.5.0: -78% tới 1/1")),
+            Triple("Aldur's Legacy", 1, listOf("Ngày 1/21: GIỮ 20 ngày", "0.5.0: bán 1/1 +360%")),
+            Triple("Ancient Collarbone", 12, listOf("Ngày 12/21: BÁN NGAY", "0.5.0: -85% tới 1/1")),
+            Triple("Rune of Acrobatics", 5, listOf("Ngày 5/21: 0.5.0 ít giao dịch")),
+            Triple("Hinekora's Lock", 21, listOf("Ngày 21/21: hết kế hoạch"))
+        )
+        for ((name, day, lines) in cases) {
+            val e = plan.entries[Plan.key(name)]
+            assertNotNull(name, e)
+            assertEquals("$name ngày $day", lines, plan.advice(e!!, day))
+        }
+        // mọi món, mọi ngày: không lỗi, mỗi dòng vừa ô giá
+        for (e in plan.entries.values) for (d in 1..Plan.LAST_DAY) for (l in plan.advice(e, d))
+            assertTrue("${e.name} ngày $d: $l", l.length <= PriceBox.MAX_CHARS)
+        // ngày theo đồng hồ: trước 02:00 12/12 giờ VN chưa bật; hết ngày 21 (1/1) thì tắt
+        assertEquals(0, Plan.day(Plan.START_MS - 60_000))
+        assertEquals(1, Plan.day(Plan.START_MS))
+        assertEquals(21, Plan.day(Plan.START_MS + 20 * 86_400_000L + 3_600_000L))
+        assertFalse(Plan.active(Plan.day(Plan.START_MS - 1)))
+        assertTrue(Plan.active(Plan.day(Plan.START_MS + 20 * 86_400_000L)))
+        assertFalse(Plan.active(Plan.day(Plan.START_MS + 21 * 86_400_000L)))
+        assertEquals("12/12", Plan.date(1))
+        assertEquals("1/1", Plan.date(21))
+        // uncut gem: tooltip "Uncut Skill Gem" có dòng Level 20; không đọc được level thì không có gợi ý
+        val uncut = Item().apply { rarity = "Other"; name = "Uncut Skill Gem"; base = "Uncut Skill Gem"; props["level"] = mutableListOf(20.0) }
+        assertEquals("Uncut Skill Gem (Level 20)", plan.find(uncut)?.name)
+        assertEquals("uncut-skill-gem-20", plan.find(uncut)?.tradeTag)
+        assertEquals(null, plan.find(Item().apply { rarity = "Other"; name = "Uncut Skill Gem"; base = "Uncut Skill Gem" }))
+        assertEquals("Omen of Light", plan.find(Item().apply { rarity = "Other"; name = "Omen of Light"; base = "Omen of Light" })?.name)
+        assertEquals("omen-of-light", plan.entries[Plan.key("Omen of Light")]?.tradeTag)
+        // ô đồ bán theo lô
+        assertEquals(listOf("Omen of Light", "Rẻ nhất: 5 div/món", "Hoặc: 640 ex/món", "58 người bán online"),
+            PriceBox.bulkLines("Omen of Light", mapOf("divine" to 5.0, "exalted" to 640.0), 58, false, "poe2"))
+        assertEquals(listOf("Chaos Orb", "Rẻ nhất: 0.25 ex/món", "3 người bán (cả offline)"),
+            PriceBox.bulkLines("Chaos Orb", mapOf("divine" to 0.0004, "exalted" to 0.25), 3, true, "poe2"))
+        assertEquals(listOf("X", "Sàn trao đổi: không ai bán"), PriceBox.bulkLines("X", emptyMap(), 0, true, "poe2"))
     }
 }

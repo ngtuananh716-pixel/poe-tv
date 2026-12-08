@@ -38,6 +38,8 @@ class PoeData(json: String) {
     private val gemKeys: Array<String>
     private val otherKeys: Array<String>
     private val matcherKeys: Array<String>
+    /** Gợi ý giữ/bán PoE2 1.0 theo giá 0.5.0 (chỉ có trong poe2.json). */
+    val plan: Plan.Table?
 
     init {
         val o = JSONObject(json)
@@ -49,6 +51,7 @@ class PoeData(json: String) {
         }
         rows(o, "gems") { gems[it.getString(0)] = it.getString(1) }
         rows(o, "others") { others[it.getString(0)] = Other(it.getString(1), it.getString(2)) }
+        plan = Plan.parse(o.optJSONObject("plan"))
         val keys = ArrayList<String>()
         rows(o, "mods") { row ->
             val opts = row.getJSONArray(1)

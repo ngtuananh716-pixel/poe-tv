@@ -21,6 +21,8 @@ import java.util.concurrent.Executors
  *
  * Luồng: [offer] chạy trên luồng giải mã hình (phải nhanh): theo dõi vùng tooltip đang hiện giá, hoặc chép khung hình
  * để luồng nền tìm tooltip. Đồ dưới đất, đồ bán theo lô và đồ chưa giám định được bỏ qua như bản laptop.
+ * Riêng PoE2 từ 12/12/2026 đến 01/01/2027 (Plan): đồ bán theo lô có trong bảng giá 0.5.0 hiện giá sàn trao đổi kèm
+ * gợi ý giữ/bán; lineage gem có trong bảng thì ô giá thêm 2 dòng gợi ý.
  */
 object PoeTv {
     private const val TAG = "PoeTv"
@@ -339,7 +341,11 @@ object PoeTv {
             val sig = bytesSig(px.nv21, W, inner)
             val skip = if (TooltipFinder.unidentified(tt)) "chưa giám định" else null
             val item = if (skip != null) null else Parse.parse(tt.header, tt.lines, data)
-            val skipWhy = skip ?: if (item?.rarity == "Other") "đồ bán theo lô" else null
+            // gợi ý giữ/bán PoE2 1.0 (ngày 1–21 theo đồng hồ điện thoại) cho món có trong bảng giá 0.5.0
+            val planDay = Plan.day(System.currentTimeMillis())
+            val planTable = if (j.game == "poe2" && Plan.active(planDay)) data.plan else null
+            val planEntry = if (item != null && (item.rarity == "Other" || item.rarity == "Gem")) planTable?.find(item) else null
+            val skipWhy = skip ?: if (item?.rarity == "Other" && planEntry == null) "đồ bán theo lô" else null
             if (skipWhy != null) {
                 // theo dõi im lặng vùng này (không hiện ô): khỏi đọc lại liên tục khi món vẫn đang mở
                 synchronized(lock) {
@@ -349,6 +355,11 @@ object PoeTv {
                 return
             }
             item!!
+            if (item.rarity == "Other") {
+                runBulk(tt, inner, sig, W, H, planTable!!, planEntry!!, planDay, trade, j, t0)
+                return
+            }
+            val planLines = if (planEntry != null) planTable!!.advice(planEntry, planDay) else emptyList()
             if (item.foulborn) px.color?.let { rgb -> Parse.addMutated(item, TooltipFinder.pinkRows(tt, rgb, W, H), data) }
             val (q, notes0) = Query.build(item, "securable", j.game, j.strict, j.byBase, j.allLines)
             var notes: List<String> = notes0
@@ -403,7 +414,8 @@ object PoeTv {
                 } catch (e: Exception) {
                     Log.w(TAG, "pick", e)       // bảng chọn dòng lỗi không được làm hỏng ô giá trên TV
                 }
-                PriceBox.priceLines(title, res.total, res.listings, notes, Query.labels(q, item), rates, j.game).also { l ->
+                PriceBox.priceLines(title, res.total, res.listings, notes, Query.labels(q, item), rates, j.game)
+                    .apply { addAll(planLines) }.also { l ->
                     // đã đổi chế độ lọc / game trong lúc tra: giá này của chế độ cũ, không nhớ
                     synchronized(lock) {
                         val st = _status.value
@@ -436,6 +448,53 @@ object PoeTv {
                 gap = if (uiClosed) UI_IDLE_GAP_MS else DETECT_GAP_MS
             }
         }
+    }
+
+    /**
+     * Đồ bán theo lô có trong bảng giá 0.5.0 (Plan): giá rẻ nhất trên sàn trao đổi (1 lần gọi, Trade nhớ 10 phút) kèm
+     * 2 dòng gợi ý giữ/bán. Món không có mã sàn thì chỉ hiện gợi ý. Chạy trên luồng nền, trong khối try của [run].
+     */
+    private fun runBulk(tt: Tooltip, inner: IntArray, sig: BooleanArray, W: Int, H: Int, table: Plan.Table,
+                        e: Plan.Entry, day: Int, trade: Trade, j: Job, t0: Long) {
+        val key = PriceBox.key(tt)
+        val title = PriceBox.head(e.name, j.game)
+        val s = Shown(tt.box, inner, sig, key, false, j.game, W, H)
+        synchronized(lock) {
+            if (j.stale) return
+            shown = s
+            changedFrames = 0
+            val cached = recent[key]
+            if (cached != null && SystemClock.elapsedRealtime() - cached.first < RECENT_MS) {
+                s.text = cached.second
+                note("${e.name} → ${cached.second.drop(1).joinToString(" · ")} (đã tra)")
+                return
+            }
+            s.text = listOf(title, "Đang tra giá…")
+        }
+        note("${e.name} → đang tra giá…")
+        val advice = table.advice(e, day)
+        val tag = e.tradeTag
+        val lines: List<String> = try {
+            val head = if (tag == null) listOf(title)
+            else trade.exchangeBulk(tag).let { b -> PriceBox.bulkLines(title, b.best, b.sellers, b.offline, j.game) }
+            (head + advice).also { l ->
+                synchronized(lock) { if (j.game == _status.value.game) recent[key] = SystemClock.elapsedRealtime() to l }
+            }
+        } catch (ex: Trade.RateLimited) {
+            listOf(title, "Trade API bận, chờ ${ex.waitSeconds.toInt() + 1} giây") + advice
+        } catch (ex: Exception) {
+            Log.w(TAG, "bulk", ex)
+            listOf(title, "Lỗi tra giá") + advice
+        }
+        synchronized(lock) {
+            if (!j.stale && shown === s && j.game == _status.value.game) {
+                s.text = lines
+                flush(s)
+            }
+        }
+        val secs = (SystemClock.elapsedRealtime() - t0) / 1000.0
+        note("${e.name} → ${lines.drop(1).joinToString(" · ")} (${"%.1f".format(secs)} giây)")
+        _status.value = _status.value.copy(last = lines.joinToString(" · "))
     }
 
     // ---------------- bản đồ chữ vùng tooltip ----------------

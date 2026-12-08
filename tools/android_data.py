@@ -1,7 +1,7 @@
 """Đóng gói dữ liệu món đồ/mod cho bản Android: đọc data/ (như poe_tv.data.load) rồi ghi một file JSON gọn mỗi game,
 đã giải sẵn bước chọn mod local/global (_resolve của APT) cho từng loại món, chỉ giữ các trường bản Android cần.
 Chạy: cd poe_tv && PYTHONPATH=. python ../tools/android_data.py <thư mục ra>"""
-import json, sys
+import json, re, sys
 from pathlib import Path
 from poe_tv import data
 from poe_tv.data import template_key, _resolve
@@ -66,9 +66,22 @@ def main(out_dir):
             "others": [[k, v[0], v[1]] for k, v in D.others.items()],
             "mods": mods,
         }
+        plan_file = data.DATA_DIR / game / "ke-hoach-0.5.0.json"
+        if game != "poe1" and plan_file.exists():
+            # gợi ý giữ/bán tuần đầu PoE2 1.0 theo giá mùa 0.5.0 (Plan.kt). Khóa giữ cả chữ số ("Uncut Skill Gem
+            # (Level 20)" khác Level 19), kèm mã sàn trao đổi của đúng món đó (D.trade_tags gộp các level làm một).
+            tags = {}
+            for line in open(data.DATA_DIR / game / "items.ndjson", encoding="utf-8"):
+                o = json.loads(line)
+                if o.get("name") and o.get("tradeTag"):
+                    tags.setdefault(o["name"], o["tradeTag"])
+            pl = json.loads(plan_file.read_text(encoding="utf-8"))
+            doc["plan"] = {"ngay": pl["ngay"], "mon": [[re.sub(r"[^a-z0-9]", "", n.lower()), n, v[0], v[1], tags.get(n)]
+                                                       for n, v in pl["mon"].items()]}
         p = out / f"{game}.json"
         p.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-        print(game, p.stat().st_size, "byte;", {k: len(v) for k, v in doc.items() if isinstance(v, list)})
+        print(game, p.stat().st_size, "byte;", {k: len(v) for k, v in doc.items() if isinstance(v, list)},
+              "plan:", len(doc["plan"]["mon"]) if "plan" in doc else 0)
 
 
 if __name__ == "__main__":

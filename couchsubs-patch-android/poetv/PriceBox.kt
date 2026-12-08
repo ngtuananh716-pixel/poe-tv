@@ -128,6 +128,30 @@ object PriceBox {
         return lines
     }
 
+    /**
+     * Ô cho đồ bán theo lô (như bulk_lines của bản Python): giá mỗi món rẻ nhất trên sàn trao đổi, tiền lớn trước khi
+     * món đáng từ 1 tiền lớn trở lên; số người bán. Dùng cho gợi ý giữ/bán PoE2 1.0 (Plan).
+     */
+    fun bulkLines(title: String, best: Map<String, Double>, sellers: Int, offline: Boolean, game: String): MutableList<String> {
+        val lines = mutableListOf(title)
+        if (best.isEmpty()) {
+            lines.add("Sàn trao đổi: không ai bán")
+            return lines
+        }
+        val (small, big) = MAIN_CURRENCY_SHORT[game] ?: MAIN_CURRENCY_SHORT.getValue("poe1")
+        val order = if ((best[big.first] ?: 0.0) >= 1.0) listOf(big, small) else listOf(small, big)
+        var first = true
+        for ((cur, short) in order) {
+            val v = best[cur] ?: continue
+            if (fmtEach(v) == "0") continue            // món rẻ: bỏ dòng "0 div/món"
+            lines.add("${if (first) "Rẻ nhất" else "Hoặc"}: ${fmtEach(v)} $short/món")
+            first = false
+        }
+        if (first) best.entries.first().let { (cur, v) -> lines.add("Rẻ nhất: ${fmtEach(v)} ${CURRENCY[cur] ?: cur}/món") }
+        lines.add("$sellers người bán" + if (offline) " (cả offline)" else " online")
+        return lines
+    }
+
     fun noteLines(notes: List<String>): List<String> {
         val out = ArrayList<String>()
         for (n in notes) {

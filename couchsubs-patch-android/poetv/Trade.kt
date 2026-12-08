@@ -30,7 +30,7 @@ class Trade(val game: String, private val http: OkHttpClient = DEFAULT_CLIENT) {
     private val sent = HashMap<String, ArrayDeque<Double>>()
     private val blockedUntil = HashMap<String, Double>()
     private val cache = HashMap<String, Pair<Double, Result>>()
-    private val xcache = HashMap<String, Pair<Double, Map<String, Double>>>()
+    private val xcache = HashMap<String, Pair<Double, Pair<Map<String, Double>, Int>>>()
     private var ratesAt = 0.0
     private var ratesVal: Map<String, Double>? = null
 
@@ -144,7 +144,21 @@ class Trade(val game: String, private val http: OkHttpClient = DEFAULT_CLIENT) {
      * Sàn trao đổi (như exchange của bản Python): giá rẻ nhất mỗi món [tag], tính bằng từng loại tiền chính của game
      * (PoE1 chaos/divine, PoE2 exalted/divine). 1 lần gọi là có giá, không cần bước fetch.
      */
-    fun exchangeBest(tag: String, status: String = "online"): Map<String, Double> {
+    fun exchangeBest(tag: String, status: String = "online"): Map<String, Double> = exchangeOffers(tag, status).first
+
+    /** Đồ bán theo lô trên sàn trao đổi: giá rẻ nhất mỗi loại tiền, số người bán, có phải tính cả người offline. */
+    class Bulk(val best: Map<String, Double>, val sellers: Int, val offline: Boolean)
+
+    /** Như exchange_any của bản Python: không ai online bán thì tính cả người offline. */
+    fun exchangeBulk(tag: String): Bulk {
+        val on = exchangeOffers(tag, "online")
+        if (on.first.isNotEmpty()) return Bulk(on.first, on.second, false)
+        val any = exchangeOffers(tag, "any")
+        return Bulk(any.first, any.second, true)
+    }
+
+    /** (giá rẻ nhất mỗi loại tiền, số lời rao hợp lệ), nhớ [CACHE_TTL] giây. */
+    private fun exchangeOffers(tag: String, status: String): Pair<Map<String, Double>, Int> {
         val lg = pickLeague()
         val have = JSONArray()
         for (c in MAIN_CURRENCY.getValue(game)) if (c != tag) have.put(c)          // không đổi divine lấy chính divine
@@ -156,6 +170,7 @@ class Trade(val game: String, private val http: OkHttpClient = DEFAULT_CLIENT) {
         synchronized(this) { xcache[key]?.let { (at, r) -> if (now() - at < CACHE_TTL) return r } }
         val res = call("exchange", post(path("exchange", lg), body))
         val best = HashMap<String, Double>()
+        var n = 0
         val result = res.optJSONObject("result")
         if (result != null) for (k in result.keys()) {
             val offers = result.optJSONObject(k)?.optJSONObject("listing")?.optJSONArray("offers") ?: continue
@@ -167,11 +182,13 @@ class Trade(val game: String, private val http: OkHttpClient = DEFAULT_CLIENT) {
             val each = ex.optDouble("amount", Double.NaN) / itemAmount
             val cur = ex.optString("currency")
             if (each.isNaN() || cur.isEmpty()) continue
+            n++
             val was = best[cur]
             if (was == null || each < was) best[cur] = each
         }
-        synchronized(this) { xcache[key] = now() to best }
-        return best
+        val out = best to n
+        synchronized(this) { xcache[key] = now() to out }
+        return out
     }
 
     /** Như [exchangeBest]; không ai online bán thì tính cả người offline. */
