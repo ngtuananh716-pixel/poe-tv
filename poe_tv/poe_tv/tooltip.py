@@ -49,6 +49,9 @@ UI_STRIP = 0.70        # chỉ đọc phần màn hình từ 70% chiều cao tr�
 UI_WEAK = re.compile(r"PICKUP|DROP|TRIBUTE|RITUALS|CANCEL|DEFER|REROLL")
 UI_TITLE = re.compile(r"INVENTORY|STASH|FAVOURS")
 TITLE_STRIP = 0.30     # dải trên cùng để tìm nhãn tab
+# Nhãn danh sách trong thân tooltip gem PoE2 1.0: "Supportable Skills" (support gem), "Runeshape Combinations" (gem
+# Kalguur). Tên gem/currency nằm dưới các nhãn này không phải tiêu đề (12/12/2026: Runeforged Blades ra "Herald of Ash").
+LIST_LABEL = re.compile(r"SUPPORTABLESKILLS|RUNESHAPECOMBINATIONS")
 
 
 def _key(text: str) -> str:
@@ -72,6 +75,19 @@ def unidentified(tt: "Tooltip") -> bool:
     return any("UNIDENTIFIED" in re.sub(r"[^A-Z]", "", l.text.upper()) for l in tt.lines)
 
 
+def under_list_label(lines, l, W) -> bool:
+    """Dòng [l] nằm dưới nhãn danh sách (LIST_LABEL) trong cùng cột chữ, đi ngược lên không qua khoảng trống lớn."""
+    last_y0 = l.y0
+    for p in sorted((p for p in lines if p is not l and p.y0 < l.y0 and abs(p.cx - l.cx) < 0.045 * W),
+                    key=lambda p: -p.y0):
+        if last_y0 - p.y1 > 4.0 * l.h:
+            return False
+        if LIST_LABEL.search(_key(p.text)):
+            return True
+        last_y0 = p.y0
+    return False
+
+
 def find(img: np.ndarray, data: Data, fine: bool | None = False, fast: bool = True) -> Tooltip | None:
     """fine: True = luôn đọc kỹ, False = không, None = tự quyết theo loại món (needs_fine).
     fast: tìm chữ trên ảnh thu nhỏ rồi đọc trên ảnh gốc (ocr.read_fast)."""
@@ -84,12 +100,18 @@ def find(img: np.ndarray, data: Data, fine: bool | None = False, fast: bool = Tr
     #    hoặc đồ magic có tên chứa base. Khung chat, bảng đồ… cũng có tên món (link đồ trong chat) nên không lấy dòng
     #    đầu tiên tìm thấy, mà chấm điểm từng ứng viên theo cột chữ căn giữa bên dưới (tooltip thật có nhiều dòng).
     cands = []
+    single = set()          # id dòng tiêu đề của ứng viên gem/vật phẩm (tiêu đề chỉ 1 dòng)
     for i, l in enumerate(lines):
-        if data.find_base(l.text) or data.find_gem(l.text) or data.find_other(l.text):
+        if data.find_base(l.text):
             # khung chữ 2 dòng tên/loại có thể chạm nhau (khoảng cách 0) khi tìm chữ trên ảnh thu nhỏ
             above = [p for p in lines[:i] if p is not l and -0.5 * l.h < l.y0 - p.y1 < 2.0 * l.h
                      and p.y0 < l.y0 and abs(p.cx - l.cx) < 0.04 * W]
             cands.append([above[-1], l] if above else [l])
+        elif data.find_gem(l.text) or data.find_other(l.text):
+            # gem, currency: tiêu đề 1 dòng, không ghép dòng phía trên (dòng trên có thể là mục khác của cùng danh sách)
+            if not under_list_label(lines, l, W):
+                cands.append([l])
+                single.add(id(l))
         elif ":" not in l.text and data.find_base_in(l.text):      # dòng chat dạng "tên: lời nhắn" thì bỏ
             cands.append([l])
     if not cands:
@@ -111,15 +133,21 @@ def find(img: np.ndarray, data: Data, fine: bool | None = False, fast: bool = Tr
             last_y = max(last_y, l.y1)
         return picked
 
+    cols = [column(h) for h in cands]
+    # tên gem/currency nằm trong thân tooltip của một ứng viên khác phía trên (danh sách trong tooltip) thì bỏ
+    inside = {id(l) for h, p in zip(cands, cols) for l in p}
     best = None
-    for header in cands:
-        picked = column(header)
+    for header, picked in zip(cands, cols):
+        if id(header[-1]) in single and id(header[-1]) in inside:
+            continue
         # chữ trong tooltip căn giữa nên tâm từng dòng gần như trùng tâm tiêu đề; chữ chat căn trái thì tâm lệch nhau
         cx0 = sum(h.cx for h in header) / len(header)
         centered = sum(1 for l in picked if abs(l.cx - cx0) < 0.015 * W)
         score = centered + (2 if len(header) == 2 else 0)
         if best is None or score > best[0]:
             best = (score, header, picked)
+    if best is None:
+        return None
     score, header, picked = best
     if score < 2:
         return None          # chỉ là chữ lẻ (chat, tên bảng…), không phải tooltip

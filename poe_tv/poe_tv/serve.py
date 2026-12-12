@@ -161,7 +161,8 @@ def estimate(listings, total, rates, game="poe1"):
         return f"{num(v)} {b_short if unit(v) == 'big' else s_short}"
 
     same = unit(lo) == unit(med) == unit(hi)
-    rng = f"{num(lo)}–{num(hi)}" if same else f"{full(lo)}–{full(hi)}"
+    # cùng đơn vị thì ghi đơn vị một lần ở cuối khoảng ("1–8 div"), khác đơn vị thì ghi từng đầu
+    rng = f"{num(lo)}–{full(hi)}" if same else f"{full(lo)}–{full(hi)}"
     return [f"≈ {full(med)} ({rng})"[:MAX_CHARS], f"Tin cậy: {rel}"], True
 
 

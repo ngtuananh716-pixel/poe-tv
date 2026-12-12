@@ -30,6 +30,11 @@ object TooltipFinder {
     val UI_WEAK = Regex("PICKUP|DROP|TRIBUTE|RITUALS|CANCEL|DEFER|REROLL")
     val UI_TITLE = Regex("INVENTORY|STASH|FAVOURS")
     const val TITLE_STRIP = 0.30
+    /**
+     * Nhãn danh sách trong thân tooltip gem PoE2 1.0: "Supportable Skills" (support gem), "Runeshape Combinations" (gem
+     * Kalguur). Tên gem/currency nằm dưới các nhãn này không phải tiêu đề (12/12/2026: Runeforged Blades ra "Herald of Ash").
+     */
+    val LIST_LABEL = Regex("SUPPORTABLESKILLS|RUNESHAPECOMBINATIONS")
 
     fun upperLetters(s: String): String {
         val sb = StringBuilder(s.length)
@@ -69,6 +74,18 @@ object TooltipFinder {
         return if (n % 2 == 1) s[n / 2] else (s[n / 2 - 1] + s[n / 2]) / 2
     }
 
+    /** Dòng [l] nằm dưới nhãn danh sách ([LIST_LABEL]) trong cùng cột chữ, đi ngược lên không qua khoảng trống lớn. */
+    fun underListLabel(lines: List<Line>, l: Line, W: Double): Boolean {
+        var lastY0 = l.y0
+        val above = lines.filter { p -> p !== l && p.y0 < l.y0 && Math.abs(p.cx - l.cx) < 0.045 * W }.sortedByDescending { it.y0 }
+        for (p in above) {
+            if (lastY0 - p.y1 > 4.0 * l.h) return false
+            if (LIST_LABEL.containsMatchIn(upperLetters(p.text))) return true
+            lastY0 = p.y0
+        }
+        return false
+    }
+
     /** [lines] đã xếp theo (y0, x0). Trả tooltip hoặc null; chưa đọc kỹ (bên gọi đọc lại vùng [Tooltip.box] nếu cần). */
     fun find(lines: List<Line>, width: Int, height: Int, data: PoeData): Tooltip? {
         if (lines.isEmpty()) return null
@@ -76,13 +93,20 @@ object TooltipFinder {
         val H = height.toDouble()
         // 1) Ứng viên tiêu đề: base/ngọc/vật phẩm (ghép dòng tên ngay phía trên nếu có) hoặc tên đồ magic chứa base.
         val cands = ArrayList<List<Line>>()
+        val single = HashSet<Line>()         // dòng tiêu đề của ứng viên gem/vật phẩm (tiêu đề chỉ 1 dòng); so theo đối tượng
         for ((i, l) in lines.withIndex()) {
-            if (data.findBase(l.text) != null || data.findGem(l.text) != null || data.findOther(l.text) != null) {
+            if (data.findBase(l.text) != null) {
                 val above = lines.subList(0, i).filter { p ->
                     p !== l && -0.5 * l.h < l.y0 - p.y1 && l.y0 - p.y1 < 2.0 * l.h && p.y0 < l.y0 &&
                         Math.abs(p.cx - l.cx) < 0.04 * W
                 }
                 cands.add(if (above.isNotEmpty()) listOf(above.last(), l) else listOf(l))
+            } else if (data.findGem(l.text) != null || data.findOther(l.text) != null) {
+                // gem, currency: tiêu đề 1 dòng, không ghép dòng phía trên (dòng trên có thể là mục khác của cùng danh sách)
+                if (!underListLabel(lines, l, W)) {
+                    cands.add(listOf(l))
+                    single.add(l)
+                }
             } else if (':' !in l.text && data.findBaseIn(l.text) != null) {
                 cands.add(listOf(l))          // dòng chat "tên: lời nhắn" thì bỏ
             }
@@ -108,8 +132,12 @@ object TooltipFinder {
         var bestScore = -1
         var bestHeader: List<Line> = emptyList()
         var bestPicked: List<Line> = emptyList()
-        for (header in cands) {
-            val picked = column(header)
+        val cols = cands.map { column(it) }
+        // tên gem/currency nằm trong thân tooltip của một ứng viên khác phía trên (danh sách trong tooltip) thì bỏ
+        val inside = java.util.Collections.newSetFromMap(java.util.IdentityHashMap<Line, Boolean>())
+        for (p in cols) inside.addAll(p)
+        for ((header, picked) in cands.zip(cols)) {
+            if (header.last() in single && header.last() in inside) continue
             val cx0 = header.sumOf { it.cx } / header.size
             val centered = picked.count { Math.abs(it.cx - cx0) < 0.015 * W }
             val score = centered + if (header.size == 2) 2 else 0

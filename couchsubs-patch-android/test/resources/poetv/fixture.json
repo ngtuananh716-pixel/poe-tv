@@ -10323,6 +10323,431 @@
      }
     ]
    }
+  },
+  {
+   "name": "poe2_runeforged_blades",
+   "game": "poe2",
+   "width": 1920,
+   "height": 1080,
+   "marks": [
+    "Price Check"
+   ],
+   "weak": false,
+   "titles": [],
+   "lines": [
+    {
+     "text": "Runeforged Blades",
+     "x0": 841.0,
+     "y0": 150.0,
+     "x1": 1079.0,
+     "y1": 180.0
+    },
+    {
+     "text": "Support",
+     "x0": 911.0,
+     "y0": 210.0,
+     "x1": 1009.0,
+     "y1": 240.0
+    },
+    {
+     "text": "Level: 1",
+     "x0": 904.0,
+     "y0": 246.0,
+     "x1": 1016.0,
+     "y1": 276.0
+    },
+    {
+     "text": "Supports Attacks, causing them to fire runic blades.",
+     "x0": 596.0,
+     "y0": 302.0,
+     "x1": 1324.0,
+     "y1": 332.0
+    },
+    {
+     "text": "Supportable Skills",
+     "x0": 834.0,
+     "y0": 498.0,
+     "x1": 1086.0,
+     "y1": 528.0
+    },
+    {
+     "text": "Cyclone",
+     "x0": 911.0,
+     "y0": 534.0,
+     "x1": 1009.0,
+     "y1": 564.0
+    },
+    {
+     "text": "Herald of Ash",
+     "x0": 869.0,
+     "y0": 570.0,
+     "x1": 1051.0,
+     "y1": 600.0
+    },
+    {
+     "text": "Whirling Slash",
+     "x0": 862.0,
+     "y0": 606.0,
+     "x1": 1058.0,
+     "y1": 636.0
+    },
+    {
+     "text": "Shield Charge",
+     "x0": 869.0,
+     "y0": 642.0,
+     "x1": 1051.0,
+     "y1": 672.0
+    },
+    {
+     "text": "Rolling Slam",
+     "x0": 876.0,
+     "y0": 678.0,
+     "x1": 1044.0,
+     "y1": 708.0
+    },
+    {
+     "text": "Price Check",
+     "x0": 223.0,
+     "y0": 1030.0,
+     "x1": 377.0,
+     "y1": 1060.0
+    }
+   ],
+   "expect": {
+    "box": [
+     557,
+     139,
+     1362,
+     342
+    ],
+    "header": [
+     "Runeforged Blades"
+    ],
+    "rarity": "Gem",
+    "name": "Runeforged Blades",
+    "base": "Runeforged Blades",
+    "category": null,
+    "title": "Runeforged Blades",
+    "mods": [],
+    "props": {
+     "level": [
+      1.0
+     ]
+    },
+    "query": {
+     "query": {
+      "status": {
+       "option": "securable"
+      },
+      "filters": {
+       "misc_filters": {
+        "filters": {
+         "gem_level": {
+          "min": 1
+         }
+        }
+       }
+      },
+      "stats": [
+       {
+        "type": "and",
+        "filters": []
+       }
+      ],
+      "type": "Runeforged Blades"
+     },
+     "sort": {
+      "price": "asc"
+     }
+    },
+    "notes": [],
+    "labels": {
+     "req": [
+      "Cấp ≥ 1"
+     ],
+     "count": [],
+     "need": 0,
+     "of": 0
+    },
+    "filter_lines": [
+     "Lọc:",
+     "• Cấp ≥ 1"
+    ],
+    "query_all": {
+     "query": {
+      "status": {
+       "option": "securable"
+      },
+      "filters": {
+       "misc_filters": {
+        "filters": {
+         "gem_level": {
+          "min": 1
+         }
+        }
+       }
+      },
+      "stats": [
+       {
+        "type": "and",
+        "filters": []
+       }
+      ],
+      "type": "Runeforged Blades"
+     },
+     "sort": {
+      "price": "asc"
+     }
+    },
+    "labels_all": {
+     "req": [
+      "Cấp ≥ 1"
+     ],
+     "count": [],
+     "need": 0,
+     "of": 0
+    },
+    "filter_lines_all": [
+     "Lọc:",
+     "• Cấp ≥ 1"
+    ],
+    "query_strict_base": {
+     "query": {
+      "status": {
+       "option": "securable"
+      },
+      "filters": {
+       "misc_filters": {
+        "filters": {
+         "gem_level": {
+          "min": 1
+         }
+        }
+       }
+      },
+      "stats": [
+       {
+        "type": "and",
+        "filters": []
+       }
+      ],
+      "type": "Runeforged Blades"
+     },
+     "sort": {
+      "price": "asc"
+     }
+    },
+    "picks": []
+   }
+  },
+  {
+   "name": "poe2_remnants_of_kalguur",
+   "game": "poe2",
+   "width": 1920,
+   "height": 1080,
+   "marks": [
+    "Price Check"
+   ],
+   "weak": false,
+   "titles": [],
+   "lines": [
+    {
+     "text": "Remnants of Kalguur",
+     "x0": 827.0,
+     "y0": 150.0,
+     "x1": 1093.0,
+     "y1": 180.0
+    },
+    {
+     "text": "Buff, Persistent, Remnant",
+     "x0": 785.0,
+     "y0": 210.0,
+     "x1": 1135.0,
+     "y1": 240.0
+    },
+    {
+     "text": "Level: 13",
+     "x0": 897.0,
+     "y0": 246.0,
+     "x1": 1023.0,
+     "y1": 276.0
+    },
+    {
+     "text": "Reservation: 30 Spirit",
+     "x0": 806.0,
+     "y0": 282.0,
+     "x1": 1114.0,
+     "y1": 312.0
+    },
+    {
+     "text": "Runeshape Combinations",
+     "x0": 806.0,
+     "y0": 478.0,
+     "x1": 1114.0,
+     "y1": 508.0
+    },
+    {
+     "text": "Mirror of Kalandra",
+     "x0": 834.0,
+     "y0": 514.0,
+     "x1": 1086.0,
+     "y1": 544.0
+    },
+    {
+     "text": "Perfect Chaos Orb x3",
+     "x0": 820.0,
+     "y0": 550.0,
+     "x1": 1100.0,
+     "y1": 580.0
+    },
+    {
+     "text": "Divine Orb",
+     "x0": 890.0,
+     "y0": 586.0,
+     "x1": 1030.0,
+     "y1": 616.0
+    },
+    {
+     "text": "Orb of Annulment",
+     "x0": 848.0,
+     "y0": 622.0,
+     "x1": 1072.0,
+     "y1": 652.0
+    },
+    {
+     "text": "Price Check",
+     "x0": 223.0,
+     "y0": 1030.0,
+     "x1": 377.0,
+     "y1": 1060.0
+    }
+   ],
+   "expect": {
+    "box": [
+     746,
+     139,
+     1173,
+     322
+    ],
+    "header": [
+     "Remnants of Kalguur"
+    ],
+    "rarity": "Gem",
+    "name": "Remnants of Kalguur",
+    "base": "Remnants of Kalguur",
+    "category": null,
+    "title": "Remnants of Kalguur",
+    "mods": [],
+    "props": {
+     "level": [
+      13.0
+     ]
+    },
+    "query": {
+     "query": {
+      "status": {
+       "option": "securable"
+      },
+      "filters": {
+       "misc_filters": {
+        "filters": {
+         "gem_level": {
+          "min": 13
+         }
+        }
+       }
+      },
+      "stats": [
+       {
+        "type": "and",
+        "filters": []
+       }
+      ],
+      "type": "Remnants of Kalguur"
+     },
+     "sort": {
+      "price": "asc"
+     }
+    },
+    "notes": [],
+    "labels": {
+     "req": [
+      "Cấp ≥ 13"
+     ],
+     "count": [],
+     "need": 0,
+     "of": 0
+    },
+    "filter_lines": [
+     "Lọc:",
+     "• Cấp ≥ 13"
+    ],
+    "query_all": {
+     "query": {
+      "status": {
+       "option": "securable"
+      },
+      "filters": {
+       "misc_filters": {
+        "filters": {
+         "gem_level": {
+          "min": 13
+         }
+        }
+       }
+      },
+      "stats": [
+       {
+        "type": "and",
+        "filters": []
+       }
+      ],
+      "type": "Remnants of Kalguur"
+     },
+     "sort": {
+      "price": "asc"
+     }
+    },
+    "labels_all": {
+     "req": [
+      "Cấp ≥ 13"
+     ],
+     "count": [],
+     "need": 0,
+     "of": 0
+    },
+    "filter_lines_all": [
+     "Lọc:",
+     "• Cấp ≥ 13"
+    ],
+    "query_strict_base": {
+     "query": {
+      "status": {
+       "option": "securable"
+      },
+      "filters": {
+       "misc_filters": {
+        "filters": {
+         "gem_level": {
+          "min": 13
+         }
+        }
+       }
+      },
+      "stats": [
+       {
+        "type": "and",
+        "filters": []
+       }
+      ],
+      "type": "Remnants of Kalguur"
+     },
+     "sort": {
+      "price": "asc"
+     }
+    },
+    "picks": []
+   }
   }
  ],
  "parse_cases": [
@@ -15003,7 +15428,7 @@
    "lines": [
     "Utility Belt",
     "Min: 3 div",
-    "≈ 6 div (3–12)",
+    "≈ 6 div (3–12 div)",
     "Tin cậy: vừa",
     "185 món đang bán",
     "Lọc (đủ ≥2/3 dòng):",
@@ -15205,7 +15630,7 @@
    "lines": [
     "Ring",
     "Min: 12 c",
-    "≈ 12 c (12–13)",
+    "≈ 12 c (12–13 c)",
     "Tin cậy: vừa",
     "30 món đang bán"
    ]

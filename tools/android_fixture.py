@@ -45,25 +45,71 @@ def pick_cases(it, game):
 
 
 import re
+import os
 import sys as _sys
+import numpy as np
 D = data.load("poe1")
 cases = []
 # ảnh mẫu: (tên, game, đường dẫn). Ảnh PoE2 là ảnh chụp TV của người dùng, không đưa vào kho; chỉ lưu dòng OCR (đã bỏ tên
-# nhân vật). Truyền đường dẫn ảnh đó ở tham số thứ 2 (không có thì giữ nguyên ca PoE2 cũ trong fixture).
+# nhân vật). Truyền đường dẫn ảnh đó ở tham số thứ 2 (không có thì dùng lại dòng OCR của ca đó trong fixture cũ).
 SAMPLES = [("foe_thread", "poe1", "mau/foe_thread.jpg"), ("vortex_call", "poe1", "mau/vortex_call.jpg"),
            ("wildslash", "poe1", "mau/wildslash.jpg")]
 for i, nm in enumerate(["poe2_vertex", "poe2_gloves", "poe2_belt"]):
-    if len(_sys.argv) > 2 + i:
-        SAMPLES.append((nm, "poe2", _sys.argv[2 + i]))
+    SAMPLES.append((nm, "poe2", _sys.argv[2 + i] if len(_sys.argv) > 2 + i else None))
+OLD = {c["name"]: c for c in json.load(open(_sys.argv[1], encoding="utf-8"))["cases"]} if os.path.exists(_sys.argv[1]) else {}
 PRIVATE_NAMES = {"wild", "wlld", "qimah", "qimal"}          # tên nhân vật trên ảnh TV (OCR có thể đọc sai) và dòng cấp độ
 def private(text):
     k = re.sub(r"[^a-z0-9]", "", text.lower())
     return k in PRIVATE_NAMES or re.fullmatch(r"lvl\d+", k) is not None
-for name, game, path in SAMPLES:
+
+
+def sample_lines(name, path):
+    """Dòng OCR của ảnh mẫu; không có ảnh hoặc không chạy được OCR thì lấy dòng đã lưu của ca đó trong fixture cũ."""
+    if path and os.path.exists(path):
+        try:
+            img = cv2.imread(path)
+            H, W = img.shape[:2]
+            return W, H, [l for l in ocr.read_fast(img) if not private(l.text)]
+        except ImportError:
+            pass
+    o = OLD[name]
+    return o["width"], o["height"], [ocr.Line(text=l["text"], x0=l["x0"], y0=l["y0"], x1=l["x1"], y1=l["y1"], conf=1.0)
+                                     for l in o["lines"]]
+
+
+def _T(text, y, cx=960.0, h=30.0):
+    """Dòng dựng sẵn căn giữa tại cx (tooltip căn giữa), rộng 14 điểm ảnh mỗi ký tự."""
+    w = 14.0 * len(text)
+    return ocr.Line(text=text, x0=cx - w / 2, y0=float(y), x1=cx + w / 2, y1=float(y) + h, conf=0.95)
+
+
+def _tooltip(header, secs):
+    """Tooltip gem PoE2 dựng sẵn trên khung 1920x1080: tiêu đề, các khối cách nhau; khối danh sách ("... Skills",
+    "... Combinations") cách xa hơn (khoảng icon/mô tả) như trên TV; dòng "Price Check" ở đáy để qua cổng túi đồ."""
+    out, y = [_T(header, 150)], 190
+    for sec in secs:
+        y += 160 if sec[0].endswith(("Skills", "Combinations")) else 20
+        for t in sec:
+            out.append(_T(t, y)); y += 36
+    out.append(_T("Price Check", 1030, cx=300))
+    return 1920, 1080, out
+
+
+# 12/12/2026 (PoE2 1.0): tên trong danh sách của tooltip gem bị lấy làm tiêu đề ("Herald of Ash" thay cho Runeforged
+# Blades → tra trade lỗi 400; Remnants of Kalguur không hiện ô giá)
+SYNTH = [
+    ("poe2_runeforged_blades", "poe2", _tooltip("Runeforged Blades", [
+        ["Support", "Level: 1"], ["Supports Attacks, causing them to fire runic blades."],
+        ["Supportable Skills", "Cyclone", "Herald of Ash", "Whirling Slash", "Shield Charge", "Rolling Slam"]])),
+    ("poe2_remnants_of_kalguur", "poe2", _tooltip("Remnants of Kalguur", [
+        ["Buff, Persistent, Remnant", "Level: 13", "Reservation: 30 Spirit"],
+        ["Runeshape Combinations", "Mirror of Kalandra", "Perfect Chaos Orb x3", "Divine Orb", "Orb of Annulment"]])),
+]
+
+ALL = [(name, game) + sample_lines(name, path) for name, game, path in SAMPLES] + [(n, g) + t for n, g, t in SYNTH]
+for name, game, W, H, lines in ALL:
     D = data.load(game)
-    img = cv2.imread(path)
-    H, W = img.shape[:2]
-    lines = [l for l in ocr.read_fast(img) if not private(l.text)]
+    img = np.zeros((H, W, 3), np.uint8)       # tooltip.find chỉ đọc kích thước ảnh (không đọc kỹ: fine=False)
     _orig = ocr.read_fast
     ocr.read_fast = lambda _img, det_max=1280, _l=lines: _l       # tìm tooltip trên đúng các dòng đã lọc
     tt = tooltip.find(img, D)

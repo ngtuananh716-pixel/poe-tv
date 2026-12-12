@@ -95,7 +95,8 @@ object PriceBox {
         fun num(v: Double) = if (isBig(v)) fmtEach(v / unitBig!!) else fmtEach(v)
         fun full(v: Double) = "${num(v)} ${if (isBig(v)) big.second else small.second}"
         val same = isBig(lo) == isBig(med) && isBig(med) == isBig(hi)
-        val rng = if (same) "${num(lo)}–${num(hi)}" else "${full(lo)}–${full(hi)}"
+        // cùng đơn vị thì ghi đơn vị một lần ở cuối khoảng ("1–8 div"), khác đơn vị thì ghi từng đầu
+        val rng = if (same) "${num(lo)}–${full(hi)}" else "${full(lo)}–${full(hi)}"
         return listOf("≈ ${full(med)} ($rng)".take(MAX_CHARS), "Tin cậy: $rel")
     }
 
