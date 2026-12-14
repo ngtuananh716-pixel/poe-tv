@@ -8,7 +8,7 @@ from statistics import median
 import numpy as np
 
 from . import ocr
-from .data import Data, letters, unique_has_base
+from .data import Data, letters, unique_fits
 
 
 @dataclass
@@ -32,7 +32,7 @@ def needs_fine(header: list[str], data: Data) -> bool:
     if len(header) == 2:
         name = re.sub(r"^\s*foulborn\s+", "", header[0], flags=re.I)
         u, b = data.find_unique(name), data.find_base(header[1])
-        return not (u and b and unique_has_base(u, b["name"]))
+        return not (u and b and unique_fits(data, u, b["name"]))
     return not (data.find_gem(header[0]) or data.find_other(header[0]))
 
 

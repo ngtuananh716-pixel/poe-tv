@@ -91,6 +91,17 @@ class PoeData(json: String) {
     }
 
     fun findUnique(name: String, cutoff: Double = 88.0): Unique? = lookup(uniques, uniqueKeys, letters(name), cutoff)
+    /**
+     * Tên unique [u] đi với base [base] đọc trên tooltip: đúng base đã biết; riêng PoE2 thì cả base khác nhưng cùng loại
+     * đồ (bản 1.0 đổi base nhiều unique, vd Beetlebite Velour Shoes → Threaded Shoes, dữ liệu còn là của 0.5).
+     */
+    fun uniqueFits(u: Unique, base: String): Boolean {
+        if (u.hasBase(base)) return true
+        if (game != "poe2") return false
+        val b = bases[letters(base)] ?: return false
+        return u.bases.any { x -> bases[letters(x)]?.category == b.category }
+    }
+
     fun findGem(text: String, cutoff: Double = 90.0): String? = lookup(gems, gemKeys, letters(text), cutoff)
     fun findOther(text: String, cutoff: Double = 92.0): Other? = lookup(others, otherKeys, letters(text), cutoff)
 

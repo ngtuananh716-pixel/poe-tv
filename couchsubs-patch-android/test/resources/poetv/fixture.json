@@ -10748,6 +10748,242 @@
     },
     "picks": []
    }
+  },
+  {
+   "name": "poe2_beetlebite_1_0",
+   "game": "poe2",
+   "width": 1920,
+   "height": 1080,
+   "marks": [
+    "Compare"
+   ],
+   "weak": false,
+   "titles": [],
+   "lines": [
+    {
+     "text": "Beetlebite",
+     "x0": 890.0,
+     "y0": 150.0,
+     "x1": 1030.0,
+     "y1": 180.0
+    },
+    {
+     "text": "Threaded Shoes",
+     "x0": 862.0,
+     "y0": 190.0,
+     "x1": 1058.0,
+     "y1": 220.0
+    },
+    {
+     "text": "Boots",
+     "x0": 925.0,
+     "y0": 250.0,
+     "x1": 995.0,
+     "y1": 280.0
+    },
+    {
+     "text": "Evasion Rating: 74",
+     "x0": 834.0,
+     "y0": 286.0,
+     "x1": 1086.0,
+     "y1": 316.0
+    },
+    {
+     "text": "Energy Shield: 32",
+     "x0": 841.0,
+     "y0": 322.0,
+     "x1": 1079.0,
+     "y1": 352.0
+    },
+    {
+     "text": "Requires: Level 16, 25 Dex, 25 Int",
+     "x0": 722.0,
+     "y0": 378.0,
+     "x1": 1198.0,
+     "y1": 408.0
+    },
+    {
+     "text": "Grants Skill: Level 15 Beetle Swarm",
+     "x0": 715.0,
+     "y0": 434.0,
+     "x1": 1205.0,
+     "y1": 464.0
+    },
+    {
+     "text": "19% increased Movement Speed",
+     "x0": 764.0,
+     "y0": 490.0,
+     "x1": 1156.0,
+     "y1": 520.0
+    },
+    {
+     "text": "112% increased Evasion and Energy Shield",
+     "x0": 680.0,
+     "y0": 526.0,
+     "x1": 1240.0,
+     "y1": 556.0
+    },
+    {
+     "text": "Adds 5 to 13 Physical Damage to Attacks",
+     "x0": 687.0,
+     "y0": 562.0,
+     "x1": 1233.0,
+     "y1": 592.0
+    },
+    {
+     "text": "Aggravate Bleeding on Enemies when they Enter your Presence",
+     "x0": 547.0,
+     "y0": 598.0,
+     "x1": 1373.0,
+     "y1": 628.0
+    },
+    {
+     "text": "50% chance to Knock Back Bleeding Enemies",
+     "x0": 673.0,
+     "y0": 634.0,
+     "x1": 1247.0,
+     "y1": 664.0
+    },
+    {
+     "text": "Compare",
+     "x0": 251.0,
+     "y0": 1030.0,
+     "x1": 349.0,
+     "y1": 1060.0
+    }
+   ],
+   "expect": {
+    "box": [
+     508,
+     139,
+     1411,
+     674
+    ],
+    "header": [
+     "Beetlebite",
+     "Threaded Shoes"
+    ],
+    "rarity": "Unique",
+    "name": "Beetlebite",
+    "base": "Threaded Shoes",
+    "category": "Boots",
+    "title": "Beetlebite",
+    "mods": [
+     {
+      "ref": "#% increased Movement Speed",
+      "values": [
+       19.0
+      ],
+      "kind": "explicit"
+     },
+     {
+      "ref": "#% increased Evasion and Energy Shield",
+      "values": [
+       112.0
+      ],
+      "kind": "explicit"
+     },
+     {
+      "ref": "Adds # to # Physical Damage to Attacks",
+      "values": [
+       5.0,
+       13.0
+      ],
+      "kind": "explicit"
+     },
+     {
+      "ref": "Aggravate Bleeding on Enemies when they Enter your Presence",
+      "values": [],
+      "kind": "explicit"
+     }
+    ],
+    "props": {
+     "evasion": [
+      74.0
+     ],
+     "es": [
+      32.0
+     ],
+     "requires": [
+      16.0,
+      25.0,
+      25.0
+     ]
+    },
+    "query": {
+     "query": {
+      "status": {
+       "option": "securable"
+      },
+      "filters": {},
+      "stats": [
+       {
+        "type": "and",
+        "filters": []
+       }
+      ],
+      "name": "Beetlebite",
+      "type": "Threaded Shoes"
+     },
+     "sort": {
+      "price": "asc"
+     }
+    },
+    "notes": [],
+    "labels": {
+     "req": [],
+     "count": [],
+     "need": 0,
+     "of": 0
+    },
+    "filter_lines": [],
+    "query_all": {
+     "query": {
+      "status": {
+       "option": "securable"
+      },
+      "filters": {},
+      "stats": [
+       {
+        "type": "and",
+        "filters": []
+       }
+      ],
+      "name": "Beetlebite",
+      "type": "Threaded Shoes"
+     },
+     "sort": {
+      "price": "asc"
+     }
+    },
+    "labels_all": {
+     "req": [],
+     "count": [],
+     "need": 0,
+     "of": 0
+    },
+    "filter_lines_all": [],
+    "query_strict_base": {
+     "query": {
+      "status": {
+       "option": "securable"
+      },
+      "filters": {},
+      "stats": [
+       {
+        "type": "and",
+        "filters": []
+       }
+      ],
+      "name": "Beetlebite",
+      "type": "Threaded Shoes"
+     },
+     "sort": {
+      "price": "asc"
+     }
+    },
+    "picks": []
+   }
   }
  ],
  "parse_cases": [

@@ -83,15 +83,17 @@ def _T(text, y, cx=960.0, h=30.0):
     return ocr.Line(text=text, x0=cx - w / 2, y0=float(y), x1=cx + w / 2, y1=float(y) + h, conf=0.95)
 
 
-def _tooltip(header, secs):
+def _tooltip(header, secs, hint="Price Check"):
     """Tooltip gem PoE2 dựng sẵn trên khung 1920x1080: tiêu đề, các khối cách nhau; khối danh sách ("... Skills",
     "... Combinations") cách xa hơn (khoảng icon/mô tả) như trên TV; dòng "Price Check" ở đáy để qua cổng túi đồ."""
-    out, y = [_T(header, 150)], 190
+    heads = [header] if isinstance(header, str) else header
+    out = [_T(h, 150 + 40 * i) for i, h in enumerate(heads)]
+    y = 150 + 40 * len(heads)
     for sec in secs:
         y += 160 if sec[0].endswith(("Skills", "Combinations")) else 20
         for t in sec:
             out.append(_T(t, y)); y += 36
-    out.append(_T("Price Check", 1030, cx=300))
+    out.append(_T(hint, 1030, cx=300))
     return 1920, 1080, out
 
 
@@ -104,6 +106,14 @@ SYNTH = [
     ("poe2_remnants_of_kalguur", "poe2", _tooltip("Remnants of Kalguur", [
         ["Buff, Persistent, Remnant", "Level: 13", "Reservation: 30 Spirit"],
         ["Runeshape Combinations", "Mirror of Kalandra", "Perfect Chaos Orb x3", "Divine Orb", "Orb of Annulment"]])),
+    # 13/12/2026: Beetlebite đổi base sang Threaded Shoes ở 1.0 (dữ liệu 0.5 ghi Velour Shoes) → app tưởng giày rare.
+    # Cửa sổ mua bán của NPC: dòng gợi ý "Buy Item", "Compare".
+    ("poe2_beetlebite_1_0", "poe2", _tooltip(["Beetlebite", "Threaded Shoes"], [
+        ["Boots", "Evasion Rating: 74", "Energy Shield: 32"], ["Requires: Level 16, 25 Dex, 25 Int"],
+        ["Grants Skill: Level 15 Beetle Swarm"],
+        ["19% increased Movement Speed", "112% increased Evasion and Energy Shield", "Adds 5 to 13 Physical Damage to Attacks",
+         "Aggravate Bleeding on Enemies when they Enter your Presence", "50% chance to Knock Back Bleeding Enemies"]],
+        hint="Compare")),
 ]
 
 ALL = [(name, game) + sample_lines(name, path) for name, game, path in SAMPLES] + [(n, g) + t for n, g, t in SYNTH]

@@ -152,6 +152,18 @@ def unique_has_base(u: dict, base: str) -> bool:
     return any(letters(b) == k for b in u.get("bases") or [u["base"]])
 
 
+def unique_fits(data: "Data", u: dict, base: str) -> bool:
+    """Tên unique [u] đi với base [base] đọc trên tooltip: đúng base đã biết; riêng PoE2 thì cả base khác nhưng cùng loại
+    đồ (bản 1.0 đổi base nhiều unique, vd Beetlebite Velour Shoes → Threaded Shoes, dữ liệu còn là của 0.5)."""
+    if unique_has_base(u, base):
+        return True
+    if data.game != "poe2":
+        return False
+    b = data.bases.get(letters(base))
+    return b is not None and any((data.bases.get(letters(x)) or {}).get("category") == b["category"]
+                                 for x in u.get("bases") or [u["base"]])
+
+
 def _category_matches(category: str | None, expected: str) -> bool:
     if category is None:
         return False

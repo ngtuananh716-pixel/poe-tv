@@ -63,7 +63,7 @@ object TooltipFinder {
             val name = FOULBORN.replaceFirst(header[0], "")
             val u = data.findUnique(name)
             val b = data.findBase(header[1])
-            return !(u != null && b != null && u.hasBase(b.name))
+            return !(u != null && b != null && data.uniqueFits(u, b.name))
         }
         return !(data.findGem(header[0]) != null || data.findOther(header[0]) != null)
     }
