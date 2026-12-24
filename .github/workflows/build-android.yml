@@ -50,7 +50,9 @@ jobs:
           cp -r "$D/main/res/values-en" "$D/main/res/values-vi"
           # bản gọn: bỏ gói dịch game có sẵn (~27 MB; PoE không dùng)
           rm -rf upstream/core/Sources/CouchSubsCore/Resources/packs
-          cd upstream && git apply ../couchsubs-patch-android/android.patch && git status --short
+          cd upstream && git apply ../couchsubs-patch-android/android.patch
+          # nút PS trên tay cầm làm TV LG nhảy sang nguồn PS5: tự kéo TV về app (LgKeeper của bản gốc beta.71 + beta.87)
+          git apply ../couchsubs-patch-android/nut-ps.patch && git status --short
 
       - uses: actions/setup-python@v5
         with:
@@ -71,9 +73,9 @@ jobs:
         with:
           gradle-version: 8.11.1
 
-      - name: Kiểm thử lõi tra giá (so với kết quả bản Python)
+      - name: Kiểm thử lõi tra giá (so với kết quả bản Python) và phần giữ app TV
         working-directory: upstream/couchsubs-android
-        run: gradle testDebugUnitTest --tests 'com.couchsubs.mobile.poetv.*' -Pcouchsubs.skipNative=true --no-daemon
+        run: gradle testDebugUnitTest --tests 'com.couchsubs.mobile.poetv.*' --tests 'com.couchsubs.mobile.tv.LgKeeperTest' --tests 'com.couchsubs.mobile.tv.TvSessionLauncherTest' -Pcouchsubs.skipNative=true --no-daemon
 
       # nanopb cần Python có protobuf; chiaki-ng cần protoc (như android-app.yml của bản gốc)
       - name: Python và protoc cho chiaki

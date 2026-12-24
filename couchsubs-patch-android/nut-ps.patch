@@ -1,0 +1,547 @@
+diff --git a/couchsubs-android/app/src/main/java/com/couchsubs/mobile/core/SubtitleServer.kt b/couchsubs-android/app/src/main/java/com/couchsubs/mobile/core/SubtitleServer.kt
+index a79d927..bbf65c5 100644
+--- a/couchsubs-android/app/src/main/java/com/couchsubs/mobile/core/SubtitleServer.kt
++++ b/couchsubs-android/app/src/main/java/com/couchsubs/mobile/core/SubtitleServer.kt
+@@ -110,6 +110,9 @@ class SubtitleServer(
+         /** Oyun içi telefonun çevirisini taşıyan ek alanın kimliği (Mac/iPhone ve Windows ile aynı). */
+         const val GAME_PHONE_ID = "game-phone"
+ 
++        /** `hdmi` parametresi: 1-4 arası tek rakam, değilse null. */
++        fun hdmiPort(value: String?): Int? = value?.singleOrNull()?.takeIf { it in '1'..'4' }?.let { it - '0' }
++
+         /** `/hello` yanıtı: uygulama, kurulum kimliği ve bağlı TV sayısı (Mac ve Windows ile aynı biçim). */
+         fun helloBody(id: String, tvs: Int): String =
+             "{\"app\":\"couchsubs\",\"auth\":1,\"id\":\"${id.filter { it.isLetterOrDigit() && it.code < 128 || it == '-' }}\",\"tvs\":${maxOf(0, tvs)}}"
+@@ -264,6 +267,14 @@ class SubtitleServer(
+ 
+     val connectedClients: Int get() = synchronized(lock) { clients.count { !it.viewer } }
+ 
++    /**
++     * TV uygulamasının gösterdiği HDMI girişi (1-4): altyazı akışına bağlanırken `/events?hdmi=2` ile bildirir. Bağlantı
++     * kopsa da son bildirilen akılda kalır. LG bekçisi PS tuşunun TV'yi konsol girişine geçirmesini kullanıcının başka
++     * girişe geçmesinden bununla ayırır (Windows ve Mac/iPhone ile aynı). Eski TV uygulaması bildirmez: null.
++     */
++    @Volatile var consolePort: Int? = null
++        private set
++
+     /** Sunucuyu başlatır ve dinlenen portu döner (port 0 ise rastgele seçilen). */
+     fun start(): Int {
+         val socket = ServerSocket()
+@@ -405,6 +416,7 @@ class SubtitleServer(
+                     // Anahtarsız OBS sayfası eski bir OBS adresidir; TV uygulamasının eski olduğu anlamına gelmez.
+                     val notify = synchronized(lock) { (access.legacy && !obs && !hasLegacyClient).also { if (it) hasLegacyClient = true } }
+                     if (notify) onLegacyClient?.invoke()
++                    if (!obs) hdmiPort(request.parameter("hdmi"))?.let { consolePort = it }
+                     openStream(socket, obs, cors, checkedKey)
+                 }
+                 // TV uygulaması ağdaki CouchSubs'ı bu yanıtla tanır.
+diff --git a/couchsubs-android/app/src/main/java/com/couchsubs/mobile/service/TranslationService.kt b/couchsubs-android/app/src/main/java/com/couchsubs/mobile/service/TranslationService.kt
+index ed57908..192be52 100644
+--- a/couchsubs-android/app/src/main/java/com/couchsubs/mobile/service/TranslationService.kt
++++ b/couchsubs-android/app/src/main/java/com/couchsubs/mobile/service/TranslationService.kt
+@@ -199,10 +199,15 @@ class TranslationService : Service() {
+     @Volatile private var subtitlePort = 8787
+     private fun launchTv(key: String) {
+         if (!settings.target.showsOnTv) return
++        val active = { !destroyed && server?.accessKey == key }
++        val connected = { (server?.connectedClients ?: 0) > 0 }
+         Thread({ runCatching {
+             com.couchsubs.mobile.tv.TvSessionLauncher.launch(settings, subtitlePort, key,
+-                adbKeyFile = java.io.File(noBackupFilesDir, "adb/adbkey"), connected = { (server?.connectedClients ?: 0) > 0 },
+-                log = { Log.i(TAG, it) }) { !destroyed && server?.accessKey == key }
++                adbKeyFile = java.io.File(noBackupFilesDir, "adb/adbkey"), connected = connected,
++                log = { Log.i(TAG, it) }, active = active)
++            // LG: PS tuşu TV'yi PS5'in girişine geçirince uygulama geri getirilir (Windows/Mac/iPhone bekçisiyle aynı).
++            com.couchsubs.mobile.tv.TvSessionLauncher.keepLgOpen(settings, subtitlePort, key, consolePort = { server?.consolePort },
++                log = { Log.i(TAG, it) }, connected = connected) { active() && settings.target.showsOnTv }
+         } }, "CouchSubs TV launch").apply { isDaemon = true }.start()
+     }
+     private lateinit var settings: AppSettings
+diff --git a/couchsubs-android/app/src/main/java/com/couchsubs/mobile/tv/LgKeeper.kt b/couchsubs-android/app/src/main/java/com/couchsubs/mobile/tv/LgKeeper.kt
+new file mode 100644
+index 0000000..1eac409
+--- /dev/null
++++ b/couchsubs-android/app/src/main/java/com/couchsubs/mobile/tv/LgKeeper.kt
+@@ -0,0 +1,286 @@
++// SPDX-License-Identifier: AGPL-3.0-only
++package com.couchsubs.mobile.tv
++
++import com.couchsubs.mobile.settings.AppSettings
++import okhttp3.Dns
++import okhttp3.OkHttpClient
++import okhttp3.Request
++import okhttp3.Response
++import okhttp3.WebSocket
++import okhttp3.WebSocketListener
++import org.json.JSONObject
++import java.net.InetAddress
++import java.security.MessageDigest
++import java.security.cert.X509Certificate
++import java.util.concurrent.LinkedBlockingQueue
++import java.util.concurrent.TimeUnit
++import javax.net.ssl.SSLContext
++import javax.net.ssl.X509TrustManager
++
++/**
++ * LG bekçisinin kararı: TV kendi HDMI ya da yayın girişine geçtiyse CouchSubs TV yeniden öne getirilir (Windows TvKeeper
++ * ve Mac/iPhone TVKeeper ile aynı kural). Eskiden Android telefon LG'de uygulamayı yalnız bir kez açıyordu: PS tuşu
++ * (HDMI-CEC) TV'yi PS5'in girişine geçirince uygulama arka planda kalıyor, çeviri bir daha TV'ye gelmiyordu (X, Kas 2026).
++ *
++ * - Kullanıcının açtığı başka uygulamaya (Netflix) dokunulmaz.
++ * - TV uygulamasının gösterdiği HDMI girişine geçiş (PS tuşu) ısrar sayılmaz, her seferinde geri getirilir; yalnız bir
++ *   dakikada [CONSOLE_LOOP_LIMIT] kez olursa (bitmeyen CEC döngüsü) bekçi çekilir.
++ * - Başka HDMI numarası ya da yayın: [STAND_DOWN_WINDOW_MS] içinde [STAND_DOWN_AFTER] kez geri getirildiyse ve TV yine
++ *   girişteyse kullanıcı ısrarlıdır, bekçi çekilir. CouchSubs TV'de yeniden önde görülünce bekçi işine döner.
++ * - Geri getirdikten sonra [LAUNCH_SETTLE_MS] beklenir: TV uygulamayı öne alırken önplan bir an eski girişi gösterir.
++ */
++class LgKeeperRule(private val now: () -> Long = { System.currentTimeMillis() }) {
++    enum class Action { NONE, LAUNCH }
++
++    var stoodDown = false
++        private set
++    private val forced = ArrayDeque<Long>()
++    private val consoleReturns = ArrayDeque<Long>()
++    private var lastForced: Long? = null
++
++    /** Az önce geri getirildi: önplan henüz sorulmaz. */
++    fun settling(): Boolean = lastForced?.let { now() - it < LAUNCH_SETTLE_MS } ?: false
++
++    fun decide(current: String, consolePort: Int?): Action {
++        val time = now()
++        if (current == APP_ID) {
++            // Bekçi çekilmişken uygulama öndeyse kullanıcı onu kendisi açmıştır: bekçi işine döner.
++            if (stoodDown) reset()
++            return Action.NONE
++        }
++        if (!isInputOrLiveTv(current) || stoodDown) return Action.NONE
++        if (isConsoleInput(current, consolePort)) {
++            while (consoleReturns.isNotEmpty() && time - consoleReturns.first() > CONSOLE_LOOP_WINDOW_MS) consoleReturns.removeFirst()
++            if (consoleReturns.size >= CONSOLE_LOOP_LIMIT) { stoodDown = true; return Action.NONE }
++            consoleReturns.addLast(time)
++            lastForced = time
++            return Action.LAUNCH
++        }
++        while (forced.isNotEmpty() && time - forced.first() > STAND_DOWN_WINDOW_MS) forced.removeFirst()
++        if (forced.size >= STAND_DOWN_AFTER) { stoodDown = true; return Action.NONE }
++        forced.addLast(time)
++        lastForced = time
++        return Action.LAUNCH
++    }
++
++    fun reset() {
++        stoodDown = false
++        forced.clear()
++        consoleReturns.clear()
++        lastForced = null
++    }
++
++    private var reopens = 0
++    private var lastReopen: Long? = null
++    private var connectedSince: Long? = null
++
++    /**
++     * Yeniden kurulan bağlantıda (ya da "Otomatik açmayı dene"/alındı kesintisinde) uygulama açılabilir mi. #1055 (beta.86,
++     * LG OLED C4): her yeni bağlantıda, uygulama açık ve bağlıyken de açma komutu gidiyordu; webOS uygulamayı yeniden
++     * başlatıp HDMI görüntüsünü yeniden kuruyor, ekran kararıp "HDR" yazısıyla geri geliyordu. Bağlı uygulamaya hiç açma
++     * gitmez; bağlı değilse ilk yeniden açma hemen, sonra [REOPEN_BACKOFF_MS] aralığıyla (Mac/iPhone ve Windows ile aynı).
++     * true dönerse açma sayılmıştır.
++     */
++    fun mayReopen(connected: Boolean): Boolean {
++        val time = now()
++        noteHealth(connected)
++        if (connected) return false
++        val last = lastReopen
++        if (last != null && reopens > 0 && time - last < REOPEN_BACKOFF_MS[minOf(reopens - 1, REOPEN_BACKOFF_MS.size - 1)]) return false
++        reopens++
++        lastReopen = time
++        lastForced = time
++        return true
++    }
++
++    /** Uygulama [HEALTHY_RESET_MS] boyunca kesintisiz bağlı kaldıysa yeniden açmanın geri çekilmesi sıfırlanır. */
++    fun noteHealth(connected: Boolean) {
++        val time = now()
++        if (!connected) { connectedSince = null; return }
++        val since = connectedSince ?: time
++        connectedSince = since
++        if (time - since >= HEALTHY_RESET_MS) { reopens = 0; lastReopen = null }
++    }
++
++    companion object {
++        /** Yeniden kurulan bağlantıda iki açma arasındaki en kısa süre: 30 sn, 1, 2, 5 dk (Mac/iPhone ve Windows ile aynı). */
++        val REOPEN_BACKOFF_MS = longArrayOf(30_000L, 60_000L, 120_000L, 300_000L)
++        const val HEALTHY_RESET_MS = 600_000L
++        const val APP_ID = "com.couchsubs.tv"
++        const val STAND_DOWN_AFTER = 3
++        const val STAND_DOWN_WINDOW_MS = 90_000L
++        const val CONSOLE_LOOP_LIMIT = 10
++        const val CONSOLE_LOOP_WINDOW_MS = 60_000L
++        const val LAUNCH_SETTLE_MS = 2_000L
++        /** Önplandaki uygulamanın sorulma aralığı: PS tuşundan sonra en geç ~2 sn'de geri gelinsin. */
++        const val FOREGROUND_POLL_MS = 1_000L
++        /** Bağlantı kurulamazsa (TV kapalı) yeniden deneme aralığı. */
++        const val RECONNECT_MS = 5_000L
++
++        fun isInputOrLiveTv(appId: String) =
++            appId.startsWith("com.webos.app.hdmi") || appId.startsWith("com.webos.app.externalinput") || appId == "com.webos.app.livetv"
++
++        fun isConsoleInput(appId: String, port: Int?) = port != null && port in 1..4 && appId == "com.webos.app.hdmi$port"
++    }
++}
++
++/** Bekçinin TV ile konuştuğu bağlantı (testlerde sahtesi verilir). */
++interface LgControl {
++    fun foregroundAppId(): String
++    fun launch()
++    fun close()
++}
++
++object LgKeeper {
++    /**
++     * Çeviri sürdükçe CouchSubs TV'yi LG'de önde tutar. [open] bağlanır (olmazsa null); ilk bağlantıda uygulama yeni
++     * açılmış olduğundan yeniden açılmaz, sonraki bağlantılarda (TV kapanıp açıldı) açılır. Bloklar.
++     * [connected]: TV uygulaması telefona bağlı mı. Verilirse açık ve bağlı uygulamaya yeni bağlantıda da "Otomatik açmayı
++     * dene"de de açma komutu gitmez; bağlı değilse [LgKeeperRule.mayReopen] aralığıyla açılır (#1055).
++     */
++    fun keep(open: () -> LgControl?, active: () -> Boolean, consolePort: () -> Int?, rule: LgKeeperRule = LgKeeperRule(),
++             sleep: (Long) -> Unit = { Thread.sleep(it) }, log: (String) -> Unit = {}, connected: (() -> Boolean)? = null) {
++        var control: LgControl? = null
++        var first = true
++        // Yeni bağlantıda ya da istekte açılsın mı: bağlantı bilgisi yoksa eskisi gibi her zaman.
++        fun reopen(): Boolean = connected == null || rule.mayReopen(connected())
++        try {
++            while (active()) {
++                if (control == null) {
++                    control = try { open() } catch (_: Exception) { null }
++                    if (control == null) { sleep(LgKeeperRule.RECONNECT_MS); continue }
++                    if (!first && reopen()) try { control.launch() } catch (_: Exception) { control.close(); control = null }
++                    first = false
++                    sleep(LgKeeperRule.FOREGROUND_POLL_MS)
++                    continue
++                }
++                connected?.let { rule.noteHealth(it()) }
++                if (!rule.settling()) {
++                    try {
++                        val current = control.foregroundAppId()
++                        if (rule.decide(current, consolePort()) == LgKeeperRule.Action.LAUNCH) {
++                            log("LG: TV $current girişine geçti; CouchSubs TV öne getiriliyor.")
++                            control.launch()
++                        }
++                    } catch (_: Exception) {
++                        control.close()
++                        control = null
++                    }
++                }
++                sleep(LgKeeperRule.FOREGROUND_POLL_MS)
++            }
++        } finally {
++            control?.close()
++        }
++    }
++
++    /**
++     * Saklı client-key ve sertifika parmak iziyle SSAP bağlantısı (TV'de izin sorusu çıkmaz; anahtar yoksa bağlanılmaz).
++     * Açma komutu [TvSessionLauncher.launchMessage] ile aynıdır.
++     */
++    fun ssapControl(settings: AppSettings, tv: InstalledTv, remote: InetAddress, server: String, key: String): LgControl? {
++        val tokenKey = "tv.control.${tv.brand}.${tv.host}"
++        val token = settings.secrets.get(tokenKey) ?: return null
++        val pin = settings.secrets.get("$tokenKey.certificate")
++        val trust = object : X509TrustManager {
++            override fun getAcceptedIssuers(): Array<X509Certificate> = emptyArray()
++            override fun checkClientTrusted(chain: Array<X509Certificate>, authType: String) = throw java.security.cert.CertificateException()
++            override fun checkServerTrusted(chain: Array<X509Certificate>, authType: String) {
++                if (chain.isEmpty()) throw java.security.cert.CertificateException()
++                val seen = MessageDigest.getInstance("SHA-256").digest(chain[0].publicKey.encoded).joinToString("") { "%02x".format(it.toInt() and 255) }
++                if (pin != null && pin != seen) throw java.security.cert.CertificateException("TV certificate changed")
++            }
++        }
++        val tls = SSLContext.getInstance("TLS").apply { init(null, arrayOf(trust), null) }
++        val client = OkHttpClient.Builder().connectTimeout(5, TimeUnit.SECONDS).readTimeout(0, TimeUnit.SECONDS)
++            .dns(object : Dns {
++                override fun lookup(hostname: String): List<InetAddress> =
++                    if (hostname == tv.host) listOf(remote) else throw java.net.UnknownHostException(hostname)
++            })
++            .sslSocketFactory(tls.socketFactory, trust).hostnameVerifier { host, _ -> host == tv.host }.build()
++        val host = if (tv.host.contains(':')) "[${tv.host}]" else tv.host
++        for (url in listOf("wss://$host:3001", "ws://$host:3000")) {
++            val session = SsapSession(client, url, token, TvSessionLauncher.launchMessage(TvBrand.LG, server, key))
++            if (session.connect()) return session
++            session.release()
++        }
++        client.dispatcher.executorService.shutdown()
++        return null
++    }
++
++    private class SsapSession(private val client: OkHttpClient, private val url: String, private val token: String,
++                              private val launchMessage: String) : LgControl {
++        private val inbox = LinkedBlockingQueue<JSONObject>()
++        private var socket: WebSocket? = null
++        private var next = 1
++
++        fun connect(): Boolean {
++            socket = client.newWebSocket(Request.Builder().url(url).build(), object : WebSocketListener() {
++                override fun onOpen(webSocket: WebSocket, response: Response) {
++                    webSocket.send(TvSessionLauncher.registerMessage(token))
++                }
++                override fun onMessage(webSocket: WebSocket, text: String) {
++                    try { inbox.put(JSONObject(text)) } catch (_: Exception) {}
++                }
++                override fun onFailure(webSocket: WebSocket, t: Throwable, response: Response?) { inbox.put(JSONObject().put("type", "closed")) }
++                override fun onClosed(webSocket: WebSocket, code: Int, reason: String) { inbox.put(JSONObject().put("type", "closed")) }
++            })
++            // Saklı anahtarla kayıt sorusuz ve hızlıdır; soru çıkarsa (anahtar geçersiz) beklenmez.
++            val deadline = System.currentTimeMillis() + 5_000
++            while (true) {
++                val left = deadline - System.currentTimeMillis()
++                if (left <= 0) return false
++                val message = inbox.poll(left, TimeUnit.MILLISECONDS) ?: return false
++                when (message.optString("type")) {
++                    "registered" -> return true
++                    "error", "closed" -> return false
++                }
++            }
++        }
++
++        private fun request(uri: String): JSONObject {
++            val id = "keep_${next++}"
++            inbox.clear()
++            val sent = socket?.send(JSONObject().put("type", "request").put("id", id).put("uri", uri).toString()) == true
++            if (!sent) throw java.io.IOException("SSAP kapalı")
++            return awaitReply(id)
++        }
++
++        private fun awaitReply(id: String): JSONObject {
++            val deadline = System.currentTimeMillis() + 3_000
++            while (true) {
++                val left = deadline - System.currentTimeMillis()
++                if (left <= 0) throw java.io.IOException("SSAP yanıt yok")
++                val message = inbox.poll(left, TimeUnit.MILLISECONDS) ?: throw java.io.IOException("SSAP yanıt yok")
++                if (message.optString("type") == "closed") throw java.io.IOException("SSAP kapandı")
++                if (message.optString("id") != id) continue
++                if (message.optString("type") == "error") throw java.io.IOException(message.optString("error"))
++                return message.optJSONObject("payload") ?: JSONObject()
++            }
++        }
++
++        override fun foregroundAppId(): String =
++            request("ssap://com.webos.applicationManager/getForegroundAppInfo").optString("appId")
++
++        override fun launch() {
++            inbox.clear()
++            val message = JSONObject(launchMessage).put("id", "keep_${next++}")
++            if (socket?.send(message.toString()) != true) throw java.io.IOException("SSAP kapalı")
++            val payload = awaitReply(message.getString("id"))
++            if (payload.has("returnValue") && !payload.optBoolean("returnValue")) throw java.io.IOException("launch")
++        }
++
++        /** Yalnız bu bağlantıyı kapatır; istemci başka adres denemesinde kullanılır. */
++        fun release() {
++            socket?.close(1000, null)
++            socket?.cancel()
++            socket = null
++        }
++
++        override fun close() {
++            release()
++            client.dispatcher.executorService.shutdown()
++            client.connectionPool.evictAll()
++        }
++    }
++}
+diff --git a/couchsubs-android/app/src/main/java/com/couchsubs/mobile/tv/TvSessionLauncher.kt b/couchsubs-android/app/src/main/java/com/couchsubs/mobile/tv/TvSessionLauncher.kt
+index 5a531b1..0e5f09e 100644
+--- a/couchsubs-android/app/src/main/java/com/couchsubs/mobile/tv/TvSessionLauncher.kt
++++ b/couchsubs-android/app/src/main/java/com/couchsubs/mobile/tv/TvSessionLauncher.kt
+@@ -115,14 +115,34 @@ object TvSessionLauncher {
+         }
+     }
+ 
++    /** Telefonun TV'ye bakan adresiyle altyazı sunucusu ("http://192.168.1.20:8787"); bilinemezse null. */
++    private fun serverAddress(remote: InetAddress, port: Int): String? {
++        val own = DatagramSocket().use { it.connect(InetSocketAddress(remote, 9)); it.localAddress.hostAddress } ?: return null
++        return "http://${if (own.contains(':')) "[$own]" else own}:$port"
++    }
++
++    /**
++     * LG: [launch]'tan sonra çeviri sürdükçe CouchSubs TV'yi önde tutar ([LgKeeper]; Windows/Mac/iPhone'daki bekçiyle aynı
++     * kural). Eskiden Android telefon uygulamayı bir kez açıp bırakıyordu; PS tuşu TV'yi PS5'in girişine geçirince çeviri
++     * bir daha TV'ye gelmiyordu. TV'nin izin sorusu [launch]'ta yanıtlanmış olmalı (saklı anahtar yoksa bağlanılmaz). Bloklar.
++     */
++    fun keepLgOpen(settings: AppSettings, port: Int, key: String, consolePort: () -> Int?, log: (String) -> Unit = {},
++                   connected: (() -> Boolean)? = null, active: () -> Boolean) {
++        val tv = settings.installedTv ?: return
++        if (tv.brand != TvBrand.LG || !active()) return
++        val remote = InetAddress.getByName(tv.host)
++        if (!SubtitleAccess.isLocalPeer(remote)) return
++        LgKeeper.keep(open = { serverAddress(remote, port)?.let { LgKeeper.ssapControl(settings, tv, remote, it, key) } },
++            active = active, consolePort = consolePort, log = log, connected = connected)
++    }
++
+     fun launch(settings: AppSettings, port: Int, key: String, adbKeyFile: java.io.File? = null, connected: () -> Boolean = { false },
+                log: (String) -> Unit = {}, active: () -> Boolean) {
+         val tv = settings.installedTv ?: return
+         if (!active()) return
+         val remote = InetAddress.getByName(tv.host)
+         if (!SubtitleAccess.isLocalPeer(remote)) return
+-        val own = DatagramSocket().use { it.connect(InetSocketAddress(remote, 9)); it.localAddress.hostAddress } ?: return
+-        val server = "http://${if (own.contains(':')) "[$own]" else own}:$port"
++        val server = serverAddress(remote, port) ?: return
+         if (tv.brand == TvBrand.ANDROID_TV) {
+             if (adbKeyFile == null) return
+             keepAndroidTvOpen(tv, server, active, connected, open = { host, adbPort, params ->
+diff --git a/couchsubs-android/app/src/test/java/com/couchsubs/mobile/tv/LgKeeperTest.kt b/couchsubs-android/app/src/test/java/com/couchsubs/mobile/tv/LgKeeperTest.kt
+new file mode 100644
+index 0000000..0135096
+--- /dev/null
++++ b/couchsubs-android/app/src/test/java/com/couchsubs/mobile/tv/LgKeeperTest.kt
+@@ -0,0 +1,149 @@
++// SPDX-License-Identifier: AGPL-3.0-only
++package com.couchsubs.mobile.tv
++
++import com.couchsubs.mobile.core.SubtitleServer
++import org.junit.Assert.assertEquals
++import org.junit.Assert.assertFalse
++import org.junit.Assert.assertNull
++import org.junit.Assert.assertTrue
++import org.junit.Test
++
++/** Windows TvKeeperTests ve Mac/iPhone TVKeeperTests ile aynı senaryolar. */
++class LgKeeperTest {
++    private class FakeControl(vararg foreground: String) : LgControl {
++        val queue = ArrayDeque(foreground.toList())
++        var launches = 0
++        var closes = 0
++        override fun foregroundAppId() = queue.removeFirstOrNull() ?: LgKeeperRule.APP_ID
++        override fun launch() { launches++ }
++        override fun close() { closes++ }
++    }
++
++    @Test fun psButtonOnTheConsoleInputIsNeverCountedAsInsisting() {
++        // X (Kas 2026): oyunda PS tuşu TV'yi PS5'in girişine (CEC) geçiriyor; her basışta geri getirilir.
++        var time = 0L
++        val rule = LgKeeperRule { time }
++        repeat(8) {
++            time += 5_000
++            assertEquals(LgKeeperRule.Action.LAUNCH, rule.decide("com.webos.app.hdmi2", 2))
++            time += 3_000
++            assertEquals(LgKeeperRule.Action.NONE, rule.decide(LgKeeperRule.APP_ID, 2))
++        }
++        assertFalse(rule.stoodDown)
++    }
++
++    @Test fun anotherHdmiNumberIsStillRespected() {
++        var time = 0L
++        val rule = LgKeeperRule { time }
++        repeat(LgKeeperRule.STAND_DOWN_AFTER) {
++            time += 10_000
++            assertEquals(LgKeeperRule.Action.LAUNCH, rule.decide("com.webos.app.hdmi1", 2))
++        }
++        time += 10_000
++        assertEquals(LgKeeperRule.Action.NONE, rule.decide("com.webos.app.hdmi1", 2))
++        assertTrue(rule.stoodDown)
++        assertEquals(LgKeeperRule.Action.NONE, rule.decide("com.webos.app.hdmi2", 2)) // çekilmişken hiçbir girişten zorlanmaz
++        rule.decide(LgKeeperRule.APP_ID, 2) // kullanıcı CouchSubs'ı kendisi açtı
++        assertFalse(rule.stoodDown)
++    }
++
++    @Test fun otherAppsAreLeftAlone() {
++        val rule = LgKeeperRule { 0L }
++        assertEquals(LgKeeperRule.Action.NONE, rule.decide("netflix", 2))
++        assertEquals(LgKeeperRule.Action.LAUNCH, rule.decide("com.webos.app.livetv", 2))
++    }
++
++    @Test fun endlessConsoleBounceStandsDown() {
++        var time = 0L
++        val rule = LgKeeperRule { time }
++        var launches = 0
++        repeat(20) {
++            time += 3_000
++            if (rule.decide("com.webos.app.hdmi3", 3) == LgKeeperRule.Action.LAUNCH) launches++
++        }
++        assertTrue(rule.stoodDown)
++        assertEquals(LgKeeperRule.CONSOLE_LOOP_LIMIT, launches)
++    }
++
++    @Test fun keeperBringsTheAppBackWithinTwoSecondsOfThePsButton() {
++        // Telefon eskiden LG'de bekçi çalıştırmıyordu: uygulama bir kez açılıp bırakılıyordu.
++        val control = FakeControl(LgKeeperRule.APP_ID, "com.webos.app.hdmi2", LgKeeperRule.APP_ID)
++        var clock = 0L
++        var elapsedAtLaunch = -1L
++        var lastSeenInFront = -1L
++        val wrapped = object : LgControl by control {
++            override fun foregroundAppId() = control.foregroundAppId().also { if (it == LgKeeperRule.APP_ID && elapsedAtLaunch < 0) lastSeenInFront = clock }
++            override fun launch() { control.launch(); if (elapsedAtLaunch < 0) elapsedAtLaunch = clock }
++        }
++        var steps = 0
++        LgKeeper.keep(open = { wrapped }, active = { steps++ < 8 }, consolePort = { 2 }, rule = LgKeeperRule { clock },
++            sleep = { clock += it })
++        // İlk bağlantıda yeni açılmış uygulama yeniden açılmaz; PS tuşundan (ikinci soru) sonra bir kez açılır.
++        assertEquals(1, control.launches)
++        // Uygulama en son öndeyken görüldükten sonra TV girişe geçti; geri getirme bir sonraki soruda (≤ 2 sn).
++        assertTrue("geri getirme ${elapsedAtLaunch - lastSeenInFront} ms", lastSeenInFront >= 0 && elapsedAtLaunch - lastSeenInFront in 1..2_000)
++        assertEquals(1, control.closes)
++    }
++
++    @Test fun keeperReconnectsAndRelaunchesAfterTheTvWasOff() {
++        // Bağlantı koptu (TV kapandı): yeniden bağlanınca uygulama açılır.
++        val broken = object : LgControl {
++            var closes = 0
++            override fun foregroundAppId(): String = throw java.io.IOException("koptu")
++            override fun launch() {}
++            override fun close() { closes++ }
++        }
++        val second = FakeControl()
++        val controls = ArrayDeque(listOf<LgControl?>(broken, null, second))
++        var steps = 0
++        LgKeeper.keep(open = { controls.removeFirstOrNull() }, active = { steps++ < 5 }, consolePort = { null }, sleep = { })
++        assertEquals(1, broken.closes)
++        assertEquals(1, second.launches)
++    }
++
++    /**
++     * #1055 (LG OLED C4, beta.86): her yeni bağlantı ve alındı kesintisi ("Otomatik açmayı dene" yolu) açık ve bağlı
++     * uygulamaya da açma komutu gönderiyordu; webOS HDMI görüntüsünü yeniden kuruyor, ekran kararıyordu. 30 dk boyunca
++     * bağlantı 20 sn'de bir kopup her dakika yeniden açma istense de açık ve bağlı uygulamaya tek açma komutu gitmez.
++     */
++    @Test fun openConnectedAppGetsNoLaunchFor30MinutesEvenWhenSsapKeepsReconnecting() {
++        var clock = 0L
++        var launches = 0
++        var second = 0
++        fun control() = object : LgControl {
++            override fun foregroundAppId(): String {
++                if (second % 20 == 0) throw java.io.IOException("koptu")
++                return LgKeeperRule.APP_ID
++            }
++            override fun launch() { launches++ }
++            override fun close() {}
++        }
++        LgKeeper.keep(open = { control() }, active = { second < 30 * 60 }, consolePort = { 2 }, rule = LgKeeperRule { clock },
++            sleep = { clock += it; second = (clock / 1000).toInt() }, connected = { true })
++        assertEquals(0, launches)
++    }
++
++    /** Uygulama bağlı değil (yanıtsız): yeniden kurulan bağlantıda geri çekilerek açılır (30 sn, 1, 2, 5 dk), her kopuşta değil. */
++    @Test fun unresponsiveAppIsReopenedWithBackoff() {
++        var clock = 0L
++        var launches = 0
++        fun control() = object : LgControl {
++            override fun foregroundAppId(): String = throw java.io.IOException("koptu")
++            override fun launch() { launches++ }
++            override fun close() {}
++        }
++        LgKeeper.keep(open = { control() }, active = { clock < 10 * 60_000 }, consolePort = { null }, rule = LgKeeperRule { clock },
++            sleep = { clock += it }, connected = { false })
++        // İlk bağlantı açmaz (uygulama launch() ile açıldı); 10 dk'da: hemen, +30 sn, +60 sn, +120 sn, sonra 5 dk'da bir.
++        assertTrue("açma sayısı $launches", launches in 4..6)
++    }
++
++    @Test fun serverParsesTheReportedHdmiInput() {
++        assertEquals(4, SubtitleServer.hdmiPort("4"))
++        assertNull(SubtitleServer.hdmiPort("9"))
++        assertNull(SubtitleServer.hdmiPort("12"))
++        assertNull(SubtitleServer.hdmiPort(null))
++        assertTrue(LgKeeperRule.isConsoleInput("com.webos.app.hdmi2", 2))
++        assertFalse(LgKeeperRule.isConsoleInput("com.webos.app.hdmi2", null))
++    }
++}

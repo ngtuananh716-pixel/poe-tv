@@ -26,3 +26,5 @@ thay 3 DLL, cài Python 3.13 + thư viện, tạo lối tắt. Cấu trúc gói:
 chạy ngay trên điện thoại, không cần laptop) + `.github/workflows/build-android.yml` (đăng Release tag `android`).
 Cài: mở https://github.com/ngtuananh716-pixel/poe-tv/releases/download/android/poe-tv-android.apk trên điện thoại;
 hướng dẫn ở `chia-se-android/HUONG DAN.txt`.
+Bấm nút PS mà TV LG nhảy sang nguồn PS5 thì điện thoại tự mở lại app TV (`couchsubs-patch-android/nut-ps.patch`, lấy từ
+`LgKeeper` của CouchSubs beta.71 và beta.87); bật lại quá 3 lần trong 90 giây thì thôi, để vẫn đổi nguồn bằng tay được.
