@@ -46,8 +46,12 @@ CHƠI
   dùng để lọc.
 - Tra giá: mở túi đồ / stash / cửa sổ mua bán, đưa con trỏ vào món, chờ một chút: cạnh tooltip hiện
   "Đang tra giá..." rồi ra giá. Chỉ tra khi đáy màn hình có dòng gợi ý nút (Navigate, Compare / More Actions);
-  đang đánh quái thì đồ dưới đất không hiện ô giá. Không tra đồ chưa giám định và đồ bán theo lô
+  đang đánh quái thì đồ dưới đất không hiện ô giá. Không tra đồ chưa giám định. PoE1 không tra đồ bán theo lô
   (currency, fragment, offering, scarab, essence, thẻ bài).
+- PoE2, đồ bán theo lô (currency, rune, soul core, xương Abyss, omen, essence, uncut gem, lineage gem...): ô giá lấy
+  từ poe.ninja, tải lại mỗi 30 phút; dòng cuối ghi giờ tải.
+- PoE2, bảng "Runeshape Combinations": giá hiện ngay trên tên từng dòng, sao là dòng đắt nhất, dấu "?" là món ít
+  giao dịch nên giá dễ sai.
   Mặc định tra league Softcore mới nhất (PoE1 realm Sony; PoE2 dùng chung trade), chỉ tính hàng mua ngay.
   PoE2 đang thử nghiệm: dữ liệu và cách đọc tooltip chưa kiểm bằng ảnh PoE2 thật.
 - Ảnh và kết quả 30 lần tra gần nhất nằm ở <thư mục cài>\poe_tv\logs (để báo lỗi khi tra sai).

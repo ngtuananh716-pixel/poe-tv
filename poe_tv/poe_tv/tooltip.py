@@ -40,9 +40,9 @@ def needs_fine(header: list[str], data: Data) -> bool:
 # "Compare / More Actions", "Reorder Tabs"; PoE2 (ảnh TV 22/11/2026) "Price Check", "Manage Sockets", "Toggle Weapon Set".
 # Lúc đang đánh quái không có, nên đồ dưới đất không bị tra giá. Không dùng "Pick Up" (có cả khi nhặt đồ dưới đất).
 # Tab stash đặc biệt (Abyss, currency…; ảnh TV 26/12/2026) và đồ không gắn được sockets: chỉ có "Unstack", "Bulk Move",
-# "Edit Search". Không dùng "Clear Search": cây passive cũng có.
+# "Edit Search". Không dùng "Clear Search": cây passive cũng có. Bảng Runeshape: "Inspect Runes", "Quick Navigate".
 UI_MARKERS = re.compile(r"NAVIGATE|COMPARE|MOREACTIONS|REORDERTABS|PRICECHECK|MANAGESOCKETS|TOGGLEWEAPONSET"
-                        r"|UNSTACK|BULKMOVE|EDITSEARCH")
+                        r"|UNSTACK|BULKMOVE|EDITSEARCH|INSPECTRUNES")
 UI_STRIP = 0.70        # chỉ đọc phần màn hình từ 70% chiều cao trở xuống (dòng gợi ý nằm ở đáy)
 # Dấu hiệu yếu ở dải đáy (chưa đủ để chắc chắn), thấy thì đọc thêm dải trên cùng tìm tiêu đề cửa sổ:
 # - PoE2 rê vào đồ đang mặc không có sockets: dòng gợi ý chỉ còn "Pick Up"/"Drop" (có thể có cả lúc nhặt đồ dưới đất)
