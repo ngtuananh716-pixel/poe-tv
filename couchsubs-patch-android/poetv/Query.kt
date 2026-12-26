@@ -265,7 +265,7 @@ object Query {
         // đồ trắng: giá nằm ở base; cluster jewel: Large/Medium/Small giá khác hẳn
         if ((it.rarity == "Normal" || byBase || it.category == "Cluster Jewel") && it.base.isNotEmpty()) qq.put("type", it.base)
 
-        val cat = PoeData.TRADE_CATEGORY[it.category]
+        val cat = PoeData.tradeCategory(it.category, game)
         val tf = obj("rarity" to obj("option" to "nonunique"))
         if (cat != null) tf.put("category", obj("option" to cat)) else qq.put("type", it.base)
         flt.put("type_filters", obj("filters" to tf))

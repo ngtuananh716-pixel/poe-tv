@@ -4,7 +4,7 @@ Chạy: cd poe_tv && PYTHONPATH=. python ../tools/android_data.py <thư mục ra
 import json, re, sys
 from pathlib import Path
 from poe_tv import data
-from poe_tv.data import template_key, _resolve
+from poe_tv.data import RESOLVE_BY_TEST, first_explicit, group_options, template_key, _resolve
 
 
 def matcher_opts(cands):
@@ -24,18 +24,17 @@ def matcher_opts(cands):
                 matcher["string"].count("#"), entry.get("better", 1), enc[0] if enc else None,
                 bool(all_ids.get("implicit"))]
 
-    if group and group["resolve"]["strat"] == "select":
+    if group and group["resolve"]["strat"] in RESOLVE_BY_TEST:
         out = []
-        for idx, test in enumerate(group["resolve"]["test"]):
-            chosen = group["stats"][idx]
+        for test, chosen in zip(*group_options(group)):
             em = next(((e, m) for e, m in items if e is chosen), None)
             if em is None:
                 m = next((m for m in chosen["matchers"] if template_key(m["string"]) == template_key(items[0][1]["string"])),
-                         items[0][1])      # bản Python báo lỗi ở đây (StopIteration); Android dùng câu chữ của dòng đã khớp
+                         items[0][1])
                 em = (chosen, m)
             out.append(pack(test, *em))
         return out
-    return [pack(None, *items[0])]
+    return [pack(None, *first_explicit(group, items))]
 
 
 def main(out_dir):
@@ -52,10 +51,7 @@ def main(out_dir):
                 idx = next((i for i, o in enumerate(opts) if o[0] is not None and data._category_matches(cat, o[0])), -1)
                 if idx == -1:
                     idx = next((i for i, o in enumerate(opts) if o[0] is None), 0)
-                try:
-                    e, m = _resolve(cands, cat)
-                except StopIteration:
-                    continue
+                e, m = _resolve(cands, cat)
                 assert opts[idx][1] == e["ref"] and opts[idx][5] == m["string"].count("#"), (key, cat)
             mods.append([key, opts])
         doc = {

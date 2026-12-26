@@ -1,4 +1,6 @@
 Dữ liệu món đồ và mod PoE2 lấy từ Exiled Exchange 2 (https://github.com/Kvan7/Exiled-Exchange-2, giấy phép MIT,
 xem LICENSE-exiled-exchange-2.txt), thư mục renderer/public/data/en, commit:
-cca30662bf31eaf38bd711e2ec1a6b899a06c40e 2026-09-06 15:51:34 -0500
-Khi PoE2 có league mới (vd 1.0 ngày 11/12/2026), chép lại 2 file items.ndjson và stats.ndjson từ bản EE2 mới nhất.
+153d8ecf23a97d9e053d5af62962456b66f603e9 2026-12-17 16:45:19 -0600 (nhánh dev, dữ liệu PoE2 1.0, chép ngày 26/12/2026)
+Khi PoE2 có league hoặc bản lớn mới, chép lại 2 file items.ndjson và stats.ndjson từ bản EE2 mới nhất, rồi sinh lại
+fixture.json (tools/android_fixture.py). Từ 1.0 nhóm mod có thêm kiểu trivial-merge, only-type, filter, with-ref: xem
+_resolve trong poe_tv/data.py.

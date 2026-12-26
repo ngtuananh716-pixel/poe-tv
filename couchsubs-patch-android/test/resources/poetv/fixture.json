@@ -10870,6 +10870,13 @@
     "title": "Beetlebite",
     "mods": [
      {
+      "ref": "Grants Skill: Level # Beetle Swarm",
+      "values": [
+       15.0
+      ],
+      "kind": "implicit"
+     },
+     {
       "ref": "#% increased Movement Speed",
       "values": [
        19.0
@@ -10894,6 +10901,13 @@
      {
       "ref": "Aggravate Bleeding on Enemies when they Enter your Presence",
       "values": [],
+      "kind": "explicit"
+     },
+     {
+      "ref": "#% chance to Knock Back Bleeding Enemies with Hits",
+      "values": [
+       50.0
+      ],
       "kind": "explicit"
      }
     ],
@@ -10929,7 +10943,9 @@
       "price": "asc"
      }
     },
-    "notes": [],
+    "notes": [
+     "Dòng đọc chưa chắc, không dùng để lọc: 50% CHANCE TO KNOCK BACK BLEEDING ENEMIES"
+    ],
     "labels": {
      "req": [],
      "count": [],
@@ -10977,6 +10993,2429 @@
       ],
       "name": "Beetlebite",
       "type": "Threaded Shoes"
+     },
+     "sort": {
+      "price": "asc"
+     }
+    },
+    "picks": []
+   }
+  },
+  {
+   "name": "poe2_tower_shield_1_0",
+   "game": "poe2",
+   "width": 1920,
+   "height": 1080,
+   "marks": [
+    "Price Check"
+   ],
+   "weak": false,
+   "titles": [],
+   "lines": [
+    {
+     "text": "Doom Aegis",
+     "x0": 890.0,
+     "y0": 150.0,
+     "x1": 1030.0,
+     "y1": 180.0
+    },
+    {
+     "text": "Ancestor Tower Shield",
+     "x0": 813.0,
+     "y0": 190.0,
+     "x1": 1107.0,
+     "y1": 220.0
+    },
+    {
+     "text": "Shield",
+     "x0": 918.0,
+     "y0": 250.0,
+     "x1": 1002.0,
+     "y1": 280.0
+    },
+    {
+     "text": "Block chance: 26%",
+     "x0": 841.0,
+     "y0": 286.0,
+     "x1": 1079.0,
+     "y1": 316.0
+    },
+    {
+     "text": "Armour: 512",
+     "x0": 883.0,
+     "y0": 322.0,
+     "x1": 1037.0,
+     "y1": 352.0
+    },
+    {
+     "text": "Requires: Level 65, 100 Str",
+     "x0": 771.0,
+     "y0": 378.0,
+     "x1": 1149.0,
+     "y1": 408.0
+    },
+    {
+     "text": "+92 to maximum Life",
+     "x0": 827.0,
+     "y0": 434.0,
+     "x1": 1093.0,
+     "y1": 464.0
+    },
+    {
+     "text": "8% increased maximum Life",
+     "x0": 785.0,
+     "y0": 470.0,
+     "x1": 1135.0,
+     "y1": 500.0
+    },
+    {
+     "text": "+38% to Fire Resistance",
+     "x0": 799.0,
+     "y0": 506.0,
+     "x1": 1121.0,
+     "y1": 536.0
+    },
+    {
+     "text": "+35% to Cold Resistance",
+     "x0": 799.0,
+     "y0": 542.0,
+     "x1": 1121.0,
+     "y1": 572.0
+    },
+    {
+     "text": "Price Check",
+     "x0": 223.0,
+     "y0": 1030.0,
+     "x1": 377.0,
+     "y1": 1060.0
+    }
+   ],
+   "expect": {
+    "box": [
+     732,
+     139,
+     1187,
+     582
+    ],
+    "header": [
+     "Doom Aegis",
+     "Ancestor Tower Shield"
+    ],
+    "rarity": "Rare",
+    "name": "Doom Aegis",
+    "base": "Ancestor Tower Shield",
+    "category": "Shield",
+    "title": "Ancestor Tower Shield",
+    "mods": [
+     {
+      "ref": "# to maximum Life",
+      "values": [
+       92.0
+      ],
+      "kind": "explicit"
+     },
+     {
+      "ref": "#% increased maximum Life",
+      "values": [
+       8.0
+      ],
+      "kind": "explicit"
+     },
+     {
+      "ref": "#% to Fire Resistance",
+      "values": [
+       38.0
+      ],
+      "kind": "explicit"
+     },
+     {
+      "ref": "#% to Cold Resistance",
+      "values": [
+       35.0
+      ],
+      "kind": "explicit"
+     }
+    ],
+    "props": {
+     "block": [
+      26.0
+     ],
+     "armour": [
+      512.0
+     ],
+     "requires": [
+      65.0,
+      100.0
+     ]
+    },
+    "query": {
+     "query": {
+      "status": {
+       "option": "securable"
+      },
+      "filters": {
+       "type_filters": {
+        "filters": {
+         "rarity": {
+          "option": "nonunique"
+         },
+         "category": {
+          "option": "armour.towershield"
+         }
+        }
+       },
+       "equipment_filters": {
+        "filters": {
+         "ar": {
+          "min": 460
+         }
+        }
+       }
+      },
+      "stats": [
+       {
+        "type": "and",
+        "filters": []
+       },
+       {
+        "type": "count",
+        "value": {
+         "min": 2
+        },
+        "filters": [
+         {
+          "id": "pseudo.pseudo_total_life",
+          "value": {
+           "min": 82
+          }
+         },
+         {
+          "id": "pseudo.pseudo_total_elemental_resistance",
+          "value": {
+           "min": 65
+          }
+         },
+         {
+          "id": "explicit.stat_983749596",
+          "value": {
+           "min": 7
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "sort": {
+      "price": "asc"
+     }
+    },
+    "notes": [],
+    "labels": {
+     "req": [
+      "Giáp ≥ 460"
+     ],
+     "count": [
+      "Máu ≥ 82",
+      "K.NT ≥ 65",
+      "%Máu ≥ 7%"
+     ],
+     "need": 2,
+     "of": 3
+    },
+    "filter_lines": [
+     "Lọc:",
+     "• Giáp ≥ 460",
+     "Đủ ≥2/3 dòng:",
+     "• Máu ≥ 82",
+     "• K.NT ≥ 65",
+     "• %Máu ≥ 7%"
+    ],
+    "query_all": {
+     "query": {
+      "status": {
+       "option": "securable"
+      },
+      "filters": {
+       "type_filters": {
+        "filters": {
+         "rarity": {
+          "option": "nonunique"
+         },
+         "category": {
+          "option": "armour.towershield"
+         }
+        }
+       },
+       "equipment_filters": {
+        "filters": {
+         "ar": {
+          "min": 460
+         }
+        }
+       }
+      },
+      "stats": [
+       {
+        "type": "and",
+        "filters": []
+       },
+       {
+        "type": "count",
+        "value": {
+         "min": 3
+        },
+        "filters": [
+         {
+          "id": "pseudo.pseudo_total_life",
+          "value": {
+           "min": 82
+          }
+         },
+         {
+          "id": "pseudo.pseudo_total_elemental_resistance",
+          "value": {
+           "min": 65
+          }
+         },
+         {
+          "id": "explicit.stat_983749596",
+          "value": {
+           "min": 7
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "sort": {
+      "price": "asc"
+     }
+    },
+    "labels_all": {
+     "req": [
+      "Giáp ≥ 460"
+     ],
+     "count": [
+      "Máu ≥ 82",
+      "K.NT ≥ 65",
+      "%Máu ≥ 7%"
+     ],
+     "need": 3,
+     "of": 3
+    },
+    "filter_lines_all": [
+     "Lọc:",
+     "• Giáp ≥ 460",
+     "Tất cả 3 dòng:",
+     "• Máu ≥ 82",
+     "• K.NT ≥ 65",
+     "• %Máu ≥ 7%"
+    ],
+    "query_strict_base": {
+     "query": {
+      "status": {
+       "option": "securable"
+      },
+      "filters": {
+       "type_filters": {
+        "filters": {
+         "rarity": {
+          "option": "nonunique"
+         },
+         "category": {
+          "option": "armour.towershield"
+         }
+        }
+       },
+       "equipment_filters": {
+        "filters": {
+         "ar": {
+          "min": 512
+         }
+        }
+       }
+      },
+      "stats": [
+       {
+        "type": "and",
+        "filters": []
+       },
+       {
+        "type": "count",
+        "value": {
+         "min": 2
+        },
+        "filters": [
+         {
+          "id": "pseudo.pseudo_total_life",
+          "value": {
+           "min": 92
+          }
+         },
+         {
+          "id": "pseudo.pseudo_total_elemental_resistance",
+          "value": {
+           "min": 73
+          }
+         },
+         {
+          "id": "explicit.stat_983749596",
+          "value": {
+           "min": 8
+          }
+         }
+        ]
+       }
+      ],
+      "type": "Ancestor Tower Shield"
+     },
+     "sort": {
+      "price": "asc"
+     }
+    },
+    "picks": [
+     {
+      "mode": {
+       "strict": false,
+       "by_base": false,
+       "all_lines": false
+      },
+      "rows": [
+       {
+        "key": "base",
+        "section": "base",
+        "text": "Đúng base: Ancestor Tower Shield",
+        "on": false,
+        "enabled": true,
+        "tag": null,
+        "show_min": null
+       },
+       {
+        "key": "g_ar",
+        "section": "gear",
+        "text": "Giáp 512",
+        "on": true,
+        "enabled": true,
+        "tag": null,
+        "show_min": 460
+       },
+       {
+        "key": "m0",
+        "section": "explicit",
+        "text": "+92 to maximum Life",
+        "on": true,
+        "enabled": true,
+        "tag": "→ gộp vào Máu tổng",
+        "show_min": 82
+       },
+       {
+        "key": "m1",
+        "section": "explicit",
+        "text": "8% increased maximum Life",
+        "on": true,
+        "enabled": true,
+        "tag": null,
+        "show_min": 7
+       },
+       {
+        "key": "m2",
+        "section": "explicit",
+        "text": "+38% to Fire Resistance",
+        "on": true,
+        "enabled": true,
+        "tag": "→ gộp vào K.NT tổng",
+        "show_min": 34
+       },
+       {
+        "key": "m3",
+        "section": "explicit",
+        "text": "+35% to Cold Resistance",
+        "on": true,
+        "enabled": true,
+        "tag": "→ gộp vào K.NT tổng",
+        "show_min": 31
+       }
+      ],
+      "slots": 6,
+      "n_explicit": 4,
+      "need": 2,
+      "m0": 3,
+      "builds": [
+       {
+        "sel": {
+         "on": {},
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "nonunique"
+             },
+             "category": {
+              "option": "armour.towershield"
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "ar": {
+              "min": 460
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           },
+           {
+            "type": "count",
+            "value": {
+             "min": 2
+            },
+            "filters": [
+             {
+              "id": "pseudo.pseudo_total_life",
+              "value": {
+               "min": 82
+              }
+             },
+             {
+              "id": "pseudo.pseudo_total_elemental_resistance",
+              "value": {
+               "min": 65
+              }
+             },
+             {
+              "id": "explicit.stat_983749596",
+              "value": {
+               "min": 7
+              }
+             }
+            ]
+           }
+          ]
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Giáp ≥ 460"
+         ],
+         "stats": [
+          "Máu tổng ≥ 82",
+          "K.NT tổng ≥ 65",
+          "%Máu ≥ 7%"
+         ],
+         "need": 2,
+         "of": 3
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": false,
+          "g_ar": true,
+          "m0": true,
+          "m1": true,
+          "m2": true,
+          "m3": true
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "nonunique"
+             },
+             "category": {
+              "option": "armour.towershield"
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "ar": {
+              "min": 460
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           },
+           {
+            "type": "count",
+            "value": {
+             "min": 2
+            },
+            "filters": [
+             {
+              "id": "pseudo.pseudo_total_life",
+              "value": {
+               "min": 82
+              }
+             },
+             {
+              "id": "pseudo.pseudo_total_elemental_resistance",
+              "value": {
+               "min": 65
+              }
+             },
+             {
+              "id": "explicit.stat_983749596",
+              "value": {
+               "min": 7
+              }
+             }
+            ]
+           }
+          ]
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Giáp ≥ 460"
+         ],
+         "stats": [
+          "Máu tổng ≥ 82",
+          "K.NT tổng ≥ 65",
+          "%Máu ≥ 7%"
+         ],
+         "need": 2,
+         "of": 3
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": false,
+          "g_ar": true,
+          "m0": false,
+          "m1": false,
+          "m2": false,
+          "m3": false
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "nonunique"
+             },
+             "category": {
+              "option": "armour.towershield"
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "ar": {
+              "min": 460
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ]
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Giáp ≥ 460"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": false,
+          "g_ar": true,
+          "m0": true,
+          "m1": true,
+          "m2": true,
+          "m3": true
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "nonunique"
+             },
+             "category": {
+              "option": "armour.towershield"
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "ar": {
+              "min": 460
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           },
+           {
+            "type": "count",
+            "value": {
+             "min": 2
+            },
+            "filters": [
+             {
+              "id": "pseudo.pseudo_total_life",
+              "value": {
+               "min": 82
+              }
+             },
+             {
+              "id": "pseudo.pseudo_total_elemental_resistance",
+              "value": {
+               "min": 65
+              }
+             },
+             {
+              "id": "explicit.stat_983749596",
+              "value": {
+               "min": 7
+              }
+             }
+            ]
+           }
+          ]
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Giáp ≥ 460"
+         ],
+         "stats": [
+          "Máu tổng ≥ 82",
+          "K.NT tổng ≥ 65",
+          "%Máu ≥ 7%"
+         ],
+         "need": 2,
+         "of": 3
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "m0": false,
+          "g_ar": true
+         },
+         "edit": {
+          "g_ar": 465
+         },
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "nonunique"
+             },
+             "category": {
+              "option": "armour.towershield"
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "ar": {
+              "min": 465
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": [
+             {
+              "id": "pseudo.pseudo_total_elemental_resistance",
+              "value": {
+               "min": 65
+              }
+             },
+             {
+              "id": "explicit.stat_983749596",
+              "value": {
+               "min": 7
+              }
+             }
+            ]
+           }
+          ]
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Giáp ≥ 465"
+         ],
+         "stats": [
+          "K.NT tổng ≥ 65",
+          "%Máu ≥ 7%"
+         ],
+         "need": 2,
+         "of": 2
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "m0": false,
+          "g_ar": true
+         },
+         "edit": {
+          "g_ar": 465
+         },
+         "need": 1
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "nonunique"
+             },
+             "category": {
+              "option": "armour.towershield"
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "ar": {
+              "min": 465
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           },
+           {
+            "type": "count",
+            "value": {
+             "min": 1
+            },
+            "filters": [
+             {
+              "id": "pseudo.pseudo_total_elemental_resistance",
+              "value": {
+               "min": 65
+              }
+             },
+             {
+              "id": "explicit.stat_983749596",
+              "value": {
+               "min": 7
+              }
+             }
+            ]
+           }
+          ]
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Giáp ≥ 465"
+         ],
+         "stats": [
+          "K.NT tổng ≥ 65",
+          "%Máu ≥ 7%"
+         ],
+         "need": 1,
+         "of": 2
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true
+         },
+         "edit": {
+          "m0": 7,
+          "m2": 7,
+          "m3": 7
+         },
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "nonunique"
+             },
+             "category": {
+              "option": "armour.towershield"
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "ar": {
+              "min": 460
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           },
+           {
+            "type": "count",
+            "value": {
+             "min": 2
+            },
+            "filters": [
+             {
+              "id": "pseudo.pseudo_total_life",
+              "value": {
+               "min": 7
+              }
+             },
+             {
+              "id": "pseudo.pseudo_total_elemental_resistance",
+              "value": {
+               "min": 14
+              }
+             },
+             {
+              "id": "explicit.stat_983749596",
+              "value": {
+               "min": 7
+              }
+             }
+            ]
+           }
+          ],
+          "type": "Ancestor Tower Shield"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Ancestor Tower Shield",
+          "Giáp ≥ 460"
+         ],
+         "stats": [
+          "Máu tổng ≥ 7",
+          "K.NT tổng ≥ 14",
+          "%Máu ≥ 7%"
+         ],
+         "need": 2,
+         "of": 3
+        }
+       }
+      ]
+     },
+     {
+      "mode": {
+       "strict": false,
+       "by_base": false,
+       "all_lines": true
+      },
+      "rows": [
+       {
+        "key": "base",
+        "section": "base",
+        "text": "Đúng base: Ancestor Tower Shield",
+        "on": false,
+        "enabled": true,
+        "tag": null,
+        "show_min": null
+       },
+       {
+        "key": "g_ar",
+        "section": "gear",
+        "text": "Giáp 512",
+        "on": true,
+        "enabled": true,
+        "tag": null,
+        "show_min": 460
+       },
+       {
+        "key": "m0",
+        "section": "explicit",
+        "text": "+92 to maximum Life",
+        "on": true,
+        "enabled": true,
+        "tag": "→ gộp vào Máu tổng",
+        "show_min": 82
+       },
+       {
+        "key": "m1",
+        "section": "explicit",
+        "text": "8% increased maximum Life",
+        "on": true,
+        "enabled": true,
+        "tag": null,
+        "show_min": 7
+       },
+       {
+        "key": "m2",
+        "section": "explicit",
+        "text": "+38% to Fire Resistance",
+        "on": true,
+        "enabled": true,
+        "tag": "→ gộp vào K.NT tổng",
+        "show_min": 34
+       },
+       {
+        "key": "m3",
+        "section": "explicit",
+        "text": "+35% to Cold Resistance",
+        "on": true,
+        "enabled": true,
+        "tag": "→ gộp vào K.NT tổng",
+        "show_min": 31
+       }
+      ],
+      "slots": 6,
+      "n_explicit": 4,
+      "need": 3,
+      "m0": 3,
+      "builds": [
+       {
+        "sel": {
+         "on": {},
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "nonunique"
+             },
+             "category": {
+              "option": "armour.towershield"
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "ar": {
+              "min": 460
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           },
+           {
+            "type": "count",
+            "value": {
+             "min": 3
+            },
+            "filters": [
+             {
+              "id": "pseudo.pseudo_total_life",
+              "value": {
+               "min": 82
+              }
+             },
+             {
+              "id": "pseudo.pseudo_total_elemental_resistance",
+              "value": {
+               "min": 65
+              }
+             },
+             {
+              "id": "explicit.stat_983749596",
+              "value": {
+               "min": 7
+              }
+             }
+            ]
+           }
+          ]
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Giáp ≥ 460"
+         ],
+         "stats": [
+          "Máu tổng ≥ 82",
+          "K.NT tổng ≥ 65",
+          "%Máu ≥ 7%"
+         ],
+         "need": 3,
+         "of": 3
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": false,
+          "g_ar": true,
+          "m0": true,
+          "m1": true,
+          "m2": true,
+          "m3": true
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "nonunique"
+             },
+             "category": {
+              "option": "armour.towershield"
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "ar": {
+              "min": 460
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           },
+           {
+            "type": "count",
+            "value": {
+             "min": 3
+            },
+            "filters": [
+             {
+              "id": "pseudo.pseudo_total_life",
+              "value": {
+               "min": 82
+              }
+             },
+             {
+              "id": "pseudo.pseudo_total_elemental_resistance",
+              "value": {
+               "min": 65
+              }
+             },
+             {
+              "id": "explicit.stat_983749596",
+              "value": {
+               "min": 7
+              }
+             }
+            ]
+           }
+          ]
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Giáp ≥ 460"
+         ],
+         "stats": [
+          "Máu tổng ≥ 82",
+          "K.NT tổng ≥ 65",
+          "%Máu ≥ 7%"
+         ],
+         "need": 3,
+         "of": 3
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": false,
+          "g_ar": true,
+          "m0": false,
+          "m1": false,
+          "m2": false,
+          "m3": false
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "nonunique"
+             },
+             "category": {
+              "option": "armour.towershield"
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "ar": {
+              "min": 460
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ]
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Giáp ≥ 460"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": false,
+          "g_ar": true,
+          "m0": true,
+          "m1": true,
+          "m2": true,
+          "m3": true
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "nonunique"
+             },
+             "category": {
+              "option": "armour.towershield"
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "ar": {
+              "min": 460
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           },
+           {
+            "type": "count",
+            "value": {
+             "min": 3
+            },
+            "filters": [
+             {
+              "id": "pseudo.pseudo_total_life",
+              "value": {
+               "min": 82
+              }
+             },
+             {
+              "id": "pseudo.pseudo_total_elemental_resistance",
+              "value": {
+               "min": 65
+              }
+             },
+             {
+              "id": "explicit.stat_983749596",
+              "value": {
+               "min": 7
+              }
+             }
+            ]
+           }
+          ]
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Giáp ≥ 460"
+         ],
+         "stats": [
+          "Máu tổng ≥ 82",
+          "K.NT tổng ≥ 65",
+          "%Máu ≥ 7%"
+         ],
+         "need": 3,
+         "of": 3
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "m0": false,
+          "g_ar": true
+         },
+         "edit": {
+          "g_ar": 465
+         },
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "nonunique"
+             },
+             "category": {
+              "option": "armour.towershield"
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "ar": {
+              "min": 465
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": [
+             {
+              "id": "pseudo.pseudo_total_elemental_resistance",
+              "value": {
+               "min": 65
+              }
+             },
+             {
+              "id": "explicit.stat_983749596",
+              "value": {
+               "min": 7
+              }
+             }
+            ]
+           }
+          ]
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Giáp ≥ 465"
+         ],
+         "stats": [
+          "K.NT tổng ≥ 65",
+          "%Máu ≥ 7%"
+         ],
+         "need": 2,
+         "of": 2
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "m0": false,
+          "g_ar": true
+         },
+         "edit": {
+          "g_ar": 465
+         },
+         "need": 1
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "nonunique"
+             },
+             "category": {
+              "option": "armour.towershield"
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "ar": {
+              "min": 465
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           },
+           {
+            "type": "count",
+            "value": {
+             "min": 1
+            },
+            "filters": [
+             {
+              "id": "pseudo.pseudo_total_elemental_resistance",
+              "value": {
+               "min": 65
+              }
+             },
+             {
+              "id": "explicit.stat_983749596",
+              "value": {
+               "min": 7
+              }
+             }
+            ]
+           }
+          ]
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Giáp ≥ 465"
+         ],
+         "stats": [
+          "K.NT tổng ≥ 65",
+          "%Máu ≥ 7%"
+         ],
+         "need": 1,
+         "of": 2
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true
+         },
+         "edit": {
+          "m0": 7,
+          "m2": 7,
+          "m3": 7
+         },
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "nonunique"
+             },
+             "category": {
+              "option": "armour.towershield"
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "ar": {
+              "min": 460
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           },
+           {
+            "type": "count",
+            "value": {
+             "min": 3
+            },
+            "filters": [
+             {
+              "id": "pseudo.pseudo_total_life",
+              "value": {
+               "min": 7
+              }
+             },
+             {
+              "id": "pseudo.pseudo_total_elemental_resistance",
+              "value": {
+               "min": 14
+              }
+             },
+             {
+              "id": "explicit.stat_983749596",
+              "value": {
+               "min": 7
+              }
+             }
+            ]
+           }
+          ],
+          "type": "Ancestor Tower Shield"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Ancestor Tower Shield",
+          "Giáp ≥ 460"
+         ],
+         "stats": [
+          "Máu tổng ≥ 7",
+          "K.NT tổng ≥ 14",
+          "%Máu ≥ 7%"
+         ],
+         "need": 3,
+         "of": 3
+        }
+       }
+      ]
+     },
+     {
+      "mode": {
+       "strict": true,
+       "by_base": true,
+       "all_lines": false
+      },
+      "rows": [
+       {
+        "key": "base",
+        "section": "base",
+        "text": "Đúng base: Ancestor Tower Shield",
+        "on": true,
+        "enabled": true,
+        "tag": null,
+        "show_min": null
+       },
+       {
+        "key": "g_ar",
+        "section": "gear",
+        "text": "Giáp 512",
+        "on": true,
+        "enabled": true,
+        "tag": null,
+        "show_min": 512
+       },
+       {
+        "key": "m0",
+        "section": "explicit",
+        "text": "+92 to maximum Life",
+        "on": true,
+        "enabled": true,
+        "tag": "→ gộp vào Máu tổng",
+        "show_min": 92
+       },
+       {
+        "key": "m1",
+        "section": "explicit",
+        "text": "8% increased maximum Life",
+        "on": true,
+        "enabled": true,
+        "tag": null,
+        "show_min": 8
+       },
+       {
+        "key": "m2",
+        "section": "explicit",
+        "text": "+38% to Fire Resistance",
+        "on": true,
+        "enabled": true,
+        "tag": "→ gộp vào K.NT tổng",
+        "show_min": 38
+       },
+       {
+        "key": "m3",
+        "section": "explicit",
+        "text": "+35% to Cold Resistance",
+        "on": true,
+        "enabled": true,
+        "tag": "→ gộp vào K.NT tổng",
+        "show_min": 35
+       }
+      ],
+      "slots": 6,
+      "n_explicit": 4,
+      "need": 2,
+      "m0": 3,
+      "builds": [
+       {
+        "sel": {
+         "on": {},
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "nonunique"
+             },
+             "category": {
+              "option": "armour.towershield"
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "ar": {
+              "min": 512
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           },
+           {
+            "type": "count",
+            "value": {
+             "min": 2
+            },
+            "filters": [
+             {
+              "id": "pseudo.pseudo_total_life",
+              "value": {
+               "min": 92
+              }
+             },
+             {
+              "id": "pseudo.pseudo_total_elemental_resistance",
+              "value": {
+               "min": 73
+              }
+             },
+             {
+              "id": "explicit.stat_983749596",
+              "value": {
+               "min": 8
+              }
+             }
+            ]
+           }
+          ],
+          "type": "Ancestor Tower Shield"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Ancestor Tower Shield",
+          "Giáp ≥ 512"
+         ],
+         "stats": [
+          "Máu tổng ≥ 92",
+          "K.NT tổng ≥ 73",
+          "%Máu ≥ 8%"
+         ],
+         "need": 2,
+         "of": 3
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true,
+          "g_ar": true,
+          "m0": true,
+          "m1": true,
+          "m2": true,
+          "m3": true
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "nonunique"
+             },
+             "category": {
+              "option": "armour.towershield"
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "ar": {
+              "min": 512
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           },
+           {
+            "type": "count",
+            "value": {
+             "min": 2
+            },
+            "filters": [
+             {
+              "id": "pseudo.pseudo_total_life",
+              "value": {
+               "min": 92
+              }
+             },
+             {
+              "id": "pseudo.pseudo_total_elemental_resistance",
+              "value": {
+               "min": 73
+              }
+             },
+             {
+              "id": "explicit.stat_983749596",
+              "value": {
+               "min": 8
+              }
+             }
+            ]
+           }
+          ],
+          "type": "Ancestor Tower Shield"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Ancestor Tower Shield",
+          "Giáp ≥ 512"
+         ],
+         "stats": [
+          "Máu tổng ≥ 92",
+          "K.NT tổng ≥ 73",
+          "%Máu ≥ 8%"
+         ],
+         "need": 2,
+         "of": 3
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true,
+          "g_ar": true,
+          "m0": false,
+          "m1": false,
+          "m2": false,
+          "m3": false
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "nonunique"
+             },
+             "category": {
+              "option": "armour.towershield"
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "ar": {
+              "min": 512
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Ancestor Tower Shield"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Ancestor Tower Shield",
+          "Giáp ≥ 512"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true,
+          "g_ar": true,
+          "m0": true,
+          "m1": true,
+          "m2": true,
+          "m3": true
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "nonunique"
+             },
+             "category": {
+              "option": "armour.towershield"
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "ar": {
+              "min": 512
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           },
+           {
+            "type": "count",
+            "value": {
+             "min": 2
+            },
+            "filters": [
+             {
+              "id": "pseudo.pseudo_total_life",
+              "value": {
+               "min": 92
+              }
+             },
+             {
+              "id": "pseudo.pseudo_total_elemental_resistance",
+              "value": {
+               "min": 73
+              }
+             },
+             {
+              "id": "explicit.stat_983749596",
+              "value": {
+               "min": 8
+              }
+             }
+            ]
+           }
+          ],
+          "type": "Ancestor Tower Shield"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Ancestor Tower Shield",
+          "Giáp ≥ 512"
+         ],
+         "stats": [
+          "Máu tổng ≥ 92",
+          "K.NT tổng ≥ 73",
+          "%Máu ≥ 8%"
+         ],
+         "need": 2,
+         "of": 3
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "m0": false,
+          "g_ar": true
+         },
+         "edit": {
+          "g_ar": 517
+         },
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "nonunique"
+             },
+             "category": {
+              "option": "armour.towershield"
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "ar": {
+              "min": 517
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": [
+             {
+              "id": "pseudo.pseudo_total_elemental_resistance",
+              "value": {
+               "min": 73
+              }
+             },
+             {
+              "id": "explicit.stat_983749596",
+              "value": {
+               "min": 8
+              }
+             }
+            ]
+           }
+          ],
+          "type": "Ancestor Tower Shield"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Ancestor Tower Shield",
+          "Giáp ≥ 517"
+         ],
+         "stats": [
+          "K.NT tổng ≥ 73",
+          "%Máu ≥ 8%"
+         ],
+         "need": 2,
+         "of": 2
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "m0": false,
+          "g_ar": true
+         },
+         "edit": {
+          "g_ar": 517
+         },
+         "need": 1
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "nonunique"
+             },
+             "category": {
+              "option": "armour.towershield"
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "ar": {
+              "min": 517
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           },
+           {
+            "type": "count",
+            "value": {
+             "min": 1
+            },
+            "filters": [
+             {
+              "id": "pseudo.pseudo_total_elemental_resistance",
+              "value": {
+               "min": 73
+              }
+             },
+             {
+              "id": "explicit.stat_983749596",
+              "value": {
+               "min": 8
+              }
+             }
+            ]
+           }
+          ],
+          "type": "Ancestor Tower Shield"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Ancestor Tower Shield",
+          "Giáp ≥ 517"
+         ],
+         "stats": [
+          "K.NT tổng ≥ 73",
+          "%Máu ≥ 8%"
+         ],
+         "need": 1,
+         "of": 2
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true
+         },
+         "edit": {
+          "m0": 7,
+          "m2": 7,
+          "m3": 7
+         },
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "nonunique"
+             },
+             "category": {
+              "option": "armour.towershield"
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "ar": {
+              "min": 512
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           },
+           {
+            "type": "count",
+            "value": {
+             "min": 2
+            },
+            "filters": [
+             {
+              "id": "pseudo.pseudo_total_life",
+              "value": {
+               "min": 7
+              }
+             },
+             {
+              "id": "pseudo.pseudo_total_elemental_resistance",
+              "value": {
+               "min": 14
+              }
+             },
+             {
+              "id": "explicit.stat_983749596",
+              "value": {
+               "min": 8
+              }
+             }
+            ]
+           }
+          ],
+          "type": "Ancestor Tower Shield"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Ancestor Tower Shield",
+          "Giáp ≥ 512"
+         ],
+         "stats": [
+          "Máu tổng ≥ 7",
+          "K.NT tổng ≥ 14",
+          "%Máu ≥ 8%"
+         ],
+         "need": 2,
+         "of": 3
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "poe2_caged_mammoth_1_0",
+   "game": "poe2",
+   "width": 1920,
+   "height": 1080,
+   "marks": [
+    "Price Check"
+   ],
+   "weak": false,
+   "titles": [],
+   "lines": [
+    {
+     "text": "Caged Mammoth",
+     "x0": 869.0,
+     "y0": 150.0,
+     "x1": 1051.0,
+     "y1": 180.0
+    },
+    {
+     "text": "Titan Mitts",
+     "x0": 883.0,
+     "y0": 190.0,
+     "x1": 1037.0,
+     "y1": 220.0
+    },
+    {
+     "text": "Gloves",
+     "x0": 918.0,
+     "y0": 250.0,
+     "x1": 1002.0,
+     "y1": 280.0
+    },
+    {
+     "text": "Armour: 402",
+     "x0": 883.0,
+     "y0": 286.0,
+     "x1": 1037.0,
+     "y1": 316.0
+    },
+    {
+     "text": "Requires: Level 65, 100 Str",
+     "x0": 771.0,
+     "y0": 342.0,
+     "x1": 1149.0,
+     "y1": 372.0
+    },
+    {
+     "text": "20% increased Attack Speed",
+     "x0": 778.0,
+     "y0": 398.0,
+     "x1": 1142.0,
+     "y1": 428.0
+    },
+    {
+     "text": "+30% to Cold Resistance",
+     "x0": 799.0,
+     "y0": 434.0,
+     "x1": 1121.0,
+     "y1": 464.0
+    },
+    {
+     "text": "Price Check",
+     "x0": 223.0,
+     "y0": 1030.0,
+     "x1": 377.0,
+     "y1": 1060.0
+    }
+   ],
+   "expect": {
+    "box": [
+     732,
+     139,
+     1187,
+     474
+    ],
+    "header": [
+     "Caged Mammoth",
+     "Titan Mitts"
+    ],
+    "rarity": "Unique",
+    "name": "Caged Mammoth",
+    "base": "Titan Mitts",
+    "category": "Gloves",
+    "title": "Caged Mammoth",
+    "mods": [
+     {
+      "ref": "#% increased Attack Speed",
+      "values": [
+       20.0
+      ],
+      "kind": "explicit"
+     },
+     {
+      "ref": "#% to Cold Resistance",
+      "values": [
+       30.0
+      ],
+      "kind": "explicit"
+     }
+    ],
+    "props": {
+     "armour": [
+      402.0
+     ],
+     "requires": [
+      65.0,
+      100.0
+     ]
+    },
+    "query": {
+     "query": {
+      "status": {
+       "option": "securable"
+      },
+      "filters": {},
+      "stats": [
+       {
+        "type": "and",
+        "filters": []
+       }
+      ],
+      "name": "Caged Mammoth",
+      "type": "Titan Mitts"
+     },
+     "sort": {
+      "price": "asc"
+     }
+    },
+    "notes": [],
+    "labels": {
+     "req": [],
+     "count": [],
+     "need": 0,
+     "of": 0
+    },
+    "filter_lines": [],
+    "query_all": {
+     "query": {
+      "status": {
+       "option": "securable"
+      },
+      "filters": {},
+      "stats": [
+       {
+        "type": "and",
+        "filters": []
+       }
+      ],
+      "name": "Caged Mammoth",
+      "type": "Titan Mitts"
+     },
+     "sort": {
+      "price": "asc"
+     }
+    },
+    "labels_all": {
+     "req": [],
+     "count": [],
+     "need": 0,
+     "of": 0
+    },
+    "filter_lines_all": [],
+    "query_strict_base": {
+     "query": {
+      "status": {
+       "option": "securable"
+      },
+      "filters": {},
+      "stats": [
+       {
+        "type": "and",
+        "filters": []
+       }
+      ],
+      "name": "Caged Mammoth",
+      "type": "Titan Mitts"
      },
      "sort": {
       "price": "asc"
@@ -15469,7 +17908,7 @@
    "ref": "#% increased Attack Speed",
    "score": 97.5609756097561,
    "n": 1,
-   "eid": "explicit.stat_210067635"
+   "eid": "explicit.stat_681332047"
   },
   {
    "game": "poe2",
@@ -15478,7 +17917,7 @@
    "ref": "# to Spirit",
    "score": 100.0,
    "n": 1,
-   "eid": "explicit.stat_2704225257"
+   "eid": "explicit.stat_3981240776"
   },
   {
    "game": "poe2",
@@ -15488,6 +17927,86 @@
    "score": 100.0,
    "n": 1,
    "eid": "explicit.stat_3556824919"
+  },
+  {
+   "game": "poe2",
+   "cat": "Body Armour",
+   "line": "8% increased maximum Life",
+   "clean": "8% INCREASED MAXIMUM LIFE",
+   "ref": "#% increased maximum Life",
+   "score": 100.0,
+   "n": 1,
+   "eid": "explicit.stat_983749596"
+  },
+  {
+   "game": "poe2",
+   "cat": "Helmet",
+   "line": "8% increased maximum Energy Shield",
+   "clean": "8% INCREASED MAXIMUM ENERGY SHIELD",
+   "ref": "#% increased maximum Energy Shield",
+   "score": 100.0,
+   "n": 1,
+   "eid": "explicit.stat_2482852589"
+  },
+  {
+   "game": "poe2",
+   "cat": "Ring",
+   "line": "15% increased Armour",
+   "clean": "15% INCREASED ARMOUR",
+   "ref": "#% increased Armour",
+   "score": 100.0,
+   "n": 1,
+   "eid": "explicit.stat_2866361420"
+  },
+  {
+   "game": "poe2",
+   "cat": "Body Armour",
+   "line": "15% increased Armour",
+   "clean": "15% INCREASED ARMOUR",
+   "ref": "#% increased Armour",
+   "score": 100.0,
+   "n": 1,
+   "eid": "explicit.stat_1062208444"
+  },
+  {
+   "game": "poe2",
+   "cat": "Body Armour",
+   "line": "+30 to Spirit",
+   "clean": "+30 TO SPIRIT",
+   "ref": "# to Spirit",
+   "score": 100.0,
+   "n": 1,
+   "eid": "explicit.stat_3981240776"
+  },
+  {
+   "game": "poe2",
+   "cat": "Amulet",
+   "line": "+30 to Spirit",
+   "clean": "+30 TO SPIRIT",
+   "ref": "# to Spirit",
+   "score": 100.0,
+   "n": 1,
+   "eid": "explicit.stat_3981240776"
+  },
+  {
+   "game": "poe2",
+   "cat": "Two Hand Sword",
+   "line": "12% increased Attack Speed",
+   "clean": "12% INCREASED ATTACK SPEED",
+   "ref": "#% increased Attack Speed",
+   "score": 100.0,
+   "n": 1,
+   "eid": "explicit.stat_210067635"
+  },
+  {
+   "game": "poe2",
+   "cat": "Gloves",
+   "line": "12% increased Attack Speed",
+   "clean": "12% INCREASED ATTACK SPEED",
+   "ref": "#% increased Attack Speed",
+   "score": 100.0,
+   "n": 1,
+   "eid": "explicit.stat_681332047"
   }
  ],
  "names": [
