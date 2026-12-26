@@ -25,7 +25,7 @@ TIMEOUT = 15
 CUTOFF = 88             # điểm khớp tên khi OCR sai vài chữ
 DIV_FROM = 0.1          # từ 0,1 Divine trở lên ghi bằng div, dưới mức đó ghi bằng ex
 EX_TO = 10              # dưới 10 Divine thì ghi thêm giá quy ra ex
-LOW_DIV, LOW_UNITS = 10, 100    # khớp dưới 10 div VÀ dưới 100 món: "ít giao dịch", giá dễ sai
+LOW_DIV, LOW_UNITS = 10, 20     # khớp dưới 10 div VÀ dưới 20 món: "ít giao dịch", giá dễ sai
 
 # đuôi "(Level 18)" của uncut gem, Thaumaturgic Flux; OCR hay đọc l/1/i lẫn nhau, mất dấu cách và dấu ngoặc
 LEVEL = re.compile(r"[(\[{]?\s*[l1i|]eve[l1i|]\s*:?\s*([0-9lio|]{1,2})\s*[)\]}]?\s*$", re.I)

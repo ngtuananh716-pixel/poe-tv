@@ -257,18 +257,19 @@ for title, total, ls, notes, lab, rates, game in [
 ]:
     price_cases.append({"title": title, "total": total, "listings": ls, "notes": notes, "labels": lab, "rates": rates,
                         "game": game, "lines": price_lines(title, {"total": total, "listings": ls}, notes, lab, rates, game)})
-# giá poe.ninja (đồ bán theo lô PoE2): trả lời mẫu rút gọn, giá thật lúc 11:23–14:46 26/12/2026
+# giá poe.ninja (đồ bán theo lô PoE2): trả lời mẫu rút gọn; rune, verisium, xương Abyss là số thật lúc 14:46 26/12/2026,
+# còn lại là số đặt ra để thử
 from poe_tv import board, ninja
 def _resp(kind, rows):
     return {"core": {"primary": "divine", "rates": {"exalted": 352.4, "chaos": 24.83}},
             "items": [{"id": f"{kind}-{i}", "name": r[0]} for i, r in enumerate(rows)],
             "lines": [{"id": f"{kind}-{i}", "primaryValue": r[1], "volumePrimaryValue": r[2]} for i, r in enumerate(rows)]}
 NINJA = [
-    _resp("runes", [("Warding Rune of Reinforcement", 0.0131, 120), ("Greater Ward Rune", 0.01135, 300),
-                    ("Greater Charging Rune", 0.0105, 200), ("Warding Rune of Courage", 0.0028, 50),
+    _resp("runes", [("Warding Rune of Reinforcement", 0.01375, 2.12), ("Greater Ward Rune", 0.01399, 0.6526),
+                    ("Greater Charging Rune", 0.008922, 0.1546), ("Warding Rune of Courage", 0.002838, 0.001892),
                     ("Rune of the Hunt", 0.5, 4), ("Ancient Rune of Control", 2.0, 40)]),
-    _resp("verisium", [("Thaumaturgic Flux (Level 18)", 0.0024, 40), ("Thaumaturgic Flux (Level 17)", 0.0021, 40),
-                       ("Adaptive Alloy", 0.02, 90)]),
+    _resp("verisium", [("Thaumaturgic Flux (Level 18)", 0.002674, 0.03878), ("Thaumaturgic Flux (Level 17)", 0.0021, 40),
+                       ("Adaptive Alloy", 0.06713, 7.83), ("Rune of Liberation", 0.045, 60)]),
     _resp("abyss", [("Preserved Collarbone", 0.1603, 1266), ("Gnawed Jawbone", 0.01254, 4.38), ("Tecrod's Gaze", 23.07, 900)]),
     _resp("uncut", [("Uncut Skill Gem (Level 19)", 0.4, 500), ("Uncut Skill Gem (Level 20)", 2.4, 900)]),
     _resp("currency", [("Divine Orb", 1, 90000), ("Exalted Orb", 1 / 352.4, 9000), ("Mirror of Kalandra", 3291.6, 9000),
@@ -314,7 +315,7 @@ for name, (W, H, lines) in BOARDS:
                         "rows": [{"name": r.name, "count": r.count, "price": r.entry.name if r.entry else None} for r in rows],
                         "texts": txt, "boxes": board.place(rows, txt, W, H) if rows else [],
                         "area": list(board.area(rows, lines, W, H)) if rows else None})
-assert [len(c["rows"]) for c in board_cases] == [5, 5, 4, 1, 0, 0, 0], [(c["name"], len(c["rows"])) for c in board_cases]
+assert [len(c["rows"]) for c in board_cases] == [5, 6, 4, 1, 0, 0, 0], [(c["name"], len(c["rows"])) for c in board_cases]
 json.dump({"cases": cases, "parse_cases": parse_cases, "mods": checks, "names": names, "price_cases": price_cases,
            "ninja": {"responses": NINJA, "finds": ninja_finds}, "board_cases": board_cases}, open(sys.argv[1], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("ok", [ (c["name"], c.get("expect", {}).get("title")) for c in cases])

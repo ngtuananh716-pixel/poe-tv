@@ -18679,23 +18679,23 @@
     "lines": [
      {
       "id": "runes-0",
-      "primaryValue": 0.0131,
-      "volumePrimaryValue": 120
+      "primaryValue": 0.01375,
+      "volumePrimaryValue": 2.12
      },
      {
       "id": "runes-1",
-      "primaryValue": 0.01135,
-      "volumePrimaryValue": 300
+      "primaryValue": 0.01399,
+      "volumePrimaryValue": 0.6526
      },
      {
       "id": "runes-2",
-      "primaryValue": 0.0105,
-      "volumePrimaryValue": 200
+      "primaryValue": 0.008922,
+      "volumePrimaryValue": 0.1546
      },
      {
       "id": "runes-3",
-      "primaryValue": 0.0028,
-      "volumePrimaryValue": 50
+      "primaryValue": 0.002838,
+      "volumePrimaryValue": 0.001892
      },
      {
       "id": "runes-4",
@@ -18729,13 +18729,17 @@
      {
       "id": "verisium-2",
       "name": "Adaptive Alloy"
+     },
+     {
+      "id": "verisium-3",
+      "name": "Rune of Liberation"
      }
     ],
     "lines": [
      {
       "id": "verisium-0",
-      "primaryValue": 0.0024,
-      "volumePrimaryValue": 40
+      "primaryValue": 0.002674,
+      "volumePrimaryValue": 0.03878
      },
      {
       "id": "verisium-1",
@@ -18744,8 +18748,13 @@
      },
      {
       "id": "verisium-2",
-      "primaryValue": 0.02,
-      "volumePrimaryValue": 90
+      "primaryValue": 0.06713,
+      "volumePrimaryValue": 7.83
+     },
+     {
+      "id": "verisium-3",
+      "primaryValue": 0.045,
+      "volumePrimaryValue": 60
      }
     ]
    },
@@ -18918,7 +18927,8 @@
     "resolve": "thaumaturgicflux",
     "lines": [
      "Thaumaturgic Flux (Level 18)",
-     "≈ 0.85 ex/món"
+     "≈ 0.94 ex/món",
+     "! Ít giao dịch, giá dễ sai"
     ]
    },
    {
@@ -18928,7 +18938,8 @@
     "resolve": "thaumaturgicflux",
     "lines": [
      "Thaumaturgic Flux (Level 18)",
-     "≈ 0.85 ex/món"
+     "≈ 0.94 ex/món",
+     "! Ít giao dịch, giá dễ sai"
     ]
    },
    {
@@ -18948,7 +18959,8 @@
     "resolve": "thaumaturgicflux",
     "lines": [
      "Thaumaturgic Flux (Level 18)",
-     "≈ 0.85 ex/món"
+     "≈ 0.94 ex/món",
+     "! Ít giao dịch, giá dễ sai"
     ]
    },
    {
@@ -19219,39 +19231,39 @@
     }
    ],
    "texts": [
-    "0.85 ex",
-    "0.99 ex",
-    "★ 4.6 ex",
-    "3.7 ex",
-    "4 ex"
+    "0.94 ex ?",
+    "1 ex ?",
+    "4.8 ex",
+    "3.1 ex ?",
+    "★ 4.9 ex"
    ],
    "boxes": [
     [
-     0.239,
+     0.2274,
      0.2462,
      0.2836,
      0.2722
     ],
     [
-     0.2398,
+     0.2456,
      0.3179,
      0.2844,
      0.3439
     ],
     [
-     0.2371,
+     0.2487,
      0.387,
      0.2875,
      0.413
     ],
     [
-     0.2471,
+     0.2355,
      0.4655,
      0.2859,
      0.4915
     ],
     [
-     0.2603,
+     0.2371,
      0.5386,
      0.2875,
      0.5646
@@ -19395,6 +19407,11 @@
      "price": null
     },
     {
+     "name": "Rune of Liberation",
+     "count": 1,
+     "price": "Rune of Liberation"
+    },
+    {
      "name": "Rune of the Hunt",
      "count": 1,
      "price": "Rune of the Hunt"
@@ -19413,9 +19430,10 @@
    "texts": [
     "★ 2 div",
     null,
+    "16 ex",
     "0.5 div ?",
     "0.74 ex",
-    "7 ex"
+    "24 ex"
    ],
    "boxes": [
     [
@@ -19425,6 +19443,12 @@
      0.1593
     ],
     null,
+    [
+     0.5443,
+     0.3235,
+     0.5773,
+     0.3495
+    ],
     [
      0.5227,
      0.4161,
@@ -19438,7 +19462,7 @@
      0.5338
     ],
     [
-     0.5556,
+     0.5498,
      0.6024,
      0.5828,
      0.6284
@@ -19509,14 +19533,14 @@
     }
    ],
    "texts": [
-    "4 ex",
+    "4.9 ex",
     "0.82 div",
     "★ 1 div",
-    "3.7 ex"
+    "3.1 ex ?"
    ],
    "boxes": [
     [
-     0.2593,
+     0.2477,
      0.2741,
      0.2865,
      0.3001
@@ -19534,7 +19558,7 @@
      0.4483
     ],
     [
-     0.2477,
+     0.2361,
      0.4964,
      0.2865,
      0.5224

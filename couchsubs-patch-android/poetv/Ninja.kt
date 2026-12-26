@@ -93,7 +93,9 @@ class Ninja(private val league: () -> String, private val known: Collection<Stri
         }
     }
 
-    @Volatile private var cur: Table? = null
+    /** Bảng giá mới nhất đang có (null = chưa tải được lần nào). */
+    @Volatile var cur: Table? = null
+        private set
     @Volatile private var nextTry = 0L
     @Volatile private var loading = false
 
@@ -152,8 +154,8 @@ class Ninja(private val league: () -> String, private val known: Collection<Stri
         const val CUTOFF = 88.0              // điểm khớp tên khi OCR sai vài chữ
         const val DIV_FROM = 0.1             // từ 0,1 Divine trở lên ghi bằng div, dưới mức đó ghi bằng ex
         const val EX_TO = 10.0               // dưới 10 Divine thì ghi thêm giá quy ra ex
-        const val LOW_DIV = 10.0             // khớp dưới 10 div VÀ dưới 100 món: "ít giao dịch"
-        const val LOW_UNITS = 100.0
+        const val LOW_DIV = 10.0             // khớp dưới 10 div VÀ dưới 20 món: "ít giao dịch"
+        const val LOW_UNITS = 20.0
 
         /** Đuôi "(Level 18)" của uncut gem, Thaumaturgic Flux; OCR hay đọc l/1/i lẫn nhau, mất dấu cách và dấu ngoặc. */
         private val LEVEL = Regex("[(\\[{]?\\s*[l1i|]eve[l1i|]\\s*:?\\s*([0-9lio|]{1,2})\\s*[)\\]}]?\\s*$", RegexOption.IGNORE_CASE)
