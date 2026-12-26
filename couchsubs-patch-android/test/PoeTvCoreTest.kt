@@ -274,6 +274,74 @@ class PoeTvCoreTest {
         }
     }
 
+    private fun linesOf(c: JSONObject): List<Line> = c.getJSONArray("lines").let { ls ->
+        (0 until ls.length()).map { j ->
+            val l = ls.getJSONObject(j)
+            Line(l.getString("text"), l.getDouble("x0"), l.getDouble("y0"), l.getDouble("x1"), l.getDouble("y1"))
+        }
+    }
+
+    private val ninjaTable by lazy {
+        val r = fixture.getJSONObject("ninja").getJSONArray("responses")
+        Ninja.Table((0 until r.length()).map { r.getJSONObject(it) }, data("poe2").bulkNames, 0L)
+    }
+
+    /** Giá poe.ninja cho đồ bán theo lô: tìm đúng món (kể cả OCR sai chữ, có cấp độ), không lấy nhầm món na ná. */
+    @Test fun ninjaPricesMatchPython() {
+        val finds = fixture.getJSONObject("ninja").getJSONArray("finds")
+        assertTrue(finds.length() >= 15)
+        for (i in 0 until finds.length()) {
+            val f = finds.getJSONObject(i)
+            val at = "${f.getString("text")} ${f.opt("level")}"
+            assertEquals(at, str(f, "resolve"), ninjaTable.resolve(f.getString("text")))
+            val e = ninjaTable.find(f.getString("text"), if (f.isNull("level")) null else f.getInt("level"))
+            assertEquals(at, str(f, "name"), e?.name)
+            if (e != null) {
+                val lines = ninjaTable.lines(e)
+                assertEquals(at, f.getJSONArray("lines").toList(), lines.dropLast(1))
+                assertTrue(at, lines.last().startsWith("poe.ninja "))
+                assertTrue(at, lines.all { it.length <= PriceBox.MAX_CHARS })
+            }
+        }
+    }
+
+    /** Bảng "Runeshape Combinations": dòng OCR của 2 ảnh TV thật và ca dựng sẵn; tooltip gem Kalguur không phải bảng. */
+    @Test fun runeshapeBoardMatchesPython() {
+        val cases = fixture.getJSONArray("board_cases")
+        assertTrue(cases.length() >= 6)
+        for (i in 0 until cases.length()) {
+            val c = cases.getJSONObject(i)
+            val name = c.getString("name")
+            val W = c.getInt("width")
+            val H = c.getInt("height")
+            val lines = linesOf(c)
+            assertEquals("$name maybe", c.getBoolean("maybe"), Board.maybe(lines))
+            val rows = Board.find(lines, W, ninjaTable)
+            val er = c.getJSONArray("rows")
+            assertEquals("$name rows", er.length(), rows.size)
+            for (j in rows.indices) {
+                val r = er.getJSONObject(j)
+                assertEquals("$name $j", r.getString("name"), rows[j].name)
+                assertEquals("$name $j", r.getInt("count"), rows[j].count)
+                assertEquals("$name $j", str(r, "price"), rows[j].entry?.name)
+            }
+            val texts = Board.texts(rows, ninjaTable)
+            val et = c.getJSONArray("texts")
+            assertEquals("$name texts", (0 until et.length()).map { if (et.isNull(it)) null else et.getString(it) }, texts)
+            val boxes = Board.place(rows, texts, W, H)
+            val eb = c.getJSONArray("boxes")
+            for (j in boxes.indices) {
+                assertEquals("$name box $j", eb.isNull(j), boxes[j] == null)
+                boxes[j]?.let { b -> for (k in 0..3) assertEquals("$name box $j", eb.getJSONArray(j).getDouble(k), b[k], 1.01e-4) }
+            }
+            if (rows.isNotEmpty()) {
+                assertEquals("$name area", c.getJSONArray("area").toString(), JSONArray(Board.area(rows, lines, W, H).toList()).toString())
+                assertTrue(name, Board.same(rows, rows, H))
+                assertFalse(name, Board.same(rows, rows.drop(1), H))
+            }
+        }
+    }
+
     /**
      * Gợi ý giữ/bán PoE2 1.0 theo giá 0.5.0 (Plan): so với bản tham chiếu Python (cùng quy tắc, cùng dữ liệu
      * poe_tv/data/poe2/ke-hoach-0.5.0.json); ngày theo đồng hồ (ngày 1 = 12/12 từ 02:00 giờ VN); ô đồ bán theo lô.

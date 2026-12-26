@@ -112,9 +112,9 @@ index 74ac6f4..ed57908 100644
              subtitlePort = subtitleServer.start()
              subtitleServer.sendStyle(settings.style)
              liveServer = subtitleServer
-+            // PoE TV: ô giá món đồ (vùng chữ "poe-price") lên TV qua chính máy chủ này.
-+            com.couchsubs.mobile.poetv.PoeTv.attach(this) { text, box ->
-+                subtitleServer.sendRegion(com.couchsubs.mobile.poetv.PriceBox.REGION_ID, text, box,
++            // PoE TV: ô giá món đồ (các vùng chữ "poe-price…") lên TV qua chính máy chủ này.
++            com.couchsubs.mobile.poetv.PoeTv.attach(this) { id, text, box ->
++                subtitleServer.sendRegion(id, text, box,
 +                    if (box == null) null else com.couchsubs.mobile.poetv.PriceBox.LINE)
 +            }
              launchTv(subtitleServer.accessKey)
