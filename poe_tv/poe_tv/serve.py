@@ -28,9 +28,12 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import cv2
 import numpy as np
 
-from . import data, parse, pick, query, tooltip
+from . import board, data, ocr, parse, pick, query, tooltip
+from .ninja import Ninja, fmt_each
 
-REGION_ID = "poe-price"
+REGION_ID = "poe-price"           # ô giá cạnh tooltip; bảng Runeshape: mỗi dòng một ô "poe-price-1", "poe-price-2"…
+KEEP_S = 5                # app TV tự xóa ô không được gửi lại trong 15 giây: gửi lại ô đang hiện sau mỗi bấy nhiêu giây
+BOARD_SCAN_S = 1.0        # đang hiện giá bảng Runeshape: đọc lại bảng mỗi bấy nhiêu giây (bảng cuộn, đổi nội dung)
 GAME_NAME = {"poe1": "PoE1", "poe2": "PoE2"}
 SIG_W, SIG_H = 96, 54     # ảnh thu nhỏ để so khung hình
 PIX_DIFF = 20             # một điểm ảnh đổi hơn mức này (0–255) coi là "đổi"
@@ -195,14 +198,6 @@ def price_lines(title, result, notes, labels=None, rates=None, game="poe1") -> l
     return lines
 
 
-def fmt_each(v: float) -> str:
-    if v >= 10:
-        return f"{v:.0f}"
-    if v >= 1:
-        return f"{v:.1f}".rstrip("0").rstrip(".")
-    return f"{v:.2f}".rstrip("0").rstrip(".")
-
-
 def market_lines(title, mk) -> list[str]:
     """Ô giá theo giao dịch đã khớp trên Currency Exchange (Faustus)."""
     lines = [title]
@@ -276,8 +271,8 @@ def place(tt_box, img_w, img_h, lines) -> list[float]:
     return [round(left, 4), round(top, 4), round(left + w, 4), round(top + h, 4)]
 
 
-def region(text: str, box=None) -> dict:
-    r = {"id": REGION_ID, "text": text}
+def region(text: str, box=None, id: str = REGION_ID) -> dict:
+    r = {"id": id, "text": text}
     if box is not None:
         r["box"] = box
         r["line"] = LINE
@@ -326,6 +321,32 @@ class Watcher:
         self.recent = {}          # nội dung tooltip → (lúc tra, các dòng ô giá): mở lại món vừa xem thì hiện ngay
         self.picks = deque(maxlen=10)   # các món vừa tra (khung "Món vừa tra" trên trang để tự chọn dòng)
         self.pick_seq = 0
+        self.ninja = None         # bảng giá poe.ninja (đồ bán theo lô PoE2), tạo khi cần
+
+    def ninja_for(self, D, trade, game):
+        """Nguồn giá đồ bán theo lô: chỉ PoE2 và chỉ khi có bật tra giá."""
+        if game != "poe2" or trade is None:
+            return None
+        if self.ninja is None:
+            self.ninja = Ninja(trade.pick_league, [*D.others, *D.gems])
+        return self.ninja
+
+    # ---- ô trên TV (gọi khi đang giữ lock) ----
+    def _put(self, regions):
+        """Thay các ô đang hiện bằng [regions]: xóa ô thừa, gửi ô mới hoặc ô đổi nội dung."""
+        old = {r["id"]: r for r in self.shown.get("regions", [])}
+        new = {r["id"]: r for r in regions}
+        self.pending += [region("", id=i) for i in old if i not in new]
+        self.pending += [r for i, r in new.items() if old.get(i) != r]
+        self.shown["regions"], self.shown["sent"] = regions, self.clock()
+
+    def _hide(self):
+        """Xóa mọi ô đang hiện và thôi theo dõi; việc đang chạy cho ô đó thành cũ."""
+        self._put([])
+        self.shown = None
+        self.changed_frames = 0
+        if self.job is not None:
+            self.job["stale"] = True
 
     # ---- gọi từ máy chủ HTTP ----
     def on_frame(self, img: np.ndarray) -> list[dict]:
@@ -342,9 +363,7 @@ class Watcher:
             self.prev = sig
             if not self.price_on:
                 if self.shown is not None:
-                    if not self.shown.get("silent"):
-                        self.pending.append(region(""))
-                    self.shown = None
+                    self._hide()
                 if self.job is not None:
                     self.job["stale"] = True
             elif self.shown is not None:
@@ -353,14 +372,15 @@ class Watcher:
                 else:
                     self.changed_frames = 0
                 if self.changed_frames >= 2:
-                    if not self.shown.get("silent"):
-                        self.pending.append(region(""))
-                    self.shown = None
-                    self.changed_frames = 0
-                    if self.job is not None:
-                        self.job["stale"] = True
+                    self._hide()
+                elif self.shown.get("regions") and now - self.shown["sent"] >= KEEP_S:
+                    self.pending += self.shown["regions"]
+                    self.shown["sent"] = now
             if self.price_on and self.job is None and self.shown is None and now - self.last_done >= self.gap:
                 self.job = start = {"stale": False}
+            elif self.shown is not None and self.shown.get("rows") and self.job is None \
+                    and now - self.last_done >= BOARD_SCAN_S:
+                self.job = start = {"stale": False, "board": self.shown}
         if start is not None:
             if self.threaded:
                 threading.Thread(target=self._run, args=(img.copy(), start), daemon=True).start()
@@ -379,13 +399,25 @@ class Watcher:
                 D, trade, game = self.D, self.trade, self.game
                 strict, by_base, all_lines = self.strict, self.by_base, self.all_lines
             job["game"] = game
+            nj = self.ninja_for(D, trade, game)
+            if job.get("board"):
+                rec["rescan"] = True
+                self._rescan(img, job, nj.table())
+                return
             if self.inventory_only:
                 is_open, marks = tooltip.inventory_open(img)
                 rec["ui"] = marks
                 if not is_open:
                     rec["ui_closed"] = True
                     return          # đang chơi, không mở túi đồ: không tra (đồ dưới đất, chat…)
-            tt = tooltip.find(img, D)
+            if nj is not None:
+                nj.prefetch()
+                lines = ocr.read_fast(img)
+                if board.maybe(lines) and self._board(img, job, lines, nj.table(), rec):
+                    return
+            else:
+                lines = None
+            tt = tooltip.find(img, D, lines=lines)
             rec["ocr_s"] = round(time.time() - t0, 2)
             if not tt:
                 return
@@ -394,8 +426,13 @@ class Watcher:
             inner = inner_box(tt.box, W, H)
             skip = "chưa giám định" if tooltip.unidentified(tt) else None
             it = None if skip else parse.parse(tt.header, tt.lines, D)
-            if it is not None and it.rarity == "Other":
-                skip = "đồ bán theo lô"       # currency, fragment, offering, scarab, essence, thẻ bài…: người dùng bỏ
+            entry = None
+            if it is not None and nj is not None and it.rarity in ("Other", "Gem"):
+                table = nj.table()           # currency, rune, xương, omen, essence, lineage gem…: giá poe.ninja
+                level = (it.props.get("level") or [None])[0]
+                entry = table.find(tt.header[0], int(level) if level else None) if table else None
+            if it is not None and it.rarity == "Other" and entry is None:
+                skip = "đồ bán theo lô"       # PoE1 (người dùng bỏ), hoặc món poe.ninja không có giá
             if skip:
                 rec.update(skip=skip, name=it.name if it else " ".join(tt.header))
                 # theo dõi im lặng vùng tooltip này (không hiện ô): khỏi đọc lại mỗi 0,25 giây khi món vẫn đang mở
@@ -404,6 +441,18 @@ class Watcher:
                     if not job["stale"] and self.latest is not None and sig_change(crop_sig(self.latest, inner), sig) <= TT_CHANGED:
                         self.shown = {"box": inner, "sig": sig, "key": "", "silent": True}
                         self.changed_frames = 0
+                return
+            if entry is not None:
+                sig, lines = crop_sig(img, inner), table.lines(entry, MAX_CHARS)
+                rec.update(name=entry.name, rarity=it.rarity, game=game, text=lines)
+                with self.lock:
+                    if job["stale"] or self.latest is None or sig_change(crop_sig(self.latest, inner), sig) > TT_CHANGED:
+                        rec["shown"] = False
+                        return
+                    self.shown = {"box": inner, "sig": sig, "key": entry.name}
+                    self.changed_frames = 0
+                    self._put([region("\n".join(lines), place(tt.box, W, H, lines))])
+                rec["shown"] = True
                 return
             if it.foulborn:
                 parse.add_mutated(it, tooltip.pink_rows(img, tt), D)
@@ -423,10 +472,10 @@ class Watcher:
                 self.changed_frames = 0
                 cached = self.recent.get(key)
                 if cached and time.time() - cached[0] < RECENT_S:
-                    self.pending.append(region("\n".join(cached[1]), place(tt.box, W, H, cached[1])))
+                    self._put([region("\n".join(cached[1]), place(tt.box, W, H, cached[1]))])
                     rec.update(text=cached[1], shown=True, cached=True)
                     return
-                self.pending.append(region("\n".join(wait), place(tt.box, W, H, wait)))
+                self._put([region("\n".join(wait), place(tt.box, W, H, wait))])
             tag = D.trade_tags.get(letters_key(it.name)) if it.rarity == "Other" else None
             if trade is None:
                 lines = [title, "(chưa bật tra giá)"] + note_lines(notes)[:1]
@@ -515,7 +564,7 @@ class Watcher:
                 ok = (not job["stale"] and self.shown is not None and self.shown["key"] == key
                       and job.get("game") == self.game)
                 if ok:
-                    self.pending.append(region("\n".join(lines), place(tt.box, W, H, lines)))
+                    self._put([region("\n".join(lines), place(tt.box, W, H, lines))])
             rec["shown"] = ok
         except Exception as e:
             rec["error"] = f"{type(e).__name__}: {e}"
@@ -526,10 +575,13 @@ class Watcher:
                 self.job = None
                 self.last_done = self.clock()
                 self.gap = UI_IDLE_GAP if rec.get("ui_closed") else DETECT_GAP
-                self.history.appendleft(rec)
-                self.window_detects += 1
-                self.window_found += 1 if rec.get("found") else 0
-            if rec.get("skip"):
+                if not rec.get("rescan"):
+                    self.history.appendleft(rec)
+                    self.window_detects += 1
+                    self.window_found += 1 if rec.get("found") else 0
+            if rec.get("rescan"):
+                pass                    # đọc lại bảng mỗi giây: không ghi nhật ký
+            elif rec.get("skip"):
                 print(f"[{rec['at']}] {rec.get('name') or ''} → bỏ qua ({rec['skip']})", flush=True)
             elif rec.get("found") or rec.get("error"):
                 shown = "" if rec.get("shown") else "  [không hiện: tooltip đã đổi]"
@@ -539,6 +591,55 @@ class Watcher:
             elif time.time() - self.last_miss_saved >= MISS_SAVE_GAP:
                 self.last_miss_saved = time.time()      # thỉnh thoảng lưu 1 ảnh không thấy tooltip để xem lại
                 self._save(img, rec)
+
+    # ---- bảng "Runeshape Combinations" ----
+    def _board_regions(self, rows, table, W, H):
+        out = board.texts(rows, table)
+        return [region(t, b, f"{REGION_ID}-{i + 1}")
+                for i, (t, b) in enumerate(zip(out, board.place(rows, out, W, H))) if t is not None]
+
+    def _board(self, img, job, lines, table, rec) -> bool:
+        """Hiện giá từng dòng của bảng. Trả False nếu không phải bảng (tìm tooltip như thường)."""
+        H, W = img.shape[:2]
+        rows = board.find(lines, W, table) if table else []
+        if not any(r.entry for r in rows):
+            return False
+        area = board.area(rows, lines, W, H)
+        text = (min(int(r.line.x0) for r in rows), int(rows[0].line.y0), max(int(r.line.x1) for r in rows), int(rows[-1].line.y1))
+        sig = crop_sig(img, text)
+        regions = self._board_regions(rows, table, W, H)
+        rec.update(found=True, name="Runeshape Combinations", text=[f"{r.name}: {t}" for r, t in zip(rows, board.texts(rows, table))])
+        with self.lock:
+            if job["stale"] or self.latest is None or sig_change(crop_sig(self.latest, text), sig) > TT_CHANGED:
+                rec["shown"] = False
+                return True
+            self.shown = {"box": text, "sig": sig, "key": "", "rows": rows, "area": area, "missed": 0}
+            self.changed_frames = 0
+            self._put(regions)
+        rec["shown"] = True
+        return True
+
+    def _rescan(self, img, job, table):
+        """Đọc lại riêng vùng bảng đang hiện giá: bảng cuộn hoặc đổi nội dung thì đổi giá theo, hết bảng thì xóa ô."""
+        s = job["board"]
+        H, W = img.shape[:2]
+        x0, y0, x1, y1 = s["area"]
+        lines = ocr.read_fast(img[y0:y1, x0:x1])
+        for l in lines:
+            l.x0 += x0; l.x1 += x0; l.y0 += y0; l.y1 += y0
+        rows = board.find(lines, W, table)
+        with self.lock:
+            if job["stale"] or self.shown is not s:
+                return
+            if not any(r.entry for r in rows):
+                s["missed"] += 1
+                if s["missed"] >= 2:
+                    self._hide()
+                return
+            s["missed"] = 0
+            if not board.same(rows, s["rows"], H):
+                s["rows"] = rows
+                self._put(self._board_regions(rows, table, W, H))
 
     def next_ms(self) -> int:
         """Bao lâu nữa CouchSubs gửi khung kế tiếp: thưa khi không cần, dày khi đang mở túi đồ hoặc đang hiện ô giá."""
@@ -634,8 +735,7 @@ class Watcher:
         """Đổi chế độ lọc (gọi khi đang giữ lock): quên giá đã nhớ (của chế độ cũ), xóa ô đang hiện để món đang mở được
         tra lại ngay theo chế độ mới."""
         if self.shown is not None:
-            self.pending.append(region(""))
-            self.shown = None
+            self._hide()
         if self.job is not None:
             self.job["stale"] = True
         self.recent.clear()
@@ -658,8 +758,7 @@ class Watcher:
             self.game = game
             self.D, self.trade = self.games[game]
             if self.shown is not None:
-                self.pending.append(region(""))
-                self.shown = None
+                self._hide()
             if self.job is not None:
                 self.job["stale"] = True
             self.recent.clear()

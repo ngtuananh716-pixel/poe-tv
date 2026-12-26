@@ -20,9 +20,10 @@ import java.util.concurrent.Executors
  * ô giá cạnh tooltip trên TV (qua máy chủ phụ đề của CouchSubs, như ô "poe-price" của bản laptop).
  *
  * Luồng: [offer] chạy trên luồng giải mã hình (phải nhanh): theo dõi vùng tooltip đang hiện giá, hoặc chép khung hình
- * để luồng nền tìm tooltip. Đồ dưới đất, đồ bán theo lô và đồ chưa giám định được bỏ qua như bản laptop.
- * Riêng PoE2 từ 12/12/2026 đến 01/01/2027 (Plan): đồ bán theo lô có trong bảng giá 0.5.0 hiện giá sàn trao đổi kèm
- * gợi ý giữ/bán; lineage gem có trong bảng thì ô giá thêm 2 dòng gợi ý.
+ * để luồng nền tìm tooltip. Đồ dưới đất và đồ chưa giám định được bỏ qua; PoE1 bỏ qua cả đồ bán theo lô.
+ * PoE2: đồ bán theo lô và lineage gem lấy giá poe.ninja ([Ninja]); bảng "Runeshape Combinations" hiện giá từng dòng ([Board]).
+ * Từ 12/12/2026 đến 01/01/2027 (Plan): món có trong bảng giá 0.5.0 thêm 2 dòng gợi ý giữ/bán; poe.ninja không có giá
+ * thì hiện giá sàn trao đổi.
  */
 object PoeTv {
     private const val TAG = "PoeTv"
@@ -30,6 +31,8 @@ object PoeTv {
     const val UI_IDLE_GAP_MS = 600L      // không mở túi đồ (đang chơi): nghỉ lâu hơn, đỡ tốn pin
     const val CHECK_MS = 300L            // đang hiện ô giá: so vùng tooltip mỗi bấy nhiêu ms
     const val TT_CHANGED = 0.5           // bản đồ chữ vùng tooltip khác quá tỉ lệ này = đã đóng hoặc sang món khác
+    const val KEEP_MS = 5000L            // app TV tự xóa ô không được gửi lại trong 15 giây: gửi lại ô đang hiện mỗi 5 giây
+    const val BOARD_SCAN_MS = 1000L      // đang hiện giá bảng Runeshape: đọc lại bảng mỗi bấy nhiêu (bảng cuộn, đổi nội dung)
     const val RECENT_MS = 600_000L       // mở lại đúng món đã tra trong 10 phút thì hiện giá cũ ngay
     const val RELAX_MIN = 5              // Dòng: TẤT CẢ ra ít hơn bấy nhiêu món thì tự nới (bớt 1 dòng, rồi 2 dòng)
     private const val SIG = 96
@@ -73,8 +76,15 @@ object PoeTv {
     @Volatile var translateOn = false
         private set
 
-    private class Job(val game: String, val strict: Boolean, val byBase: Boolean, val allLines: Boolean) {
+    /** [board]: đọc lại bảng Runeshape đang hiện giá (null = tìm món như thường). */
+    private class Job(val game: String, val strict: Boolean, val byBase: Boolean, val allLines: Boolean,
+                      val board: Shown? = null) {
         @Volatile var stale = false
+    }
+
+    /** Một ô chữ trên TV: [box] = trái, trên, phải, dưới (0–1). */
+    private class Out(val id: String, val text: String, val box: DoubleArray) {
+        fun same(o: Out) = id == o.id && text == o.text && box.contentEquals(o.box)
     }
 
     private class Shown(
@@ -82,16 +92,27 @@ object PoeTv {
         val game: String, val width: Int, val height: Int,
     ) {
         var verified = false      // đã thấy tooltip vẫn mở ở khung kế tiếp (OCR mất 1–2 giây)
-        var text: List<String>? = null
-        var sent: String? = null
+        var outs: List<Out> = emptyList()       // các ô cần hiện
+        var sent: List<Out> = emptyList()       // các ô đang có trên TV
+        var sentAt = 0L
+        // bảng Runeshape: các dòng đang hiện giá, vùng để đọc lại, số lần liền đọc lại không thấy bảng
+        var rows: List<Board.Row>? = null
+        var area: IntArray? = null
+        var missed = 0
+
+        /** Ô giá cạnh tooltip. */
+        fun price(lines: List<String>) {
+            outs = listOf(Out(PriceBox.REGION_ID, lines.joinToString("\n"), PriceBox.place(ttBox, width, height, lines.size)))
+        }
     }
 
     private val lock = Any()
     private var appContext: Context? = null
-    private var send: ((String, TextBox?) -> Unit)? = null
+    private var send: ((String, String, TextBox?) -> Unit)? = null
     private var worker: ExecutorService? = null
     private var ocr: PoeOcr? = null
     private val games = HashMap<String, Pair<PoeData, Trade>>()
+    private var ninja: Ninja? = null
     private var job: Job? = null
     private var shown: Shown? = null
     private var lastDone = 0L
@@ -124,8 +145,8 @@ object PoeTv {
 
     private fun note(text: String) { _status.value = _status.value.copy(note = text) }
 
-    /** Phiên Remote Play bắt đầu: [sender] gửi ô giá lên TV (chữ rỗng + null = xóa ô). */
-    fun attach(context: Context, sender: (String, TextBox?) -> Unit) {
+    /** Phiên Remote Play bắt đầu: [sender] (tên ô, chữ, vị trí) gửi ô giá lên TV (chữ rỗng + null = xóa ô). */
+    fun attach(context: Context, sender: (String, String, TextBox?) -> Unit) {
         init(context)
         synchronized(lock) {
             send = sender
@@ -157,8 +178,7 @@ object PoeTv {
         init(context)
         synchronized(lock) {
             if (!on) {
-                shown?.let { if (it.sent != null) send?.invoke("", null) }
-                shown = null
+                shown?.let { clear(it) }
                 job?.stale = true
             }
         }
@@ -172,8 +192,7 @@ object PoeTv {
         if (game !in GAME_NAME) return
         init(context)
         synchronized(lock) {
-            shown?.let { if (it.sent != null) send?.invoke("", null) }
-            shown = null
+            shown?.let { clear(it) }
             job?.stale = true
             recent.clear()
             _status.value = _status.value.copy(game = game)
@@ -252,11 +271,17 @@ object PoeTv {
                 } else {
                     changedFrames = if (changed) changedFrames + 1 else 0
                     if (changedFrames >= 2) clear(s)                      // 2 lần liền mới xóa, đỡ nháy
+                    else if (s.sent.isNotEmpty() && now - s.sentAt >= KEEP_MS) {
+                        for (o in s.sent) push(o)
+                        s.sentAt = now
+                    }
                 }
-                return
+                if (shown !== s || !s.verified || s.rows == null || job != null || now - lastDone < BOARD_SCAN_MS || worker == null) return
+                start = Job(st.game, st.strict, st.byBase, st.allLines, s).also { job = it }
+            } else {
+                if (job != null || now - lastDone < gap || worker == null) return
+                start = Job(st.game, st.strict, st.byBase, st.allLines).also { job = it }
             }
-            if (job != null || now - lastDone < gap || worker == null) return
-            start = Job(st.game, st.strict, st.byBase, st.allLines).also { job = it }
         }
         val j = start ?: return
         val pixels = SubtitleReader.copyRegion(frame, FULL)
@@ -273,21 +298,22 @@ object PoeTv {
 
     /** Gọi khi đang giữ [lock]. */
     private fun clear(s: Shown) {
-        if (s.sent != null) send?.invoke("", null)
+        for (o in s.sent) send?.invoke(o.id, "", null)
+        s.sent = emptyList()
         shown = null
         changedFrames = 0
         job?.stale = true
     }
 
-    /** Gửi nội dung mới nhất của ô (gọi khi đang giữ [lock]). */
+    private fun push(o: Out) { send?.invoke(o.id, o.text, TextBox(o.box[0], o.box[1], o.box[2], o.box[3])) }
+
+    /** Gửi nội dung mới nhất: xóa ô thừa, gửi ô mới hoặc ô đổi nội dung (gọi khi đang giữ [lock]). */
     private fun flush(s: Shown) {
-        val lines = s.text ?: return
         if (s.silent || !s.verified) return
-        val text = lines.joinToString("\n")
-        if (text == s.sent) return
-        val b = PriceBox.place(s.ttBox, s.width, s.height, lines.size)
-        send?.invoke(text, TextBox(b[0], b[1], b[2], b[3]))
-        s.sent = text
+        for (o in s.sent) if (s.outs.none { it.id == o.id }) send?.invoke(o.id, "", null)
+        for (o in s.outs) if (s.sent.none { it.same(o) }) push(o)
+        s.sent = s.outs
+        s.sentAt = SystemClock.elapsedRealtime()
     }
 
     // ---------------- tìm tooltip, tra giá (luồng nền) ----------------
@@ -301,6 +327,10 @@ object PoeTv {
         return pair
     }
 
+    /** Giá đồ bán theo lô (chỉ PoE2). */
+    private fun ninjaFor(game: String, data: PoeData, trade: Trade): Ninja? = if (game != "poe2") null else
+        synchronized(lock) { ninja ?: Ninja({ trade.pickLeague() }, data.bulkNames).also { ninja = it } }
+
     private fun run(px: RegionPixels, j: Job) {
         var uiClosed = false
         val t0 = SystemClock.elapsedRealtime()
@@ -309,6 +339,11 @@ object PoeTv {
             val o = synchronized(lock) { ocr ?: PoeOcr().also { ocr = it } }
             val W = px.width
             val H = px.height
+            val nj = ninjaFor(j.game, data, trade)
+            if (j.board != null) {
+                nj?.table()?.let { rescan(px, o, j, j.board, it) }
+                return
+            }
             // 1) Cổng túi đồ: đọc riêng dải đáy, tìm dòng gợi ý nút "Navigate / Compare / Reorder Tabs".
             val y0 = (H * TooltipFinder.UI_STRIP).toInt() and 1.inv()
             val strip = px.nv21.copyOfRange(y0 * W, H * W)
@@ -324,8 +359,11 @@ object PoeTv {
                 note("Chưa mở túi đồ / stash (đang chơi)")
                 return
             }
-            // 2) Tìm tooltip trên cả khung hình.
-            val tt0 = TooltipFinder.find(o.read(px.nv21, W, H), W, H, data)
+            // 2) Đọc cả khung hình: bảng Runeshape thì hiện giá từng dòng, không phải thì tìm tooltip.
+            nj?.prefetch()
+            val all = o.read(px.nv21, W, H)
+            if (nj != null && Board.maybe(all) && showBoard(px, all, j, nj)) return
+            val tt0 = TooltipFinder.find(all, W, H, data)
             if (tt0 == null) {
                 note("Đã mở túi đồ · chưa thấy tooltip món")
                 return
@@ -345,7 +383,10 @@ object PoeTv {
             val planDay = Plan.day(System.currentTimeMillis())
             val planTable = if (j.game == "poe2" && Plan.active(planDay)) data.plan else null
             val planEntry = if (item != null && (item.rarity == "Other" || item.rarity == "Gem")) planTable?.find(item) else null
-            val skipWhy = skip ?: if (item?.rarity == "Other" && planEntry == null) "đồ bán theo lô" else null
+            // giá poe.ninja cho đồ bán theo lô và lineage gem (PoE2); món không có ở đó thì như cũ
+            val table = if (item != null && (item.rarity == "Other" || item.rarity == "Gem")) nj?.table() else null
+            val entry = table?.find(tt.header[0], item?.props?.get("level")?.firstOrNull()?.toInt())
+            val skipWhy = skip ?: if (item?.rarity == "Other" && planEntry == null && entry == null) "đồ bán theo lô" else null
             if (skipWhy != null) {
                 // theo dõi im lặng vùng này (không hiện ô): khỏi đọc lại liên tục khi món vẫn đang mở
                 synchronized(lock) {
@@ -355,6 +396,17 @@ object PoeTv {
                 return
             }
             item!!
+            if (entry != null) {
+                val lines = table!!.lines(entry) + if (planEntry != null) planTable!!.advice(planEntry, planDay) else emptyList()
+                synchronized(lock) {
+                    if (j.stale) return
+                    shown = Shown(tt.box, inner, sig, PriceBox.key(tt), false, j.game, W, H).apply { price(lines) }
+                    changedFrames = 0
+                }
+                note(lines.joinToString(" · "))
+                _status.value = _status.value.copy(last = lines.joinToString(" · "))
+                return
+            }
             if (item.rarity == "Other") {
                 runBulk(tt, inner, sig, W, H, planTable!!, planEntry!!, planDay, trade, j, t0)
                 return
@@ -372,11 +424,11 @@ object PoeTv {
                 changedFrames = 0
                 val cached = recent[key]
                 if (cached != null && SystemClock.elapsedRealtime() - cached.first < RECENT_MS) {
-                    s.text = cached.second
+                    s.price(cached.second)
                     note("${item.title} → ${cached.second.drop(1).joinToString(" · ")} (đã tra)")
                     return
                 }
-                s.text = listOf(title, "Đang tra giá…")
+                s.price(listOf(title, "Đang tra giá…"))
             }
             note("${item.title} → đang tra giá…")
             val lines: List<String> = try {
@@ -431,7 +483,7 @@ object PoeTv {
             }
             synchronized(lock) {
                 if (!j.stale && shown === s && j.game == _status.value.game) {
-                    s.text = lines
+                    s.price(lines)
                     flush(s)
                 }
             }
@@ -465,11 +517,11 @@ object PoeTv {
             changedFrames = 0
             val cached = recent[key]
             if (cached != null && SystemClock.elapsedRealtime() - cached.first < RECENT_MS) {
-                s.text = cached.second
+                s.price(cached.second)
                 note("${e.name} → ${cached.second.drop(1).joinToString(" · ")} (đã tra)")
                 return
             }
-            s.text = listOf(title, "Đang tra giá…")
+            s.price(listOf(title, "Đang tra giá…"))
         }
         note("${e.name} → đang tra giá…")
         val advice = table.advice(e, day)
@@ -488,13 +540,66 @@ object PoeTv {
         }
         synchronized(lock) {
             if (!j.stale && shown === s && j.game == _status.value.game) {
-                s.text = lines
+                s.price(lines)
                 flush(s)
             }
         }
         val secs = (SystemClock.elapsedRealtime() - t0) / 1000.0
         note("${e.name} → ${lines.drop(1).joinToString(" · ")} (${"%.1f".format(secs)} giây)")
         _status.value = _status.value.copy(last = lines.joinToString(" · "))
+    }
+
+    // ---------------- bảng "Runeshape Combinations" ----------------
+    private fun boardOuts(rows: List<Board.Row>, table: Ninja.Table, W: Int, H: Int): List<Out> {
+        val text = Board.texts(rows, table)
+        val box = Board.place(rows, text, W, H)
+        return rows.indices.mapNotNull { i -> text[i]?.let { Out("${PriceBox.REGION_ID}-${i + 1}", it, box[i]!!) } }
+    }
+
+    private fun boardNote(outs: List<Out>) = note("Bảng Runeshape → " + outs.joinToString(" · ") { it.text })
+
+    /** Hiện giá từng dòng của bảng. Trả false nếu không phải bảng (tìm tooltip như thường). */
+    private fun showBoard(px: RegionPixels, all: List<Line>, j: Job, nj: Ninja): Boolean {
+        val W = px.width
+        val H = px.height
+        val table = nj.table() ?: return false
+        val rows = Board.find(all, W, table)
+        if (rows.none { it.entry != null }) return false
+        val text = intArrayOf(rows.minOf { it.line.x0 }.toInt(), rows.first().line.y0.toInt(),
+            rows.maxOf { it.line.x1 }.toInt().coerceAtMost(W), rows.last().line.y1.toInt().coerceAtMost(H))
+        val s = Shown(text, text, bytesSig(px.nv21, W, text), "", false, j.game, W, H).apply {
+            outs = boardOuts(rows, table, W, H)
+            this.rows = rows
+            area = Board.area(rows, all, W, H)
+        }
+        synchronized(lock) {
+            if (j.stale) return true
+            shown = s
+            changedFrames = 0
+        }
+        boardNote(s.outs)
+        return true
+    }
+
+    /** Đọc lại riêng vùng bảng đang hiện giá: bảng cuộn hoặc đổi nội dung thì đổi giá theo, hết bảng thì xóa ô. */
+    private fun rescan(px: RegionPixels, o: PoeOcr, j: Job, s: Shown, table: Ninja.Table) {
+        val a = s.area ?: return
+        if (px.width != s.width || px.height != s.height) return
+        val (img, w, h) = PoeOcr.cropScaled(px.nv21, px.width, a[0], a[1], a[2], a[3], 1.0)
+        val rows = Board.find(o.read(img, w, h, a[0], a[1]), px.width, table)
+        synchronized(lock) {
+            if (j.stale || shown !== s) return
+            if (rows.none { it.entry != null }) {
+                if (++s.missed >= 2) clear(s)
+                return
+            }
+            s.missed = 0
+            if (Board.same(rows, s.rows!!, px.height)) return
+            s.rows = rows
+            s.outs = boardOuts(rows, table, px.width, px.height)
+            flush(s)
+        }
+        boardNote(s.outs)
     }
 
     // ---------------- bản đồ chữ vùng tooltip ----------------

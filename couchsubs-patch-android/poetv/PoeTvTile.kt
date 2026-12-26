@@ -67,7 +67,7 @@ fun PoeTvTile(modifier: Modifier = Modifier) {
         rec?.let { r -> PickCard(r) { open = true } }
         if (open) rec?.let { r -> PickDialog(r) { open = false } }
         if (s.note.isNotEmpty()) Text(s.note, style = Tokens.Type.caption, color = Tokens.Color.text)
-        else TileLabel("Chỉ tra khi mở túi đồ, stash hoặc cửa sổ mua bán. Bỏ qua đồ bán theo lô và đồ chưa giám định.")
+        else TileLabel("Chỉ tra khi mở túi đồ, stash hoặc cửa sổ mua bán. PoE2: currency, rune, omen… và bảng Runeshape lấy giá poe.ninja. Bỏ qua đồ chưa giám định; PoE1 bỏ qua đồ bán theo lô.")
     }
 }
 

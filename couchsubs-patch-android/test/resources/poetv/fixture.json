@@ -10325,6 +10325,212 @@
    }
   },
   {
+   "name": "poe2_abyss_tab",
+   "game": "poe2",
+   "width": 1920,
+   "height": 1080,
+   "marks": [
+    "Unstack",
+    "EditSearch",
+    "BulkMove"
+   ],
+   "weak": true,
+   "titles": [],
+   "lines": [
+    {
+     "text": "PRESERVEDCOLLARBONE",
+     "x0": 421.5,
+     "y0": 271.5,
+     "x1": 660.0,
+     "y1": 298.5
+    },
+    {
+     "text": "STACK SIZE:7/20",
+     "x0": 471.0,
+     "y0": 310.5,
+     "x1": 610.5,
+     "y1": 336.0
+    },
+    {
+     "text": "DESECRATESARAREAMULET,RINGORBELT",
+     "x0": 364.5,
+     "y0": 342.0,
+     "x1": 714.0,
+     "y1": 367.5
+    },
+    {
+     "text": "TO USE,THEN ONARAREITEM TOAPPLYIT.",
+     "x0": 334.5,
+     "y0": 370.5,
+     "x1": 747.0,
+     "y1": 397.5
+    },
+    {
+     "text": "DUse",
+     "x0": 447.0,
+     "y0": 415.5,
+     "x1": 513.0,
+     "y1": 436.5
+    },
+    {
+     "text": "Unstash",
+     "x0": 568.5,
+     "y0": 417.0,
+     "x1": 643.5,
+     "y1": 438.0
+    },
+    {
+     "text": "Inspect首",
+     "x0": 679.5,
+     "y0": 451.5,
+     "x1": 769.5,
+     "y1": 480.0
+    },
+    {
+     "text": "3915812",
+     "x0": 1423.5,
+     "y0": 939.0,
+     "x1": 1512.0,
+     "y1": 960.0
+    },
+    {
+     "text": "Enterkeywordshere..",
+     "x0": 474.0,
+     "y0": 949.5,
+     "x1": 652.5,
+     "y1": 973.5
+    },
+    {
+     "text": "?PickUp",
+     "x0": 579.0,
+     "y0": 1024.5,
+     "x1": 676.5,
+     "y1": 1053.0
+    },
+    {
+     "text": "Unstack",
+     "x0": 729.0,
+     "y0": 1030.5,
+     "x1": 790.5,
+     "y1": 1050.0
+    },
+    {
+     "text": "EditSearch",
+     "x0": 970.5,
+     "y0": 1030.5,
+     "x1": 1065.0,
+     "y1": 1054.5
+    },
+    {
+     "text": "BulkMove",
+     "x0": 843.0,
+     "y0": 1032.0,
+     "x1": 928.5,
+     "y1": 1051.5
+    },
+    {
+     "text": "ClearSearch",
+     "x0": 1089.0,
+     "y0": 1033.5,
+     "x1": 1215.0,
+     "y1": 1053.0
+    }
+   ],
+   "expect": {
+    "box": [
+     296,
+     260,
+     785,
+     448
+    ],
+    "header": [
+     "PRESERVEDCOLLARBONE"
+    ],
+    "rarity": "Other",
+    "name": "Preserved Collarbone",
+    "base": "Preserved Collarbone",
+    "category": null,
+    "title": "Preserved Collarbone",
+    "mods": [],
+    "props": {
+     "stack": [
+      7.0,
+      20.0
+     ]
+    },
+    "query": {
+     "query": {
+      "status": {
+       "option": "securable"
+      },
+      "filters": {},
+      "stats": [
+       {
+        "type": "and",
+        "filters": []
+       }
+      ],
+      "type": "Preserved Collarbone"
+     },
+     "sort": {
+      "price": "asc"
+     }
+    },
+    "notes": [],
+    "labels": {
+     "req": [],
+     "count": [],
+     "need": 0,
+     "of": 0
+    },
+    "filter_lines": [],
+    "query_all": {
+     "query": {
+      "status": {
+       "option": "securable"
+      },
+      "filters": {},
+      "stats": [
+       {
+        "type": "and",
+        "filters": []
+       }
+      ],
+      "type": "Preserved Collarbone"
+     },
+     "sort": {
+      "price": "asc"
+     }
+    },
+    "labels_all": {
+     "req": [],
+     "count": [],
+     "need": 0,
+     "of": 0
+    },
+    "filter_lines_all": [],
+    "query_strict_base": {
+     "query": {
+      "status": {
+       "option": "securable"
+      },
+      "filters": {},
+      "stats": [
+       {
+        "type": "and",
+        "filters": []
+       }
+      ],
+      "type": "Preserved Collarbone"
+     },
+     "sort": {
+      "price": "asc"
+     }
+    },
+    "picks": []
+   }
+  },
+  {
    "name": "poe2_runeforged_blades",
    "game": "poe2",
    "width": 1920,
@@ -18432,6 +18638,1108 @@
     "• Mod 7 ≥ 7",
     "• … +4 dòng"
    ]
+  }
+ ],
+ "ninja": {
+  "responses": [
+   {
+    "core": {
+     "primary": "divine",
+     "rates": {
+      "exalted": 352.4,
+      "chaos": 24.83
+     }
+    },
+    "items": [
+     {
+      "id": "runes-0",
+      "name": "Warding Rune of Reinforcement"
+     },
+     {
+      "id": "runes-1",
+      "name": "Greater Ward Rune"
+     },
+     {
+      "id": "runes-2",
+      "name": "Greater Charging Rune"
+     },
+     {
+      "id": "runes-3",
+      "name": "Warding Rune of Courage"
+     },
+     {
+      "id": "runes-4",
+      "name": "Rune of the Hunt"
+     },
+     {
+      "id": "runes-5",
+      "name": "Ancient Rune of Control"
+     }
+    ],
+    "lines": [
+     {
+      "id": "runes-0",
+      "primaryValue": 0.0131,
+      "volumePrimaryValue": 120
+     },
+     {
+      "id": "runes-1",
+      "primaryValue": 0.01135,
+      "volumePrimaryValue": 300
+     },
+     {
+      "id": "runes-2",
+      "primaryValue": 0.0105,
+      "volumePrimaryValue": 200
+     },
+     {
+      "id": "runes-3",
+      "primaryValue": 0.0028,
+      "volumePrimaryValue": 50
+     },
+     {
+      "id": "runes-4",
+      "primaryValue": 0.5,
+      "volumePrimaryValue": 4
+     },
+     {
+      "id": "runes-5",
+      "primaryValue": 2.0,
+      "volumePrimaryValue": 40
+     }
+    ]
+   },
+   {
+    "core": {
+     "primary": "divine",
+     "rates": {
+      "exalted": 352.4,
+      "chaos": 24.83
+     }
+    },
+    "items": [
+     {
+      "id": "verisium-0",
+      "name": "Thaumaturgic Flux (Level 18)"
+     },
+     {
+      "id": "verisium-1",
+      "name": "Thaumaturgic Flux (Level 17)"
+     },
+     {
+      "id": "verisium-2",
+      "name": "Adaptive Alloy"
+     }
+    ],
+    "lines": [
+     {
+      "id": "verisium-0",
+      "primaryValue": 0.0024,
+      "volumePrimaryValue": 40
+     },
+     {
+      "id": "verisium-1",
+      "primaryValue": 0.0021,
+      "volumePrimaryValue": 40
+     },
+     {
+      "id": "verisium-2",
+      "primaryValue": 0.02,
+      "volumePrimaryValue": 90
+     }
+    ]
+   },
+   {
+    "core": {
+     "primary": "divine",
+     "rates": {
+      "exalted": 352.4,
+      "chaos": 24.83
+     }
+    },
+    "items": [
+     {
+      "id": "abyss-0",
+      "name": "Preserved Collarbone"
+     },
+     {
+      "id": "abyss-1",
+      "name": "Gnawed Jawbone"
+     },
+     {
+      "id": "abyss-2",
+      "name": "Tecrod's Gaze"
+     }
+    ],
+    "lines": [
+     {
+      "id": "abyss-0",
+      "primaryValue": 0.1603,
+      "volumePrimaryValue": 1266
+     },
+     {
+      "id": "abyss-1",
+      "primaryValue": 0.01254,
+      "volumePrimaryValue": 4.38
+     },
+     {
+      "id": "abyss-2",
+      "primaryValue": 23.07,
+      "volumePrimaryValue": 900
+     }
+    ]
+   },
+   {
+    "core": {
+     "primary": "divine",
+     "rates": {
+      "exalted": 352.4,
+      "chaos": 24.83
+     }
+    },
+    "items": [
+     {
+      "id": "uncut-0",
+      "name": "Uncut Skill Gem (Level 19)"
+     },
+     {
+      "id": "uncut-1",
+      "name": "Uncut Skill Gem (Level 20)"
+     }
+    ],
+    "lines": [
+     {
+      "id": "uncut-0",
+      "primaryValue": 0.4,
+      "volumePrimaryValue": 500
+     },
+     {
+      "id": "uncut-1",
+      "primaryValue": 2.4,
+      "volumePrimaryValue": 900
+     }
+    ]
+   },
+   {
+    "core": {
+     "primary": "divine",
+     "rates": {
+      "exalted": 352.4,
+      "chaos": 24.83
+     }
+    },
+    "items": [
+     {
+      "id": "currency-0",
+      "name": "Divine Orb"
+     },
+     {
+      "id": "currency-1",
+      "name": "Exalted Orb"
+     },
+     {
+      "id": "currency-2",
+      "name": "Mirror of Kalandra"
+     },
+     {
+      "id": "currency-3",
+      "name": "Orb of Annulment"
+     },
+     {
+      "id": "currency-4",
+      "name": "Scroll of Wisdom"
+     },
+     {
+      "id": "currency-5",
+      "name": "No Price"
+     }
+    ],
+    "lines": [
+     {
+      "id": "currency-0",
+      "primaryValue": 1,
+      "volumePrimaryValue": 90000
+     },
+     {
+      "id": "currency-1",
+      "primaryValue": 0.002837684449489217,
+      "volumePrimaryValue": 9000
+     },
+     {
+      "id": "currency-2",
+      "primaryValue": 3291.6,
+      "volumePrimaryValue": 9000
+     },
+     {
+      "id": "currency-3",
+      "primaryValue": 0.273,
+      "volumePrimaryValue": 5659
+     },
+     {
+      "id": "currency-4",
+      "primaryValue": 1e-06,
+      "volumePrimaryValue": 20
+     },
+     {
+      "id": "currency-5",
+      "primaryValue": null,
+      "volumePrimaryValue": null
+     }
+    ]
+   }
+  ],
+  "finds": [
+   {
+    "text": "PRESERVEDCOLLARBONE",
+    "level": null,
+    "name": "Preserved Collarbone",
+    "resolve": "preservedcollarbone",
+    "lines": [
+     "Preserved Collarbone",
+     "≈ 0.16 div/món",
+     "Hoặc: 56 ex/món"
+    ]
+   },
+   {
+    "text": "Preserved Colarbone",
+    "level": null,
+    "name": "Preserved Collarbone",
+    "resolve": "preservedcollarbone",
+    "lines": [
+     "Preserved Collarbone",
+     "≈ 0.16 div/món",
+     "Hoặc: 56 ex/món"
+    ]
+   },
+   {
+    "text": "Thaumaturgic Flux (Level 18)",
+    "level": null,
+    "name": "Thaumaturgic Flux (Level 18)",
+    "resolve": "thaumaturgicflux",
+    "lines": [
+     "Thaumaturgic Flux (Level 18)",
+     "≈ 0.85 ex/món"
+    ]
+   },
+   {
+    "text": "ThaumaturgicFlux (Level18)",
+    "level": null,
+    "name": "Thaumaturgic Flux (Level 18)",
+    "resolve": "thaumaturgicflux",
+    "lines": [
+     "Thaumaturgic Flux (Level 18)",
+     "≈ 0.85 ex/món"
+    ]
+   },
+   {
+    "text": "Thaumaturgic Flux (Leve1 l7)",
+    "level": null,
+    "name": "Thaumaturgic Flux (Level 17)",
+    "resolve": "thaumaturgicflux",
+    "lines": [
+     "Thaumaturgic Flux (Level 17)",
+     "≈ 0.74 ex/món"
+    ]
+   },
+   {
+    "text": "THAUMATURGIC FLUX",
+    "level": 18,
+    "name": "Thaumaturgic Flux (Level 18)",
+    "resolve": "thaumaturgicflux",
+    "lines": [
+     "Thaumaturgic Flux (Level 18)",
+     "≈ 0.85 ex/món"
+    ]
+   },
+   {
+    "text": "Thaumaturgic Flux",
+    "level": null,
+    "name": null,
+    "resolve": "thaumaturgicflux",
+    "lines": null
+   },
+   {
+    "text": "Thaumaturgic Flux (Level 9)",
+    "level": null,
+    "name": null,
+    "resolve": "thaumaturgicflux",
+    "lines": null
+   },
+   {
+    "text": "Uncut Skill Gem",
+    "level": 20,
+    "name": "Uncut Skill Gem (Level 20)",
+    "resolve": "uncutskillgem",
+    "lines": [
+     "Uncut Skill Gem (Level 20)",
+     "≈ 2.4 div/món",
+     "Hoặc: 846 ex/món"
+    ]
+   },
+   {
+    "text": "UNCUT SKILL GEM",
+    "level": 7,
+    "name": null,
+    "resolve": "uncutskillgem",
+    "lines": null
+   },
+   {
+    "text": "Mirror of Kalandra",
+    "level": null,
+    "name": "Mirror of Kalandra",
+    "resolve": "mirrorofkalandra",
+    "lines": [
+     "Mirror of Kalandra",
+     "≈ 3292 div/món"
+    ]
+   },
+   {
+    "text": "Scroll of Wisdom",
+    "level": null,
+    "name": "Scroll of Wisdom",
+    "resolve": "scrollofwisdom",
+    "lines": [
+     "Scroll of Wisdom",
+     "<0.01 ex/món"
+    ]
+   },
+   {
+    "text": "Exalted Orb",
+    "level": null,
+    "name": "Exalted Orb",
+    "resolve": "exaltedorb",
+    "lines": [
+     "Exalted Orb",
+     "≈ 1 ex/món"
+    ]
+   },
+   {
+    "text": "Gnawed Collarbone",
+    "level": null,
+    "name": null,
+    "resolve": "gnawedcollarbone",
+    "lines": null
+   },
+   {
+    "text": "Preserved Jawbone",
+    "level": null,
+    "name": null,
+    "resolve": "preservedjawbone",
+    "lines": null
+   },
+   {
+    "text": "Lesser Ward Rune",
+    "level": null,
+    "name": null,
+    "resolve": "lesserwardrune",
+    "lines": null
+   },
+   {
+    "text": "Greater Rune",
+    "level": null,
+    "name": null,
+    "resolve": null,
+    "lines": null
+   },
+   {
+    "text": "Herald of Ash",
+    "level": null,
+    "name": null,
+    "resolve": "heraldofash",
+    "lines": null
+   },
+   {
+    "text": "abc",
+    "level": null,
+    "name": null,
+    "resolve": null,
+    "lines": null
+   }
+  ]
+ },
+ "board_cases": [
+  {
+   "name": "board_5",
+   "width": 1920,
+   "height": 1108,
+   "lines": [
+    {
+     "text": "Runeshape Cowbinations",
+     "x0": 190.5,
+     "y0": 237.0,
+     "x1": 400.5,
+     "y1": 262.5
+    },
+    {
+     "text": "ixThaumaturgicFlux (Level18)",
+     "x0": 244.5,
+     "y0": 316.5,
+     "x1": 544.5,
+     "y1": 340.5
+    },
+    {
+     "text": "ix Warding Rune of Courage",
+     "x0": 270.0,
+     "y0": 396.0,
+     "x1": 546.0,
+     "y1": 421.5
+    },
+    {
+     "text": "ix Warding Rune of Reinforcement",
+     "x0": 210.0,
+     "y0": 472.5,
+     "x1": 552.0,
+     "y1": 504.0
+    },
+    {
+     "text": "GREATER WARD RUNE",
+     "x0": 730.5,
+     "y0": 517.5,
+     "x1": 946.5,
+     "y1": 543.0
+    },
+    {
+     "text": "RUNE",
+     "x0": 808.5,
+     "y0": 553.5,
+     "x1": 865.5,
+     "y1": 583.5
+    },
+    {
+     "text": "xGreaterChargingRune",
+     "x0": 303.0,
+     "y0": 559.5,
+     "x1": 549.0,
+     "y1": 585.0
+    },
+    {
+     "text": "REQUIRES:LEVEL30",
+     "x0": 754.5,
+     "y0": 591.0,
+     "x1": 925.5,
+     "y1": 615.0
+    },
+    {
+     "text": "ARMOUR:+25TO MAXIMUM RUNICWARD",
+     "x0": 664.5,
+     "y0": 622.5,
+     "x1": 1015.5,
+     "y1": 648.0
+    },
+    {
+     "text": "ixGreaterWardRune",
+     "x0": 336.0,
+     "y0": 640.5,
+     "x1": 552.0,
+     "y1": 666.0
+    },
+    {
+     "text": "PLACE INTO AN EMPTYAUCMENT SOCKET INA",
+     "x0": 646.5,
+     "y0": 655.5,
+     "x1": 1035.0,
+     "y1": 679.5
+    },
+    {
+     "text": "WEAPON ORARMOUR TOAPPLYITS EFFECTTOTHAT",
+     "x0": 627.0,
+     "y0": 678.0,
+     "x1": 1054.5,
+     "y1": 702.0
+    },
+    {
+     "text": "ITEM.ONCE SOCKETED IT CANNOT BE RETRIEVED BUT",
+     "x0": 621.0,
+     "y0": 699.0,
+     "x1": 1060.5,
+     "y1": 726.0
+    },
+    {
+     "text": "CAN BE REPLACED BYOTHER AUCMENTITEMS.",
+     "x0": 654.0,
+     "y0": 726.0,
+     "x1": 1029.0,
+     "y1": 745.5
+    },
+    {
+     "text": "Inspect Runes",
+     "x0": 837.0,
+     "y0": 1051.5,
+     "x1": 979.5,
+     "y1": 1080.0
+    },
+    {
+     "text": "Oclose",
+     "x0": 1000.5,
+     "y0": 1051.5,
+     "x1": 1077.0,
+     "y1": 1077.0
+    },
+    {
+     "text": "RQuickNavigate",
+     "x0": 1090.5,
+     "y0": 1051.5,
+     "x1": 1240.5,
+     "y1": 1077.0
+    },
+    {
+     "text": "XsSelect",
+     "x0": 739.5,
+     "y0": 1053.0,
+     "x1": 822.0,
+     "y1": 1078.5
+    }
+   ],
+   "maybe": true,
+   "rows": [
+    {
+     "name": "ThaumaturgicFlux (Level18)",
+     "count": 1,
+     "price": "Thaumaturgic Flux (Level 18)"
+    },
+    {
+     "name": "Warding Rune of Courage",
+     "count": 1,
+     "price": "Warding Rune of Courage"
+    },
+    {
+     "name": "Warding Rune of Reinforcement",
+     "count": 1,
+     "price": "Warding Rune of Reinforcement"
+    },
+    {
+     "name": "GreaterChargingRune",
+     "count": 1,
+     "price": "Greater Charging Rune"
+    },
+    {
+     "name": "GreaterWardRune",
+     "count": 1,
+     "price": "Greater Ward Rune"
+    }
+   ],
+   "texts": [
+    "0.85 ex",
+    "0.99 ex",
+    "★ 4.6 ex",
+    "3.7 ex",
+    "4 ex"
+   ],
+   "boxes": [
+    [
+     0.239,
+     0.2462,
+     0.2836,
+     0.2722
+    ],
+    [
+     0.2398,
+     0.3179,
+     0.2844,
+     0.3439
+    ],
+    [
+     0.2371,
+     0.387,
+     0.2875,
+     0.413
+    ],
+    [
+     0.2471,
+     0.4655,
+     0.2859,
+     0.4915
+    ],
+    [
+     0.2603,
+     0.5386,
+     0.2875,
+     0.5646
+    ]
+   ],
+   "area": [
+    75,
+    211,
+    590,
+    1052
+   ]
+  },
+  {
+   "name": "board_7",
+   "width": 1800,
+   "height": 1412,
+   "lines": [
+    {
+     "text": "ANCIENT RUNEOF CONTROU",
+     "x0": 1243.125,
+     "y0": 84.375,
+     "x1": 1590.46875,
+     "y1": 118.125
+    },
+    {
+     "text": "RUNI",
+     "x0": 1385.15625,
+     "y0": 133.59375,
+     "x1": 1448.4375,
+     "y1": 164.53125
+    },
+    {
+     "text": "Runeshape Combinations",
+     "x0": 450.0,
+     "y0": 135.0,
+     "x1": 791.71875,
+     "y1": 184.21875
+    },
+    {
+     "text": "LIMITEDTO:1",
+     "x0": 1344.375,
+     "y0": 161.71875,
+     "x1": 1489.21875,
+     "y1": 195.46875
+    },
+    {
+     "text": "REQOIRIS:LEVIL30",
+     "x0": 1319.0625,
+     "y0": 201.09375,
+     "x1": 1520.15625,
+     "y1": 234.84375
+    },
+    {
+     "text": "QUARTERSTAVES:SO% INCREASEDIMMOEIIISATIONBUILDUR",
+     "x0": 1117.96875,
+     "y0": 239.0625,
+     "x1": 1708.59375,
+     "y1": 277.03125
+    },
+    {
+     "text": "ixAncient Rune of Control",
+     "x0": 610.3125,
+     "y0": 261.5625,
+     "x1": 1033.59375,
+     "y1": 310.78125
+    },
+    {
+     "text": "PLACEINTOANEMPIYAUGMENT SOCKETINA",
+     "x0": 1186.875,
+     "y0": 278.4375,
+     "x1": 1642.5,
+     "y1": 317.8125
+    },
+    {
+     "text": "QUARTERSTAFF TOAPPLYITSEFFECTTOTHATITEMONCE",
+     "x0": 1133.4375,
+     "y0": 305.15625,
+     "x1": 1700.15625,
+     "y1": 344.53125
+    },
+    {
+     "text": "SOCKETED IT CANNOT BE RETRIEVED BUT CAN BE REPLACED",
+     "x0": 1126.40625,
+     "y0": 331.875,
+     "x1": 1719.84375,
+     "y1": 374.0625
+    },
+    {
+     "text": "BYOTHERAUGMINTITEMS",
+     "x0": 1279.6875,
+     "y0": 364.21875,
+     "x1": 1553.90625,
+     "y1": 396.5625
+    },
+    {
+     "text": "ixRuneof Accumulation",
+     "x0": 646.875,
+     "y0": 397.96875,
+     "x1": 1036.40625,
+     "y1": 444.375
+    },
+    {
+     "text": "ixRune of Liberation",
+     "x0": 708.75,
+     "y0": 530.15625,
+     "x1": 1039.21875,
+     "y1": 577.96875
+    },
+    {
+     "text": "ix Rune of the Hunt",
+     "x0": 727.03125,
+     "y0": 660.9375,
+     "x1": 1042.03125,
+     "y1": 708.75
+    },
+    {
+     "text": "1x Thaumaturgic Flux (Level 17)",
+     "x0": 563.90625,
+     "y0": 790.3125,
+     "x1": 1044.84375,
+     "y1": 846.5625
+    },
+    {
+     "text": "ix Adaptive Alloy",
+     "x0": 786.09375,
+     "y0": 923.90625,
+     "x1": 1049.0625,
+     "y1": 970.3125
+    }
+   ],
+   "maybe": true,
+   "rows": [
+    {
+     "name": "Ancient Rune of Control",
+     "count": 1,
+     "price": "Ancient Rune of Control"
+    },
+    {
+     "name": "Runeof Accumulation",
+     "count": 1,
+     "price": null
+    },
+    {
+     "name": "Rune of the Hunt",
+     "count": 1,
+     "price": "Rune of the Hunt"
+    },
+    {
+     "name": "Thaumaturgic Flux (Level 17)",
+     "count": 1,
+     "price": "Thaumaturgic Flux (Level 17)"
+    },
+    {
+     "name": "Adaptive Alloy",
+     "count": 1,
+     "price": "Adaptive Alloy"
+    }
+   ],
+   "texts": [
+    "★ 2 div",
+    null,
+    "0.5 div ?",
+    "0.74 ex",
+    "7 ex"
+   ],
+   "boxes": [
+    [
+     0.5296,
+     0.1333,
+     0.5742,
+     0.1593
+    ],
+    null,
+    [
+     0.5227,
+     0.4161,
+     0.5789,
+     0.4421
+    ],
+    [
+     0.5359,
+     0.5078,
+     0.5805,
+     0.5338
+    ],
+    [
+     0.5556,
+     0.6024,
+     0.5828,
+     0.6284
+    ]
+   ],
+   "area": [
+    342,
+    87,
+    1085,
+    1341
+   ]
+  },
+  {
+   "name": "board_no_label",
+   "width": 1920,
+   "height": 1080,
+   "lines": [
+    {
+     "text": "1x Greater Ward Rune",
+     "x0": 290.0,
+     "y0": 340.0,
+     "x1": 550.0,
+     "y1": 366.0
+    },
+    {
+     "text": "3x Orb of Annulment",
+     "x0": 303.0,
+     "y0": 420.0,
+     "x1": 550.0,
+     "y1": 446.0
+    },
+    {
+     "text": "1x Divine Orb",
+     "x0": 381.0,
+     "y0": 500.0,
+     "x1": 550.0,
+     "y1": 526.0
+    },
+    {
+     "text": "Greater Charging Rune",
+     "x0": 277.0,
+     "y0": 580.0,
+     "x1": 550.0,
+     "y1": 606.0
+    }
+   ],
+   "maybe": true,
+   "rows": [
+    {
+     "name": "Greater Ward Rune",
+     "count": 1,
+     "price": "Greater Ward Rune"
+    },
+    {
+     "name": "Orb of Annulment",
+     "count": 3,
+     "price": "Orb of Annulment"
+    },
+    {
+     "name": "Divine Orb",
+     "count": 1,
+     "price": "Divine Orb"
+    },
+    {
+     "name": "Greater Charging Rune",
+     "count": 1,
+     "price": "Greater Charging Rune"
+    }
+   ],
+   "texts": [
+    "4 ex",
+    "0.82 div",
+    "★ 1 div",
+    "3.7 ex"
+   ],
+   "boxes": [
+    [
+     0.2593,
+     0.2741,
+     0.2865,
+     0.3001
+    ],
+    [
+     0.2361,
+     0.3482,
+     0.2865,
+     0.3742
+    ],
+    [
+     0.2419,
+     0.4223,
+     0.2865,
+     0.4483
+    ],
+    [
+     0.2477,
+     0.4964,
+     0.2865,
+     0.5224
+    ]
+   ],
+   "area": [
+    161,
+    236,
+    588,
+    1026
+   ]
+  },
+  {
+   "name": "board_one_row",
+   "width": 1920,
+   "height": 1080,
+   "lines": [
+    {
+     "text": "Runeshape Combinations",
+     "x0": 146.0,
+     "y0": 237.0,
+     "x1": 454.0,
+     "y1": 262.0
+    },
+    {
+     "text": "10x Exalted Orb",
+     "x0": 355.0,
+     "y0": 316.0,
+     "x1": 550.0,
+     "y1": 342.0
+    }
+   ],
+   "maybe": true,
+   "rows": [
+    {
+     "name": "Exalted Orb",
+     "count": 10,
+     "price": "Exalted Orb"
+    }
+   ],
+   "texts": [
+    "10 ex"
+   ],
+   "boxes": [
+    [
+     0.2535,
+     0.2519,
+     0.2865,
+     0.2779
+    ]
+   ],
+   "area": [
+    30,
+    211,
+    588,
+    1026
+   ]
+  },
+  {
+   "name": "two_rows_no_label",
+   "width": 1920,
+   "height": 1080,
+   "lines": [
+    {
+     "text": "1x Greater Ward Rune",
+     "x0": 290.0,
+     "y0": 340.0,
+     "x1": 550.0,
+     "y1": 366.0
+    },
+    {
+     "text": "1x Divine Orb",
+     "x0": 381.0,
+     "y0": 420.0,
+     "x1": 550.0,
+     "y1": 446.0
+    }
+   ],
+   "maybe": false,
+   "rows": [],
+   "texts": [],
+   "boxes": [],
+   "area": null
+  },
+  {
+   "name": "npc_sold_list",
+   "width": 1920,
+   "height": 1080,
+   "lines": [
+    {
+     "text": "1X CHAOS ORB",
+     "x0": 394.0,
+     "y0": 340.0,
+     "x1": 550.0,
+     "y1": 366.0
+    },
+    {
+     "text": "15X DIVINE ORB",
+     "x0": 368.0,
+     "y0": 420.0,
+     "x1": 550.0,
+     "y1": 446.0
+    },
+    {
+     "text": "1X EXALTED ORB",
+     "x0": 368.0,
+     "y0": 500.0,
+     "x1": 550.0,
+     "y1": 526.0
+    },
+    {
+     "text": "2X DIVINE ORB",
+     "x0": 381.0,
+     "y0": 580.0,
+     "x1": 550.0,
+     "y1": 606.0
+    }
+   ],
+   "maybe": false,
+   "rows": [],
+   "texts": [],
+   "boxes": [],
+   "area": null
+  },
+  {
+   "name": "gem_tooltip",
+   "width": 1920,
+   "height": 1080,
+   "lines": [
+    {
+     "text": "Remnants of Kalguur",
+     "x0": 827.0,
+     "y0": 150.0,
+     "x1": 1093.0,
+     "y1": 180.0
+    },
+    {
+     "text": "Buff, Persistent, Remnant",
+     "x0": 785.0,
+     "y0": 210.0,
+     "x1": 1135.0,
+     "y1": 240.0
+    },
+    {
+     "text": "Level: 13",
+     "x0": 897.0,
+     "y0": 246.0,
+     "x1": 1023.0,
+     "y1": 276.0
+    },
+    {
+     "text": "Reservation: 30 Spirit",
+     "x0": 806.0,
+     "y0": 282.0,
+     "x1": 1114.0,
+     "y1": 312.0
+    },
+    {
+     "text": "Runeshape Combinations",
+     "x0": 806.0,
+     "y0": 478.0,
+     "x1": 1114.0,
+     "y1": 508.0
+    },
+    {
+     "text": "Mirror of Kalandra",
+     "x0": 834.0,
+     "y0": 514.0,
+     "x1": 1086.0,
+     "y1": 544.0
+    },
+    {
+     "text": "Perfect Chaos Orb x3",
+     "x0": 820.0,
+     "y0": 550.0,
+     "x1": 1100.0,
+     "y1": 580.0
+    },
+    {
+     "text": "Divine Orb",
+     "x0": 890.0,
+     "y0": 586.0,
+     "x1": 1030.0,
+     "y1": 616.0
+    },
+    {
+     "text": "Orb of Annulment",
+     "x0": 848.0,
+     "y0": 622.0,
+     "x1": 1072.0,
+     "y1": 652.0
+    },
+    {
+     "text": "Price Check",
+     "x0": 223.0,
+     "y0": 1030.0,
+     "x1": 377.0,
+     "y1": 1060.0
+    }
+   ],
+   "maybe": false,
+   "rows": [],
+   "texts": [],
+   "boxes": [],
+   "area": null
   }
  ]
 }

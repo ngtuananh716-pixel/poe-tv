@@ -7,7 +7,7 @@ import java.math.RoundingMode
 
 /** Nội dung và vị trí ô giá trên TV (như các hàm price_lines, note_lines, place trong poe_tv/serve.py). */
 object PriceBox {
-    const val REGION_ID = "poe-price"
+    const val REGION_ID = "poe-price"       // ô giá cạnh tooltip; bảng Runeshape: mỗi dòng một ô "poe-price-1", "poe-price-2"…
     const val LINE = 0.021          // chiều cao một dòng chữ trên TV (tỉ lệ chiều cao màn hình); 22/11/2026 giảm ~20% (từ 0.026)
     const val MAX_CHARS = 30        // mỗi dòng trong ô giá tối đa bấy nhiêu ký tự
     const val MAX_BULLETS = 10      // ô giá hiện tối đa bấy nhiêu dòng chỉ số
@@ -172,7 +172,7 @@ object PriceBox {
         return out
     }
 
-    private fun r4(v: Double) = Math.round(v * 10000) / 10000.0
+    fun r4(v: Double) = Math.round(v * 10000) / 10000.0
 
     /** Ô giá đặt sát cạnh phải tooltip; không đủ chỗ thì sang trái. Trả [trái, trên, phải, dưới] theo tỉ lệ 0–1. */
     fun place(box: IntArray, width: Int, height: Int, lines: Int): DoubleArray {
