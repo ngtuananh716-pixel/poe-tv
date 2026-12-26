@@ -114,6 +114,13 @@ SYNTH = [
         ["19% increased Movement Speed", "112% increased Evasion and Energy Shield", "Adds 5 to 13 Physical Damage to Attacks",
          "Aggravate Bleeding on Enemies when they Enter your Presence", "50% chance to Knock Back Bleeding Enemies"]],
         hint="Compare")),
+    # 26/12/2026: dữ liệu 1.0. Tower Shield có danh mục riêng trên trade (armour.towershield); unique mới của 1.0
+    ("poe2_tower_shield_1_0", "poe2", _tooltip(["Doom Aegis", "Ancestor Tower Shield"], [
+        ["Shield", "Block chance: 26%", "Armour: 512"], ["Requires: Level 65, 100 Str"],
+        ["+92 to maximum Life", "8% increased maximum Life", "+38% to Fire Resistance", "+35% to Cold Resistance"]])),
+    ("poe2_caged_mammoth_1_0", "poe2", _tooltip(["Caged Mammoth", "Titan Mitts"], [
+        ["Gloves", "Armour: 402"], ["Requires: Level 65, 100 Str"],
+        ["20% increased Attack Speed", "+30% to Cold Resistance"]])),
 ]
 
 ALL = [(name, game) + sample_lines(name, path) for name, game, path in SAMPLES] + [(n, g) + t for n, g, t in SYNTH]
@@ -166,6 +173,14 @@ for t in ["+38% to Fire Resistance", "+85 to maximum Life", "+1 to Level of all 
     sm, sc = D2.match_mod(parse.clean_numbers(t), None)
     checks.append({"game": "poe2", "line": t, "clean": parse.clean_numbers(t), "ref": sm.ref if sm else None, "score": sc,
                    "n": sm.n_values if sm else None, "eid": ((sm.trade_ids or {}).get("explicit") or [None])[0] if sm else None})
+# dữ liệu 1.0: mã phải là bản explicit của đồ, không phải bản sanctum/trong map (nhóm trivial-merge, only-type)
+for cat, t in [("Body Armour", "8% increased maximum Life"), ("Helmet", "8% increased maximum Energy Shield"),
+               ("Ring", "15% increased Armour"), ("Body Armour", "15% increased Armour"), ("Body Armour", "+30 to Spirit"),
+               ("Amulet", "+30 to Spirit"), ("Two Hand Sword", "12% increased Attack Speed"), ("Gloves", "12% increased Attack Speed")]:
+    sm, sc = D2.match_mod(parse.clean_numbers(t), cat)
+    checks.append({"game": "poe2", "cat": cat, "line": t, "clean": parse.clean_numbers(t), "ref": sm.ref if sm else None,
+                   "score": sc, "n": sm.n_values if sm else None,
+                   "eid": ((sm.trade_ids or {}).get("explicit") or [None])[0] if sm else None})
 names = []
 for t in ["Heavy Bel", "Vortex Cal", "Sapphire Rng", "Chaos Orh",
           "Heavy Belt", "Vortex Call", "HEAVY BELI", "Chaos Orb", "Sapphire Ring", "Vaal Regalia"]:

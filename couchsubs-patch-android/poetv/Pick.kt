@@ -80,7 +80,7 @@ object Pick {
         val weapon = it.isWeapon
         val armour = it.isArmour
         val rows = ArrayList<PickRow>()
-        val baseForced = PoeData.TRADE_CATEGORY[it.category] == null
+        val baseForced = PoeData.tradeCategory(it.category, game) == null
         val cluster = it.category == "Cluster Jewel"
         rows.add(row("base", "base", "Đúng base: ${it.base.ifEmpty { "?" }}",
             baseForced || ((it.rarity == "Normal" || byBase || cluster) && it.base.isNotEmpty()),
@@ -299,7 +299,7 @@ object Pick {
         var ilvl: Number? = null
         rows["ilvl"]?.let { r -> if (on["ilvl"] == true) { ilvl = minOf(pn, r, edit); misc().put("ilvl", JSONObject().put("min", ilvl)) } }
         if (on["base"] == true && it.base.isNotEmpty()) qq.put("type", it.base)
-        val cat = PoeData.TRADE_CATEGORY[it.category]
+        val cat = PoeData.tradeCategory(it.category, pn.game)
         val tf = JSONObject().put("rarity", JSONObject().put("option", "nonunique"))
         if (cat != null) tf.put("category", JSONObject().put("option", cat)) else qq.put("type", it.base)
         flt.put("type_filters", JSONObject().put("filters", tf))

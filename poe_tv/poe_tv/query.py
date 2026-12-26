@@ -4,7 +4,7 @@ from __future__ import annotations
 import math
 import re
 
-from .data import TRADE_CATEGORY
+from .data import trade_category
 from .parse import Item, is_armour, is_jewellery, is_weapon
 
 RANGE = 0.10          # lấy món có chỉ số >= 90% của món đang tra (giống APT)
@@ -275,7 +275,7 @@ def build(it: Item, status: str = "securable", game: str = "poe1", strict: bool 
     if (it.rarity == "Normal" or by_base or it.category == "Cluster Jewel") and it.base:
         qq["type"] = it.base            # đồ trắng: giá nằm ở chính base; cluster jewel: Large/Medium/Small giá khác hẳn
 
-    cat = TRADE_CATEGORY.get(it.category)
+    cat = trade_category(it.category, game)
     tf = {"rarity": {"option": "nonunique"}}
     if cat:
         tf["category"] = {"option": cat}

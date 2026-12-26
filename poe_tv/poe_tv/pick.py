@@ -15,7 +15,7 @@ from __future__ import annotations
 import math
 
 from . import query as Q
-from .data import TRADE_CATEGORY
+from .data import trade_category
 from .parse import Item, is_armour, is_weapon
 
 GROUP_ORDER = ("life", "es", "ele", "chaos", "str", "dex", "int")
@@ -63,7 +63,7 @@ def panel(it: Item, game: str = "poe1", strict: bool = False, by_base: bool = Fa
     rng = 0.0 if strict else Q.RANGE
     weapon, armour = is_weapon(it), is_armour(it)
     rows = []
-    base_forced = not TRADE_CATEGORY.get(it.category)
+    base_forced = not trade_category(it.category, game)
     cluster = it.category == "Cluster Jewel"
     rows.append(_row("base", "base", f"Đúng base: {it.base or '?'}", base_forced or ((it.rarity == "Normal" or by_base
                      or cluster) and bool(it.base)), enabled=not base_forced and bool(it.base),
@@ -288,7 +288,7 @@ def build(it: Item, pn: dict, sel: dict | None = None, status: str = "securable"
         flt.setdefault("misc_filters", {"filters": {}})["filters"]["ilvl"] = {"min": v}
     if on["base"] and it.base:
         qq["type"] = it.base
-    cat = TRADE_CATEGORY.get(it.category)
+    cat = trade_category(it.category, pn["game"])
     tf = {"rarity": {"option": "nonunique"}}
     if cat:
         tf["category"] = {"option": cat}

@@ -136,9 +136,10 @@ class PoeData(json: String) {
             "Two-Handed Sword", "Staff", "Warstaff",
             // PoE2
             "One Hand Axe", "Two Hand Axe", "One Hand Mace", "Two Hand Mace", "One Hand Sword", "Two Hand Sword",
-            "Crossbow", "Spear", "Flail", "Talisman",
+            "Crossbow", "Spear", "Flail", "Talisman", "TrapTool",
         )
-        val ARMOUR = setOf("Body Armour", "Boots", "Gloves", "Helmet", "Shield", "Buckler", "Focus")
+        /** 1.0: khiên tách thành Tower Shield ("Shield"), Targe, Crest Shield. */
+        val ARMOUR = setOf("Body Armour", "Boots", "Gloves", "Helmet", "Shield", "Buckler", "Focus", "Targe", "CrestShield")
         val JEWELLERY = setOf("Amulet", "Ring", "Belt")
 
         /** Loại món → mã danh mục trên trade (theo pathofexile-trade.ts của APT và Exiled Exchange 2). */
@@ -157,7 +158,12 @@ class PoeData(json: String) {
             "Two Hand Mace" to "weapon.twomace", "One Hand Sword" to "weapon.onesword", "Two Hand Sword" to "weapon.twosword",
             "Crossbow" to "weapon.crossbow", "Spear" to "weapon.spear", "Flail" to "weapon.flail", "Talisman" to "weapon.talisman",
             "Buckler" to "armour.buckler", "Focus" to "armour.focus", "Charm" to "flask.charm",
+            "Targe" to "armour.targe", "CrestShield" to "armour.crestshield", "TrapTool" to "weapon.trap",
         )
+
+        /** Mã danh mục trên trade. PoE2 1.0: "Shield" chỉ còn là Tower Shield (PoE1 vẫn là mọi khiên). */
+        fun tradeCategory(category: String?, game: String): String? =
+            if (game == "poe2" && category == "Shield") "armour.towershield" else TRADE_CATEGORY[category]
 
         /** Chỉ giữ chữ cái thường a–z (OCR hay làm mất dấu cách). */
         fun letters(s: String): String {

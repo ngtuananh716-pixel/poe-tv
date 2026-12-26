@@ -21,8 +21,8 @@ ARMOUR = {"Body Armour", "Boots", "Gloves", "Helmet", "Shield"}
 JEWELLERY = {"Amulet", "Ring", "Belt"}
 # PoE2 (tên loại theo dữ liệu Exiled Exchange 2, khác PoE1 nên gộp chung không lẫn)
 WEAPON |= {"One Hand Axe", "Two Hand Axe", "One Hand Mace", "Two Hand Mace", "One Hand Sword", "Two Hand Sword",
-           "Crossbow", "Spear", "Flail", "Talisman"}
-ARMOUR |= {"Buckler", "Focus"}
+           "Crossbow", "Spear", "Flail", "Talisman", "TrapTool"}
+ARMOUR |= {"Buckler", "Focus", "Targe", "CrestShield"}      # 1.0: khiên tách thành Tower Shield ("Shield"), Targe, Crest Shield
 # PoE2: những loại có "craftable" nhưng không phải trang bị (tiền tệ, soul core, omen…) → xếp vào nhóm vật phẩm khác
 POE2_NON_EQUIP = {"Currency", "SoulCore", "Omen", "Map", "MapFragment", "MiscMapItem", "PinnacleKey", "VaultKey",
                   "TowerAugment", "BrequelFruit", "Breachstone", "ExpeditionLogbook", "Incubator", "QuestItem",
@@ -45,7 +45,15 @@ TRADE_CATEGORY = {
     "Two Hand Mace": "weapon.twomace", "One Hand Sword": "weapon.onesword", "Two Hand Sword": "weapon.twosword",
     "Crossbow": "weapon.crossbow", "Spear": "weapon.spear", "Flail": "weapon.flail", "Talisman": "weapon.talisman",
     "Buckler": "armour.buckler", "Focus": "armour.focus", "Charm": "flask.charm",
+    "Targe": "armour.targe", "CrestShield": "armour.crestshield", "TrapTool": "weapon.trap",
 }
+
+
+def trade_category(category: str, game: str) -> str | None:
+    """Mã danh mục trên trade. PoE2 1.0: "Shield" chỉ còn là Tower Shield (PoE1 vẫn là mọi khiên)."""
+    if game == "poe2" and category == "Shield":
+        return "armour.towershield"
+    return TRADE_CATEGORY.get(category)
 
 
 def letters(s: str) -> str:
@@ -174,24 +182,54 @@ def _category_matches(category: str | None, expected: str) -> bool:
     return category == expected
 
 
+# Kiểu nhóm chọn theo điều kiện loại món. Các kiểu còn lại (trivial-merge, filter, with-ref) lấy first_explicit.
+RESOLVE_BY_TEST = ("select", "only-type")
+
+
+def _explicit(entry) -> list:
+    return ((entry.get("trade") or {}).get("ids") or {}).get("explicit") or []
+
+
+def group_options(group):
+    """Các lựa chọn (điều kiện, mod) của nhóm. PoE2: bỏ mod không có mã explicit (vd bản sanctum của "% Armour"), vì tra
+    giá chỉ dùng mã explicit; nhóm không có mã explicit nào thì giữ nguyên. PoE1 giữ như cũ."""
+    pairs = list(zip(group["resolve"]["test"], group["stats"]))
+    if group.get("explicit_first"):
+        pairs = [p for p in pairs if _explicit(p[1])] or pairs
+        # "only-type" (Spirit): mod có điều kiện dạng {"rune": "Body Armour"} chỉ là mã của rune đã khảm vào loại đồ đó;
+        # tra dòng explicit bằng mã ấy ra 0 tin
+        pairs = [p for p in pairs if not isinstance(p[0], dict)] or pairs
+    return [t if isinstance(t, str) else None for t, _ in pairs], [e for _, e in pairs]
+
+
+def first_explicit(group, items):
+    """Nhóm không chọn theo loại món, hoặc dòng không nhóm: dòng đầu. PoE2 1.0: dòng đầu CÓ mã explicit, vì nhóm
+    "trivial-merge" xếp bản sanctum của "% maximum Life", "% maximum Energy Shield" lên trước."""
+    if group and group.get("explicit_first"):
+        return next(((e, m) for e, m in items if _explicit(e)), items[0])
+    return items[0]
+
+
 def _resolve(cands, category):
-    """Chọn mod đúng khi cùng một câu chữ có nhiều mã (mod local/global), theo cách của APT."""
+    """Chọn mod đúng khi cùng một câu chữ có nhiều mã (mod local/global), theo cách của APT / Exiled Exchange 2."""
     groups = {}
     for entry, matcher, group in cands:
         groups.setdefault(id(group) if group else id(entry), (group, []))[1].append((entry, matcher))
     group, items = next(iter(groups.values()))
-    if group and group["resolve"]["strat"] == "select":
-        test = group["resolve"]["test"]
+    if group and group["resolve"]["strat"] in RESOLVE_BY_TEST:
+        test, stats = group_options(group)
         idx = next((i for i, exp in enumerate(test) if exp is not None and _category_matches(category, exp)), -1)
         if idx == -1:
             idx = test.index(None) if None in test else 0
-        chosen = group["stats"][idx]
+        chosen = stats[idx]
         for entry, matcher in items:
             if entry is chosen:
                 return entry, matcher
-        m = next(m for m in chosen["matchers"] if template_key(m["string"]) == template_key(items[0][1]["string"]))
+        # mod được chọn không có đúng câu chữ này: dùng câu chữ của dòng đã khớp (như bản Android)
+        m = next((m for m in chosen["matchers"] if template_key(m["string"]) == template_key(items[0][1]["string"])),
+                 items[0][1])
         return chosen, m
-    return items[0]
+    return first_explicit(group, items)
 
 
 _DATA: dict = {}
@@ -229,6 +267,8 @@ def load(game: str = "poe1") -> Data:
     for line in open(folder / "stats.ndjson", encoding="utf-8"):
         o = json.loads(line)
         group = o if "resolve" in o else None
+        if group and game == "poe2":
+            group["explicit_first"] = True
         for entry in (o["stats"] if group else [o]):
             for m in entry.get("matchers", []):
                 if "string" not in m:
