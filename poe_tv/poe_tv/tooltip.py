@@ -39,7 +39,10 @@ def needs_fine(header: list[str], data: Data) -> bool:
 # Dòng gợi ý nút ở đáy màn hình chỉ có khi mở túi đồ / stash / cửa sổ bán đồ (bản console): PoE1 "Navigate",
 # "Compare / More Actions", "Reorder Tabs"; PoE2 (ảnh TV 22/11/2026) "Price Check", "Manage Sockets", "Toggle Weapon Set".
 # Lúc đang đánh quái không có, nên đồ dưới đất không bị tra giá. Không dùng "Pick Up" (có cả khi nhặt đồ dưới đất).
-UI_MARKERS = re.compile(r"NAVIGATE|COMPARE|MOREACTIONS|REORDERTABS|PRICECHECK|MANAGESOCKETS|TOGGLEWEAPONSET")
+# Tab stash đặc biệt (Abyss, currency…; ảnh TV 26/12/2026) và đồ không gắn được sockets: chỉ có "Unstack", "Bulk Move",
+# "Edit Search". Không dùng "Clear Search": cây passive cũng có.
+UI_MARKERS = re.compile(r"NAVIGATE|COMPARE|MOREACTIONS|REORDERTABS|PRICECHECK|MANAGESOCKETS|TOGGLEWEAPONSET"
+                        r"|UNSTACK|BULKMOVE|EDITSEARCH")
 UI_STRIP = 0.70        # chỉ đọc phần màn hình từ 70% chiều cao trở xuống (dòng gợi ý nằm ở đáy)
 # Dấu hiệu yếu ở dải đáy (chưa đủ để chắc chắn), thấy thì đọc thêm dải trên cùng tìm tiêu đề cửa sổ:
 # - PoE2 rê vào đồ đang mặc không có sockets: dòng gợi ý chỉ còn "Pick Up"/"Drop" (có thể có cả lúc nhặt đồ dưới đất)
@@ -88,11 +91,12 @@ def under_list_label(lines, l, W) -> bool:
     return False
 
 
-def find(img: np.ndarray, data: Data, fine: bool | None = False, fast: bool = True) -> Tooltip | None:
+def find(img: np.ndarray, data: Data, fine: bool | None = False, fast: bool = True, lines=None) -> Tooltip | None:
     """fine: True = luôn đọc kỹ, False = không, None = tự quyết theo loại món (needs_fine).
-    fast: tìm chữ trên ảnh thu nhỏ rồi đọc trên ảnh gốc (ocr.read_fast)."""
+    fast: tìm chữ trên ảnh thu nhỏ rồi đọc trên ảnh gốc (ocr.read_fast). lines: các dòng của cả khung đã đọc sẵn."""
     H, W = img.shape[:2]
-    lines = ocr.read_fast(img) if fast else ocr.read(img, scale=min(1.0, 1600 / W))
+    if lines is None:
+        lines = ocr.read_fast(img) if fast else ocr.read(img, scale=min(1.0, 1600 / W))
     if not lines:
         return None
 

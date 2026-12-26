@@ -226,6 +226,9 @@ def load(game: str = "poe1") -> Data:
             d.gems[letters(name)] = name
         elif ns in ("ITEM", "DIVINATION_CARD", "CAPTURED_BEAST"):
             d.others[letters(name)] = (name, ns)
+            m = re.match(r"(.+) \(Level \d+\)$", name)
+            if m:       # PoE2: tooltip ghi "Thaumaturgic Flux", cấp độ ở dòng dưới
+                d.others.setdefault(letters(m.group(1)), (m.group(1), ns))
     for line in open(folder / "stats.ndjson", encoding="utf-8"):
         o = json.loads(line)
         group = o if "resolve" in o else None

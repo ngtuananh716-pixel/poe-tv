@@ -54,9 +54,11 @@ cases = []
 # nhân vật). Truyền đường dẫn ảnh đó ở tham số thứ 2 (không có thì dùng lại dòng OCR của ca đó trong fixture cũ).
 SAMPLES = [("foe_thread", "poe1", "mau/foe_thread.jpg"), ("vortex_call", "poe1", "mau/vortex_call.jpg"),
            ("wildslash", "poe1", "mau/wildslash.jpg")]
-for i, nm in enumerate(["poe2_vertex", "poe2_gloves", "poe2_belt"]):
+# poe2_abyss_tab: ảnh TV 26/12/2026, Preserved Collarbone ở tab Abyss (tab stash đặc biệt: đáy chỉ có "Unstack", "Bulk Move"…)
+for i, nm in enumerate(["poe2_vertex", "poe2_gloves", "poe2_belt", "poe2_abyss_tab"]):
     SAMPLES.append((nm, "poe2", _sys.argv[2 + i] if len(_sys.argv) > 2 + i else None))
-OLD = {c["name"]: c for c in json.load(open(_sys.argv[1], encoding="utf-8"))["cases"]} if os.path.exists(_sys.argv[1]) else {}
+_OLD = json.load(open(_sys.argv[1], encoding="utf-8")) if os.path.exists(_sys.argv[1]) else {}
+OLD = {c["name"]: c for c in _OLD.get("cases", []) + _OLD.get("board_cases", [])}
 PRIVATE_NAMES = {"wild", "wlld", "qimah", "qimal"}          # tên nhân vật trên ảnh TV (OCR có thể đọc sai) và dòng cấp độ
 def private(text):
     k = re.sub(r"[^a-z0-9]", "", text.lower())
@@ -240,5 +242,66 @@ for title, total, ls, notes, lab, rates, game in [
 ]:
     price_cases.append({"title": title, "total": total, "listings": ls, "notes": notes, "labels": lab, "rates": rates,
                         "game": game, "lines": price_lines(title, {"total": total, "listings": ls}, notes, lab, rates, game)})
-json.dump({"cases": cases, "parse_cases": parse_cases, "mods": checks, "names": names, "price_cases": price_cases}, open(sys.argv[1], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+# giá poe.ninja (đồ bán theo lô PoE2): trả lời mẫu rút gọn, giá thật lúc 11:23–14:46 26/12/2026
+from poe_tv import board, ninja
+def _resp(kind, rows):
+    return {"core": {"primary": "divine", "rates": {"exalted": 352.4, "chaos": 24.83}},
+            "items": [{"id": f"{kind}-{i}", "name": r[0]} for i, r in enumerate(rows)],
+            "lines": [{"id": f"{kind}-{i}", "primaryValue": r[1], "volumePrimaryValue": r[2]} for i, r in enumerate(rows)]}
+NINJA = [
+    _resp("runes", [("Warding Rune of Reinforcement", 0.0131, 120), ("Greater Ward Rune", 0.01135, 300),
+                    ("Greater Charging Rune", 0.0105, 200), ("Warding Rune of Courage", 0.0028, 50),
+                    ("Rune of the Hunt", 0.5, 4), ("Ancient Rune of Control", 2.0, 40)]),
+    _resp("verisium", [("Thaumaturgic Flux (Level 18)", 0.0024, 40), ("Thaumaturgic Flux (Level 17)", 0.0021, 40),
+                       ("Adaptive Alloy", 0.02, 90)]),
+    _resp("abyss", [("Preserved Collarbone", 0.1603, 1266), ("Gnawed Jawbone", 0.01254, 4.38), ("Tecrod's Gaze", 23.07, 900)]),
+    _resp("uncut", [("Uncut Skill Gem (Level 19)", 0.4, 500), ("Uncut Skill Gem (Level 20)", 2.4, 900)]),
+    _resp("currency", [("Divine Orb", 1, 90000), ("Exalted Orb", 1 / 352.4, 9000), ("Mirror of Kalandra", 3291.6, 9000),
+                       ("Orb of Annulment", 0.273, 5659), ("Scroll of Wisdom", 0.000001, 20), ("No Price", None, None)]),
+]
+D2 = data.load("poe2")
+TB = ninja.Table(NINJA, [*D2.others, *D2.gems], at=0)
+ninja_finds = []
+for text, level in [("PRESERVEDCOLLARBONE", None), ("Preserved Colarbone", None), ("Thaumaturgic Flux (Level 18)", None),
+                    ("ThaumaturgicFlux (Level18)", None), ("Thaumaturgic Flux (Leve1 l7)", None), ("THAUMATURGIC FLUX", 18),
+                    ("Thaumaturgic Flux", None), ("Thaumaturgic Flux (Level 9)", None), ("Uncut Skill Gem", 20),
+                    ("UNCUT SKILL GEM", 7), ("Mirror of Kalandra", None), ("Scroll of Wisdom", None), ("Exalted Orb", None),
+                    # có trong dữ liệu nhưng poe.ninja mẫu không có giá: không được lấy giá món na ná
+                    ("Gnawed Collarbone", None), ("Preserved Jawbone", None), ("Lesser Ward Rune", None), ("Greater Rune", None),
+                    ("Herald of Ash", None), ("abc", None)]:
+    e = TB.find(text, level)
+    ninja_finds.append({"text": text, "level": level, "name": e.name if e else None, "resolve": TB.resolve(text),
+                        "lines": TB.lines(e)[:-1] if e else None})          # dòng cuối là giờ tải theo múi giờ của máy
+
+
+def _row(text, y, x1=550.0, h=26.0):
+    return ocr.Line(text=text, x0=x1 - 13.0 * len(text), y0=float(y), x1=x1, y1=float(y) + h, conf=0.95)
+
+
+# bảng "Runeshape Combinations": 2 ảnh TV thật (chỉ lưu dòng OCR; tham số 6, 7) và các ca dựng sẵn
+_gem = dict((n, t) for n, _, t in SYNTH)["poe2_remnants_of_kalguur"]
+BOARDS = [("board_5", sample_lines("board_5", _sys.argv[6] if len(_sys.argv) > 6 else None)),
+          ("board_7", sample_lines("board_7", _sys.argv[7] if len(_sys.argv) > 7 else None)),
+          ("board_no_label", (1920, 1080, [_row("1x Greater Ward Rune", 340), _row("3x Orb of Annulment", 420),
+                                           _row("1x Divine Orb", 500), _row("Greater Charging Rune", 580)])),
+          ("board_one_row", (1920, 1080, [_T("Runeshape Combinations", 237, cx=300, h=25), _row("10x Exalted Orb", 316)])),
+          ("two_rows_no_label", (1920, 1080, [_row("1x Greater Ward Rune", 340), _row("1x Divine Orb", 420)])),
+          ("npc_sold_list", (1920, 1080, [_row(f"{n}X {t}", 340 + 80 * i) for i, (n, t) in
+                                          enumerate([(1, "CHAOS ORB"), (15, "DIVINE ORB"), (1, "EXALTED ORB"), (2, "DIVINE ORB")])])),
+          ("gem_tooltip", _gem)]
+board_cases = []
+for name, (W, H, lines) in BOARDS:
+    rows = board.find(lines, W, TB)
+    txt = board.texts(rows, TB)
+    board_cases.append({"name": name, "width": W, "height": H,
+                        "lines": [{"text": l.text, "x0": l.x0, "y0": l.y0, "x1": l.x1, "y1": l.y1} for l in lines],
+                        "maybe": board.maybe(lines),
+                        "rows": [{"name": r.name, "count": r.count, "price": r.entry.name if r.entry else None} for r in rows],
+                        "texts": txt, "boxes": board.place(rows, txt, W, H) if rows else [],
+                        "area": list(board.area(rows, lines, W, H)) if rows else None})
+assert [len(c["rows"]) for c in board_cases] == [5, 5, 4, 1, 0, 0, 0], [(c["name"], len(c["rows"])) for c in board_cases]
+json.dump({"cases": cases, "parse_cases": parse_cases, "mods": checks, "names": names, "price_cases": price_cases,
+           "ninja": {"responses": NINJA, "finds": ninja_finds}, "board_cases": board_cases}, open(sys.argv[1], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("ok", [ (c["name"], c.get("expect", {}).get("title")) for c in cases])
+for f in ninja_finds: print(f)
+for c in board_cases: print(c["name"], list(zip([r["name"] for r in c["rows"]], c["texts"])))

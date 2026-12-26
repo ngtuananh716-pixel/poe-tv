@@ -103,6 +103,8 @@ class PoeData(json: String) {
     }
 
     fun findGem(text: String, cutoff: Double = 90.0): String? = lookup(gems, gemKeys, letters(text), cutoff)
+    /** Tên (chữ cái thường) mọi đồ bán theo lô và gem: cho [Ninja] biết cả món poe.ninja chưa có giá. */
+    val bulkNames: Set<String> get() = others.keys + gems.keys
     fun findOther(text: String, cutoff: Double = 92.0): Other? = lookup(others, otherKeys, letters(text), cutoff)
 
     private fun <T> lookup(map: Map<String, T>, keys: Array<String>, k: String, cutoff: Double): T? {
