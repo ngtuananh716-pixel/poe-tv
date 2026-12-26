@@ -128,6 +128,13 @@ class Data:
         hit = process.extractOne(k, self.others.keys(), scorer=fuzz.ratio, score_cutoff=cutoff)
         return self.others[hit[0]] if hit else None
 
+    def learn(self, names) -> None:
+        """Thêm tên đồ bán theo lô có trên poe.ninja mà dữ liệu có sẵn chưa có (món mới của bản 1.0), để nhận ra tooltip."""
+        for n in names:
+            k = letters(n)
+            if not (k in self.others or k in self.gems or k in self.bases or k in self.uniques):
+                self.others[k] = (n, "ITEM")
+
     # ---------- mod ----------
     def match_mod(self, line: str, category: str | None, cutoff: int = 86):
         """Trả về (StatMatch, điểm khớp) hoặc (None, điểm)."""

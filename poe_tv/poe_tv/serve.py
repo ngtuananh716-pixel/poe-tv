@@ -322,6 +322,7 @@ class Watcher:
         self.picks = deque(maxlen=10)   # các món vừa tra (khung "Món vừa tra" trên trang để tự chọn dòng)
         self.pick_seq = 0
         self.ninja = None         # bảng giá poe.ninja (đồ bán theo lô PoE2), tạo khi cần
+        self.learned = None       # bảng giá đã thêm tên món mới vào dữ liệu
 
     def ninja_for(self, D, trade, game):
         """Nguồn giá đồ bán theo lô: chỉ PoE2 và chỉ khi có bật tra giá."""
@@ -412,6 +413,9 @@ class Watcher:
                     return          # đang chơi, không mở túi đồ: không tra (đồ dưới đất, chat…)
             if nj is not None:
                 nj.prefetch()
+                if nj.cur is not None and nj.cur is not self.learned:
+                    self.learned = nj.cur
+                    D.learn(e.name for e in nj.cur.entries.values())
                 lines = ocr.read_fast(img)
                 if board.maybe(lines) and self._board(img, job, lines, nj.table(), rec):
                     return

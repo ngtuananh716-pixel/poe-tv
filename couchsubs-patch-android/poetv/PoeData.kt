@@ -36,7 +36,7 @@ class PoeData(json: String) {
     private val baseKeys: Array<String>
     private val uniqueKeys: Array<String>
     private val gemKeys: Array<String>
-    private val otherKeys: Array<String>
+    private var otherKeys: Array<String>
     private val matcherKeys: Array<String>
     /** Gợi ý giữ/bán PoE2 1.0 theo giá 0.5.0 (chỉ có trong poe2.json). */
     val plan: Plan.Table?
@@ -105,6 +105,18 @@ class PoeData(json: String) {
     fun findGem(text: String, cutoff: Double = 90.0): String? = lookup(gems, gemKeys, letters(text), cutoff)
     /** Tên (chữ cái thường) mọi đồ bán theo lô và gem: cho [Ninja] biết cả món poe.ninja chưa có giá. */
     val bulkNames: Set<String> get() = others.keys + gems.keys
+    /**
+     * Thêm tên đồ bán theo lô có trên poe.ninja mà dữ liệu có sẵn chưa có (món mới của bản 1.0), để nhận ra tooltip.
+     * Chỉ gọi trên luồng nền tìm tooltip (nơi đọc dữ liệu này).
+     */
+    fun learn(names: Collection<String>) {
+        for (n in names) {
+            val k = letters(n)
+            if (k !in others && k !in gems && k !in bases && k !in uniques) others[k] = Other(n, "ITEM")
+        }
+        otherKeys = others.keys.toTypedArray()
+    }
+
     fun findOther(text: String, cutoff: Double = 92.0): Other? = lookup(others, otherKeys, letters(text), cutoff)
 
     private fun <T> lookup(map: Map<String, T>, keys: Array<String>, k: String, cutoff: Double): T? {

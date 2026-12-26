@@ -113,6 +113,7 @@ object PoeTv {
     private var ocr: PoeOcr? = null
     private val games = HashMap<String, Pair<PoeData, Trade>>()
     private var ninja: Ninja? = null
+    private var learned: Ninja.Table? = null         // bảng giá đã thêm tên món mới vào dữ liệu (chỉ luồng nền dùng)
     private var job: Job? = null
     private var shown: Shown? = null
     private var lastDone = 0L
@@ -361,6 +362,9 @@ object PoeTv {
             }
             // 2) Đọc cả khung hình: bảng Runeshape thì hiện giá từng dòng, không phải thì tìm tooltip.
             nj?.prefetch()
+            nj?.cur?.let { t ->
+                if (t !== learned) { learned = t; data.learn(t.entries.values.map { it.name }) }
+            }
             val all = o.read(px.nv21, W, H)
             if (nj != null && Board.maybe(all) && showBoard(px, all, j, nj)) return
             val tt0 = TooltipFinder.find(all, W, H, data)

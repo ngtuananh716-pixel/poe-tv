@@ -305,6 +305,15 @@ class PoeTvCoreTest {
         }
     }
 
+    /** Món mới có trên poe.ninja mà dữ liệu có sẵn chưa có: học thêm tên thì nhận ra tooltip, tên cũ giữ nguyên. */
+    @Test fun learnsNewBulkNames() {
+        val d = PoeData(File("src/main/assets/poetv/poe2.json").readText())
+        assertEquals(null, d.findOther("Rune of Testing Things"))
+        d.learn(listOf("Rune of Testing Things", "Preserved Collarbone"))
+        assertEquals("Rune of Testing Things", d.findOther("RUNE OF TESTING THNGS")?.name)
+        assertEquals("Preserved Collarbone", d.findOther("PRESERVED COLLARBONE")?.name)
+    }
+
     /** Bảng "Runeshape Combinations": dòng OCR của 2 ảnh TV thật và ca dựng sẵn; tooltip gem Kalguur không phải bảng. */
     @Test fun runeshapeBoardMatchesPython() {
         val cases = fixture.getJSONArray("board_cases")
