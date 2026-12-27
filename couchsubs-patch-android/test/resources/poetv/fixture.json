@@ -19067,8 +19067,2095 @@
     "resolve": null,
     "lines": null
    }
+  ],
+  "uniques": [
+   {
+    "core": {
+     "primary": "divine",
+     "rates": {
+      "exalted": 341.4,
+      "chaos": 24.0
+     }
+    },
+    "lines": [
+     {
+      "name": "Runeseeker's Call",
+      "baseType": "Runic Fork",
+      "primaryValue": 315.0,
+      "listingCount": 34,
+      "variant": ""
+     },
+     {
+      "name": "Runeseeker's Call",
+      "baseType": "Runemastered Runic Fork",
+      "primaryValue": 300.5,
+      "listingCount": 22,
+      "variant": ""
+     },
+     {
+      "name": "Hiltless",
+      "baseType": "Arced Blade",
+      "primaryValue": 0.00265,
+      "listingCount": 8144,
+      "variant": ""
+     },
+     {
+      "name": "Hiltless",
+      "baseType": "Runeforged Arced Blade",
+      "primaryValue": 0.3986,
+      "listingCount": 225,
+      "variant": ""
+     },
+     {
+      "name": "Mjölner",
+      "baseType": "Torment Club",
+      "primaryValue": 0.1196,
+      "listingCount": 2379,
+      "variant": ""
+     },
+     {
+      "name": "The Celestial Brace",
+      "baseType": "Runemastered Destroyer Mitts",
+      "primaryValue": 4.0,
+      "listingCount": 1,
+      "variant": ""
+     },
+     {
+      "name": "Elysium",
+      "baseType": "Sickle Sword",
+      "primaryValue": 0.00265,
+      "listingCount": 10000,
+      "variant": ""
+     },
+     {
+      "name": "Bramblejack",
+      "baseType": "Rusted Cuirass",
+      "primaryValue": 1e-05,
+      "listingCount": 7324,
+      "variant": ""
+     },
+     {
+      "name": "No Price",
+      "baseType": "Ring",
+      "primaryValue": null,
+      "listingCount": 3,
+      "variant": ""
+     }
+    ]
+   },
+   {
+    "core": {
+     "primary": "divine",
+     "rates": {
+      "exalted": 341.4,
+      "chaos": 24.0
+     }
+    },
+    "lines": [
+     {
+      "name": "Grand Spectrum",
+      "baseType": "Ruby",
+      "primaryValue": 38.0,
+      "listingCount": 28,
+      "variant": ""
+     },
+     {
+      "name": "Grand Spectrum",
+      "baseType": "Sapphire",
+      "primaryValue": 13.0,
+      "listingCount": 105,
+      "variant": ""
+     },
+     {
+      "name": "Grand Spectrum",
+      "baseType": "Emerald",
+      "primaryValue": 4.59,
+      "listingCount": 83,
+      "variant": ""
+     }
+    ]
+   }
+  ],
+  "unique_finds": [
+   {
+    "name": "Runeseeker's Call",
+    "base": "Runic Fork",
+    "found": "Runic Fork",
+    "lines": [
+     "Runeseeker's Call",
+     "≈ 315 div",
+     "34 món đang bán",
+     "! Giá chung, chưa xét chỉ số"
+    ]
+   },
+   {
+    "name": "Runeseeker's Call",
+    "base": "Runemastered Runic Fork",
+    "found": "Runemastered Runic Fork",
+    "lines": [
+     "Runeseeker's Call",
+     "≈ 300 div",
+     "22 món đang bán",
+     "! Giá chung, chưa xét chỉ số"
+    ]
+   },
+   {
+    "name": "Hiltless",
+    "base": "Arced Blade",
+    "found": "Arced Blade",
+    "lines": [
+     "Hiltless",
+     "≈ 0.9 ex",
+     "8144 món đang bán",
+     "! Giá chung, chưa xét chỉ số"
+    ]
+   },
+   {
+    "name": "Hiltless",
+    "base": "Runeforged Arced Blade",
+    "found": "Runeforged Arced Blade",
+    "lines": [
+     "Hiltless",
+     "≈ 0.4 div",
+     "Hoặc: 136 ex",
+     "225 món đang bán",
+     "! Giá chung, chưa xét chỉ số"
+    ]
+   },
+   {
+    "name": "Hiltless",
+    "base": "Runemastered Arced Blade",
+    "found": null,
+    "lines": null
+   },
+   {
+    "name": "Hiltless",
+    "base": "Broadsword",
+    "found": "Arced Blade",
+    "lines": [
+     "Hiltless",
+     "≈ 0.9 ex",
+     "8144 món đang bán",
+     "! Giá chung, chưa xét chỉ số"
+    ]
+   },
+   {
+    "name": "Mjölner",
+    "base": "Torment Club",
+    "found": "Torment Club",
+    "lines": [
+     "Mjölner",
+     "≈ 0.12 div",
+     "Hoặc: 41 ex",
+     "2379 món đang bán",
+     "! Giá chung, chưa xét chỉ số"
+    ]
+   },
+   {
+    "name": "The Celestial Brace",
+    "base": "Destroyer Mitts",
+    "found": null,
+    "lines": null
+   },
+   {
+    "name": "The Celestial Brace",
+    "base": "Runemastered Destroyer Mitts",
+    "found": "Runemastered Destroyer Mitts",
+    "lines": [
+     "The Celestial Brace",
+     "≈ 4 div",
+     "Hoặc: 1366 ex",
+     "1 món đang bán",
+     "! Ít món bán, giá dễ sai",
+     "! Giá chung, chưa xét chỉ số"
+    ]
+   },
+   {
+    "name": "Elysium",
+    "base": null,
+    "found": "Sickle Sword",
+    "lines": [
+     "Elysium",
+     "≈ 0.9 ex",
+     "10000+ món đang bán",
+     "! Giá chung, chưa xét chỉ số"
+    ]
+   },
+   {
+    "name": "Bramblejack",
+    "base": "Rusted Cuirass",
+    "found": "Rusted Cuirass",
+    "lines": [
+     "Bramblejack",
+     "<0.01 ex",
+     "7324 món đang bán",
+     "! Giá chung, chưa xét chỉ số"
+    ]
+   },
+   {
+    "name": "Grand Spectrum",
+    "base": "Sapphire",
+    "found": "Sapphire",
+    "lines": [
+     "Grand Spectrum",
+     "≈ 13 div",
+     "105 món đang bán",
+     "! Giá chung, chưa xét chỉ số"
+    ]
+   },
+   {
+    "name": "Grand Spectrum",
+    "base": null,
+    "found": null,
+    "lines": null
+   },
+   {
+    "name": "No Price",
+    "base": "Ring",
+    "found": null,
+    "lines": null
+   },
+   {
+    "name": "Heavy Belt",
+    "base": "Heavy Belt",
+    "found": null,
+    "lines": null
+   }
   ]
  },
+ "limit_cases": [
+  {
+   "name": "mot_minh",
+   "steps": [
+    {
+     "t": 1000.0,
+     "wait": 0.0,
+     "sent": 1000.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "1:10:0,1:60:0,1:300:0,1:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1004.0,
+     "wait": 0.0,
+     "sent": 1004.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "2:10:0,2:60:0,2:300:0,2:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1008.0,
+     "wait": 0.0,
+     "sent": 1008.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "3:10:0,3:60:0,3:300:0,3:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1012.0,
+     "wait": 0.0,
+     "sent": 1012.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "3:10:0,4:60:0,4:300:0,4:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1016.0,
+     "wait": 0.0,
+     "sent": 1016.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "3:10:0,5:60:0,5:300:0,5:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1020.0,
+     "wait": 0.0,
+     "sent": 1020.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "3:10:0,6:60:0,6:300:0,6:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1024.0,
+     "wait": 0.0,
+     "sent": 1024.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "3:10:0,7:60:0,7:300:0,7:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1028.0,
+     "wait": 0.0,
+     "sent": 1028.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "3:10:0,8:60:0,8:300:0,8:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1032.0,
+     "wait": 0.0,
+     "sent": 1032.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "3:10:0,9:60:0,9:300:0,9:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1036.0,
+     "wait": 0.0,
+     "sent": 1036.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "3:10:0,10:60:0,10:300:0,10:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1040.0,
+     "wait": 0.0,
+     "sent": 1040.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "3:10:0,11:60:0,11:300:0,11:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1044.0,
+     "wait": 0.0,
+     "sent": 1044.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "3:10:0,12:60:0,12:300:0,12:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1048.0,
+     "wait": 0.0,
+     "sent": 1048.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "3:10:0,13:60:0,13:300:0,13:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1052.0,
+     "wait": 8.2,
+     "sent": 1060.2,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "1:10:0,13:60:0,14:300:0,14:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1064.2,
+     "wait": 0.0,
+     "sent": 1064.2,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "2:10:0,13:60:0,15:300:0,15:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1068.2,
+     "wait": 0.0,
+     "sent": 1068.2,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "3:10:0,13:60:0,16:300:0,16:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1072.2,
+     "wait": 0.0,
+     "sent": 1072.2,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "3:10:0,13:60:0,17:300:0,17:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1076.2,
+     "wait": 0.0,
+     "sent": 1076.2,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "3:10:0,13:60:0,18:300:0,18:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1080.2,
+     "wait": 0.0,
+     "sent": 1080.2,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "3:10:0,13:60:0,19:300:0,19:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1084.2,
+     "wait": 0.0,
+     "sent": 1084.2,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "3:10:0,13:60:0,20:300:0,20:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1088.2,
+     "wait": 0.0,
+     "sent": 1088.2,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "3:10:0,13:60:0,21:300:0,21:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1092.2,
+     "wait": 0.0,
+     "sent": 1092.2,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "3:10:0,13:60:0,22:300:0,22:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1096.2,
+     "wait": 0.0,
+     "sent": 1096.2,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "3:10:0,13:60:0,23:300:0,23:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1100.2,
+     "wait": 0.0,
+     "sent": 1100.2,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "3:10:0,13:60:0,24:300:0,24:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1104.2,
+     "wait": 0.0,
+     "sent": 1104.2,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "3:10:0,13:60:0,25:300:0,25:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1108.2,
+     "wait": 0.0,
+     "sent": 1108.2,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "3:10:0,13:60:0,26:300:0,26:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1112.2,
+     "wait": 8.2,
+     "sent": 1120.4,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "1:10:0,13:60:0,27:300:0,27:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1124.4,
+     "wait": 175.8
+    },
+    {
+     "t": 1128.4,
+     "wait": 171.8
+    },
+    {
+     "t": 1132.4,
+     "wait": 167.8
+    },
+    {
+     "t": 1136.4,
+     "wait": 163.8
+    },
+    {
+     "t": 1140.4,
+     "wait": 159.8
+    },
+    {
+     "t": 1144.4,
+     "wait": 155.8
+    },
+    {
+     "t": 1148.4,
+     "wait": 151.8
+    },
+    {
+     "t": 1152.4,
+     "wait": 147.8
+    },
+    {
+     "t": 1156.4,
+     "wait": 143.8
+    },
+    {
+     "t": 1160.4,
+     "wait": 139.8
+    },
+    {
+     "t": 1164.4,
+     "wait": 135.8
+    },
+    {
+     "t": 1168.4,
+     "wait": 131.8
+    },
+    {
+     "t": 1172.4,
+     "wait": 127.8
+    },
+    {
+     "t": 1176.4,
+     "wait": 123.8
+    },
+    {
+     "t": 1180.4,
+     "wait": 119.8
+    },
+    {
+     "t": 1184.4,
+     "wait": 115.8
+    },
+    {
+     "t": 1188.4,
+     "wait": 111.8
+    },
+    {
+     "t": 1192.4,
+     "wait": 107.8
+    },
+    {
+     "t": 1196.4,
+     "wait": 103.8
+    },
+    {
+     "t": 1200.4,
+     "wait": 99.8
+    },
+    {
+     "t": 1204.4,
+     "wait": 95.8
+    },
+    {
+     "t": 1208.4,
+     "wait": 91.8
+    },
+    {
+     "t": 1212.4,
+     "wait": 87.8
+    },
+    {
+     "t": 1216.4,
+     "wait": 83.8
+    },
+    {
+     "t": 1220.4,
+     "wait": 79.8
+    },
+    {
+     "t": 1224.4,
+     "wait": 75.8
+    },
+    {
+     "t": 1228.4,
+     "wait": 71.8
+    },
+    {
+     "t": 1232.4,
+     "wait": 67.8
+    },
+    {
+     "t": 1236.4,
+     "wait": 63.8
+    },
+    {
+     "t": 1240.4,
+     "wait": 59.8
+    },
+    {
+     "t": 1244.4,
+     "wait": 55.8
+    },
+    {
+     "t": 1248.4,
+     "wait": 51.8
+    },
+    {
+     "t": 1252.4,
+     "wait": 47.8
+    }
+   ]
+  },
+  {
+   "name": "may_khac_cung_tra",
+   "steps": [
+    {
+     "t": 1000.0,
+     "wait": 0.0,
+     "sent": 1000.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "1:10:0,1:60:0,1:300:0,1:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1007.0,
+     "wait": 0.0,
+     "sent": 1007.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "2:10:0,2:60:0,2:300:0,2:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1014.0,
+     "wait": 0.0,
+     "sent": 1014.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "2:10:0,3:60:0,3:300:0,3:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1021.0,
+     "wait": 0.0,
+     "sent": 1021.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "3:10:0,5:60:0,5:300:0,5:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1028.0,
+     "wait": 0.0,
+     "sent": 1028.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "3:10:0,6:60:0,6:300:0,6:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1035.0,
+     "wait": 0.0,
+     "sent": 1035.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "2:10:0,7:60:0,7:300:0,7:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1042.0,
+     "wait": 0.0,
+     "sent": 1042.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "2:10:0,8:60:0,8:300:0,8:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1049.0,
+     "wait": 0.0,
+     "sent": 1049.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "2:10:0,9:60:0,9:300:0,9:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1056.0,
+     "wait": 0.0,
+     "sent": 1056.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "3:10:0,11:60:0,11:300:0,11:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1063.0,
+     "wait": 0.0,
+     "sent": 1063.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "2:10:0,11:60:0,12:300:0,12:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1070.0,
+     "wait": 0.0,
+     "sent": 1070.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "2:10:0,11:60:0,13:300:0,13:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1077.0,
+     "wait": 0.0,
+     "sent": 1077.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "2:10:0,11:60:0,14:300:0,14:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1084.0,
+     "wait": 0.0,
+     "sent": 1084.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "3:10:0,11:60:0,16:300:0,16:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1091.0,
+     "wait": 0.0,
+     "sent": 1091.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "3:10:0,11:60:0,17:300:0,17:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1098.0,
+     "wait": 0.0,
+     "sent": 1098.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "2:10:0,11:60:0,18:300:0,18:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1105.0,
+     "wait": 0.0,
+     "sent": 1105.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "2:10:0,11:60:0,19:300:0,19:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1112.0,
+     "wait": 0.0,
+     "sent": 1112.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "2:10:0,10:60:0,20:300:0,20:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1119.0,
+     "wait": 0.0,
+     "sent": 1119.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "3:10:0,11:60:0,22:300:0,22:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1126.0,
+     "wait": 0.0,
+     "sent": 1126.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "2:10:0,11:60:0,23:300:0,23:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1133.0,
+     "wait": 0.0,
+     "sent": 1133.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "2:10:0,11:60:0,24:300:0,24:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1140.0,
+     "wait": 0.0,
+     "sent": 1140.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "2:10:0,11:60:0,25:300:0,25:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1147.0,
+     "wait": 0.0,
+     "sent": 1147.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "2:10:0,10:60:0,26:300:0,26:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1154.0,
+     "wait": 0.0,
+     "sent": 1154.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "3:10:0,11:60:0,28:300:0,28:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1161.0,
+     "wait": 146.2
+    },
+    {
+     "t": 1168.0,
+     "wait": 139.2
+    },
+    {
+     "t": 1175.0,
+     "wait": 132.2
+    },
+    {
+     "t": 1182.0,
+     "wait": 125.2
+    },
+    {
+     "t": 1189.0,
+     "wait": 125.2
+    },
+    {
+     "t": 1196.0,
+     "wait": 118.2
+    },
+    {
+     "t": 1203.0,
+     "wait": 111.2
+    },
+    {
+     "t": 1210.0,
+     "wait": 104.2
+    },
+    {
+     "t": 1217.0,
+     "wait": 104.2
+    },
+    {
+     "t": 1224.0,
+     "wait": 97.2
+    },
+    {
+     "t": 1231.0,
+     "wait": 90.2
+    },
+    {
+     "t": 1238.0,
+     "wait": 83.2
+    },
+    {
+     "t": 1245.0,
+     "wait": 83.2
+    },
+    {
+     "t": 1252.0,
+     "wait": 76.2
+    },
+    {
+     "t": 1259.0,
+     "wait": 69.2
+    },
+    {
+     "t": 1266.0,
+     "wait": 62.2
+    },
+    {
+     "t": 1273.0,
+     "wait": 55.2
+    },
+    {
+     "t": 1280.0,
+     "wait": 55.2
+    },
+    {
+     "t": 1287.0,
+     "wait": 48.2
+    },
+    {
+     "t": 1294.0,
+     "wait": 41.2
+    },
+    {
+     "t": 1301.0,
+     "wait": 34.2
+    },
+    {
+     "t": 1308.0,
+     "wait": 34.2
+    },
+    {
+     "t": 1315.0,
+     "wait": 27.2
+    },
+    {
+     "t": 1322.0,
+     "wait": 20.2
+    },
+    {
+     "t": 1329.0,
+     "wait": 13.2,
+     "sent": 1342.2,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "1:10:0,2:60:0,26:300:0,34:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1349.2,
+     "wait": 0.0,
+     "sent": 1349.2,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "3:10:0,4:60:0,27:300:0,36:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1356.2,
+     "wait": 0.0,
+     "sent": 1356.2,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "2:10:0,5:60:0,26:300:0,37:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1363.2,
+     "wait": 0.0,
+     "sent": 1363.2,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "2:10:0,6:60:0,26:300:0,38:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1370.2,
+     "wait": 0.0,
+     "sent": 1370.2,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "2:10:0,6:60:0,26:300:0,39:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1377.2,
+     "wait": 0.0,
+     "sent": 1377.2,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "3:10:0,8:60:0,27:300:0,41:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1384.2,
+     "wait": 0.0,
+     "sent": 1384.2,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "2:10:0,9:60:0,26:300:0,42:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1391.2,
+     "wait": 0.0,
+     "sent": 1391.2,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "2:10:0,10:60:0,26:300:0,43:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1398.2,
+     "wait": 0.0,
+     "sent": 1398.2,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "2:10:0,11:60:0,26:300:0,44:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1405.2,
+     "wait": 0.0,
+     "sent": 1405.2,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "3:10:0,11:60:0,27:300:0,46:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1412.2,
+     "wait": 0.0,
+     "sent": 1412.2,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "3:10:0,11:60:0,27:300:0,47:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1419.2,
+     "wait": 0.0,
+     "sent": 1419.2,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "2:10:0,11:60:0,26:300:0,48:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1426.2,
+     "wait": 0.0,
+     "sent": 1426.2,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "2:10:0,11:60:0,26:300:0,49:21600:0"
+     },
+     "locked": null
+    }
+   ]
+  },
+  {
+   "name": "may_khac_tra_don",
+   "steps": [
+    {
+     "t": 1000.0,
+     "wait": 0.0,
+     "sent": 1000.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "1:10:0,1:60:0,1:300:0,1:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1006.0,
+     "wait": 0.0,
+     "sent": 1006.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "2:10:0,2:60:0,2:300:0,2:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1012.0,
+     "wait": 0.0,
+     "sent": 1012.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "2:10:0,3:60:0,3:300:0,3:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1018.0,
+     "wait": 0.0,
+     "sent": 1018.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "2:10:0,4:60:0,4:300:0,4:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1024.0,
+     "wait": 0.0,
+     "sent": 1024.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "2:10:0,5:60:0,5:300:0,5:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1030.0,
+     "wait": 0.0,
+     "sent": 1030.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "2:10:0,6:60:0,6:300:0,6:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1036.0,
+     "wait": 0.0,
+     "sent": 1036.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "2:10:0,7:60:0,7:300:0,7:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1042.0,
+     "wait": 0.0,
+     "sent": 1042.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "2:10:0,8:60:0,8:300:0,8:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1048.0,
+     "wait": 0.0,
+     "sent": 1048.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "2:10:0,9:60:0,9:300:0,9:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1054.0,
+     "wait": 0.0,
+     "sent": 1054.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "2:10:0,10:60:0,10:300:0,10:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1060.0,
+     "wait": 0.0,
+     "sent": 1060.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "2:10:0,10:60:0,11:300:0,11:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1066.0,
+     "wait": 0.0,
+     "sent": 1066.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "2:10:0,10:60:0,12:300:0,12:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1072.0,
+     "wait": 0.0,
+     "sent": 1072.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "2:10:0,10:60:0,13:300:0,13:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1078.0,
+     "wait": 0.0,
+     "sent": 1078.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "2:10:0,10:60:0,14:300:0,14:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1084.0,
+     "wait": 0.0,
+     "sent": 1084.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "2:10:0,10:60:0,15:300:0,15:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1090.0,
+     "wait": 0.0,
+     "sent": 1090.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "2:10:0,10:60:0,16:300:0,16:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1096.0,
+     "wait": 0.0,
+     "sent": 1096.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "2:10:0,10:60:0,17:300:0,17:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1102.0,
+     "wait": 0.0,
+     "sent": 1102.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "5:10:0,13:60:0,21:300:0,21:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1108.0,
+     "wait": 4.2,
+     "sent": 1112.2,
+     "code": 429,
+     "headers": {
+      "X-Rate-Limit-Ip": "5:10:60,15:60:300,30:300:1800,600:21600:3600",
+      "X-Rate-Limit-Ip-State": "7:10:60,19:60:60,28:300:60,28:21600:60",
+      "Retry-After": "60"
+     },
+     "locked": 60.0
+    },
+    {
+     "t": 1118.2,
+     "wait": 188.0
+    },
+    {
+     "t": 1124.2,
+     "wait": 188.0
+    },
+    {
+     "t": 1130.2,
+     "wait": 188.0
+    },
+    {
+     "t": 1136.2,
+     "wait": 188.0
+    },
+    {
+     "t": 1142.2,
+     "wait": 188.0
+    },
+    {
+     "t": 1148.2,
+     "wait": 188.0
+    },
+    {
+     "t": 1154.2,
+     "wait": 188.0
+    },
+    {
+     "t": 1160.2,
+     "wait": 188.0
+    },
+    {
+     "t": 1166.2,
+     "wait": 188.0
+    },
+    {
+     "t": 1172.2,
+     "wait": 188.0
+    },
+    {
+     "t": 1178.2,
+     "wait": 182.0
+    },
+    {
+     "t": 1184.2,
+     "wait": 182.0
+    },
+    {
+     "t": 1190.2,
+     "wait": 182.0
+    },
+    {
+     "t": 1196.2,
+     "wait": 182.0
+    },
+    {
+     "t": 1202.2,
+     "wait": 182.0
+    },
+    {
+     "t": 1208.2,
+     "wait": 182.0
+    },
+    {
+     "t": 1214.2,
+     "wait": 182.0
+    },
+    {
+     "t": 1220.2,
+     "wait": 182.0
+    },
+    {
+     "t": 1226.2,
+     "wait": 186.2
+    },
+    {
+     "t": 1232.2,
+     "wait": 180.2
+    },
+    {
+     "t": 1238.2,
+     "wait": 174.2
+    }
+   ]
+  },
+  {
+   "name": "fetch",
+   "steps": [
+    {
+     "t": 1000.0,
+     "wait": 0.0,
+     "sent": 1000.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "1:4:0,1:12:0,1:300:0,1:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1000.4,
+     "wait": 0.0,
+     "sent": 1000.4,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "2:4:0,2:12:0,2:300:0,2:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1000.8,
+     "wait": 0.0,
+     "sent": 1000.8,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "3:4:0,3:12:0,3:300:0,3:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1001.2,
+     "wait": 0.0,
+     "sent": 1001.2,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "4:4:0,4:12:0,4:300:0,4:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1001.6,
+     "wait": 0.0,
+     "sent": 1001.6,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "5:4:0,5:12:0,5:300:0,5:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1002.0,
+     "wait": 0.0,
+     "sent": 1002.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "6:4:0,6:12:0,6:300:0,6:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1002.4,
+     "wait": 0.0,
+     "sent": 1002.4,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "7:4:0,7:12:0,7:300:0,7:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1002.8,
+     "wait": 0.0,
+     "sent": 1002.8,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "8:4:0,8:12:0,8:300:0,8:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1003.2,
+     "wait": 0.0,
+     "sent": 1003.2,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "9:4:0,9:12:0,9:300:0,9:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1003.6,
+     "wait": 0.0,
+     "sent": 1003.6,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "10:4:0,10:12:0,10:300:0,10:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1004.0,
+     "wait": 0.0,
+     "sent": 1004.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "10:4:0,11:12:0,11:300:0,11:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1004.4,
+     "wait": 0.0,
+     "sent": 1004.4,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "10:4:0,12:12:0,12:300:0,12:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1004.8,
+     "wait": 0.0,
+     "sent": 1004.8,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "10:4:0,13:12:0,13:300:0,13:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1005.2,
+     "wait": 0.0,
+     "sent": 1005.2,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "10:4:0,14:12:0,14:300:0,14:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1005.6,
+     "wait": 6.6,
+     "sent": 1012.2,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "1:4:0,14:12:0,15:300:0,15:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1012.6,
+     "wait": 0.0,
+     "sent": 1012.6,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "2:4:0,14:12:0,16:300:0,16:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1013.0,
+     "wait": 0.0,
+     "sent": 1013.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "3:4:0,14:12:0,17:300:0,17:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1013.4,
+     "wait": 0.0,
+     "sent": 1013.4,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "4:4:0,14:12:0,18:300:0,18:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1013.8,
+     "wait": 0.0,
+     "sent": 1013.8,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "5:4:0,14:12:0,19:300:0,19:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1014.2,
+     "wait": 0.0,
+     "sent": 1014.2,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "6:4:0,14:12:0,20:300:0,20:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1014.6,
+     "wait": 0.0,
+     "sent": 1014.6,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "7:4:0,14:12:0,21:300:0,21:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1015.0,
+     "wait": 0.0,
+     "sent": 1015.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "8:4:0,14:12:0,22:300:0,22:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1015.4,
+     "wait": 0.0,
+     "sent": 1015.4,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "9:4:0,14:12:0,23:300:0,23:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1015.8,
+     "wait": 0.0,
+     "sent": 1015.8,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "10:4:0,14:12:0,24:300:0,24:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1016.2,
+     "wait": 0.0,
+     "sent": 1016.2,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "10:4:0,14:12:0,25:300:0,25:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1016.6,
+     "wait": 0.0,
+     "sent": 1016.6,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "10:4:0,14:12:0,26:300:0,26:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1017.0,
+     "wait": 0.0,
+     "sent": 1017.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "10:4:0,14:12:0,27:300:0,27:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1017.4,
+     "wait": 0.0,
+     "sent": 1017.4,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "10:4:0,14:12:0,28:300:0,28:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1017.8,
+     "wait": 6.6,
+     "sent": 1024.4,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "1:4:0,14:12:0,29:300:0,29:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1024.8,
+     "wait": 0.0,
+     "sent": 1024.8,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "2:4:0,14:12:0,30:300:0,30:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1025.2,
+     "wait": 0.0,
+     "sent": 1025.2,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "3:4:0,14:12:0,31:300:0,31:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1025.6,
+     "wait": 0.0,
+     "sent": 1025.6,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "4:4:0,14:12:0,32:300:0,32:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1026.0,
+     "wait": 0.0,
+     "sent": 1026.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "5:4:0,14:12:0,33:300:0,33:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1026.4,
+     "wait": 0.0,
+     "sent": 1026.4,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "6:4:0,14:12:0,34:300:0,34:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1026.8,
+     "wait": 0.0,
+     "sent": 1026.8,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "7:4:0,14:12:0,35:300:0,35:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1027.2,
+     "wait": 0.0,
+     "sent": 1027.2,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "8:4:0,14:12:0,36:300:0,36:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1027.6,
+     "wait": 0.0,
+     "sent": 1027.6,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "9:4:0,14:12:0,37:300:0,37:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1028.0,
+     "wait": 0.0,
+     "sent": 1028.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "10:4:0,14:12:0,38:300:0,38:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1028.4,
+     "wait": 0.0,
+     "sent": 1028.4,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "10:4:0,14:12:0,39:300:0,39:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1028.8,
+     "wait": 0.0,
+     "sent": 1028.8,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "10:4:0,14:12:0,40:300:0,40:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1029.2,
+     "wait": 0.0,
+     "sent": 1029.2,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "10:4:0,14:12:0,41:300:0,41:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1029.6,
+     "wait": 0.0,
+     "sent": 1029.6,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "10:4:0,14:12:0,42:300:0,42:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1030.0,
+     "wait": 6.6,
+     "sent": 1036.6,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "1:4:0,14:12:0,43:300:0,43:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1037.0,
+     "wait": 0.0,
+     "sent": 1037.0,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "2:4:0,14:12:0,44:300:0,44:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1037.4,
+     "wait": 0.0,
+     "sent": 1037.4,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "3:4:0,14:12:0,45:300:0,45:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1037.8,
+     "wait": 0.0,
+     "sent": 1037.8,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "4:4:0,14:12:0,46:300:0,46:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1038.2,
+     "wait": 0.0,
+     "sent": 1038.2,
+     "code": 200,
+     "headers": {
+      "X-Rate-Limit-Ip": "12:4:10,16:12:300,50:300:300,1000:21600:1800",
+      "X-Rate-Limit-Ip-State": "5:4:0,14:12:0,47:300:0,47:21600:0"
+     },
+     "locked": null
+    },
+    {
+     "t": 1038.6,
+     "wait": 261.6
+    },
+    {
+     "t": 1039.0,
+     "wait": 261.2
+    },
+    {
+     "t": 1039.4,
+     "wait": 260.8
+    },
+    {
+     "t": 1039.8,
+     "wait": 260.4
+    },
+    {
+     "t": 1040.2,
+     "wait": 260.0
+    },
+    {
+     "t": 1040.6,
+     "wait": 259.6
+    },
+    {
+     "t": 1041.0,
+     "wait": 259.2
+    },
+    {
+     "t": 1041.4,
+     "wait": 258.8
+    },
+    {
+     "t": 1041.8,
+     "wait": 258.4
+    },
+    {
+     "t": 1042.2,
+     "wait": 258.0
+    },
+    {
+     "t": 1042.6,
+     "wait": 257.6
+    },
+    {
+     "t": 1043.0,
+     "wait": 257.2
+    },
+    {
+     "t": 1043.4,
+     "wait": 256.8
+    }
+   ]
+  }
+ ],
+ "lock_lines": [
+  {
+   "wait": 577,
+   "now": 1798205374.0,
+   "line": "Trade khóa tới 13:40"
+  },
+  {
+   "wait": 0.2,
+   "now": 1798205400.0,
+   "line": "Trade khóa tới 13:31"
+  },
+  {
+   "wait": 60,
+   "now": 1798205400.0,
+   "line": "Trade khóa tới 13:31"
+  },
+  {
+   "wait": 3600,
+   "now": 1798243199.5,
+   "line": "Trade khóa tới 01:00"
+  },
+  {
+   "wait": 16.4,
+   "now": 1798205399.9,
+   "line": "Trade khóa tới 13:31"
+  }
+ ],
  "board_cases": [
   {
    "name": "board_5",

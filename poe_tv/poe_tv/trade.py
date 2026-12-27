@@ -3,6 +3,7 @@ PoE1: /api/trade/…/{realm}/{league} (realm Sony). PoE2: /api/trade2/…/{leagu
 from __future__ import annotations
 
 import json
+import math
 import threading
 import time
 from collections import Counter, defaultdict, deque
@@ -22,6 +23,85 @@ class RateLimited(Exception):
         self.wait = wait
 
 
+class Cancelled(Exception):
+    """Người chơi đã sang món khác trong lúc đang chờ tới lượt gọi: thôi, khỏi tốn lượt."""
+
+
+def open_at(wait: float, now: float | None = None) -> str:
+    """Giờ trade mở lại (còn [wait] giây nữa), làm tròn lên phút: "20:39"."""
+    t = (time.time() if now is None else now) + wait
+    return time.strftime("%H:%M", time.localtime(math.ceil(t / 60) * 60))
+
+
+def locked_line(wait: float, now: float | None = None) -> str:
+    """Dòng ghi trong ô giá khi hết lượt tra."""
+    return f"Trade khóa tới {open_at(wait, now)}"
+
+
+class Limiter:
+    """Giới hạn tốc độ của một loại lệnh, theo header X-Rate-Limit-* của trang trade. Trang trade đếm lượt theo mạng nhà
+    (IP): PC, điện thoại, laptop cùng tra thì cộng chung, nên ngoài lượt của mình còn tính lượt của máy khác, lấy từ số
+    lượt đã dùng ghi trong phản hồi gần nhất (X-Rate-Limit-Ip-State). Chừa lại vài lượt, vì chạm trần là bị khóa 1–60
+    phút."""
+
+    KEEP = 1000
+
+    def __init__(self):
+        self.rules = []             # [(tối đa, cửa sổ giây, lượt máy khác đã dùng)]
+        self.at = 0.0               # lúc đọc phản hồi gần nhất
+        self.sent = deque()         # thời điểm các lần mình gọi
+        self.blocked_until = 0.0
+
+    @staticmethod
+    def room(mx: int) -> int:
+        """Số lượt được dùng: chừa lại 1 (trần 5), 2 (trần 12–16) hoặc 3 (trần từ 20)."""
+        return max(1, mx - 1 - min(2, mx // 10))
+
+    def wait(self, now: float) -> float:
+        """Còn phải chờ bao nhiêu giây mới được gọi (0 = gọi được ngay)."""
+        need, sent, old = max(0.0, self.blocked_until - now), list(self.sent), now - self.at
+        # máy khác đang tra thì từ lúc đọc phản hồi tới giờ coi như vẫn tra tiếp với nhịp đó
+        pace = max((other / window for _, window, other in self.rules if window >= 60), default=0.0)
+        for mx, window, other in self.rules:
+            mine = [t for t in sent if now - t < window]
+            other = other + int(pace * old) if other and old < window else 0
+            over = len(mine) + other - self.room(mx) + 1
+            if over > 0:            # phải có bấy nhiêu lượt hết hạn thì mới gọi tiếp được
+                need = max(need, (mine[over - 1] + window - now if over <= len(mine) else window - old) + 0.2)
+        return need
+
+    def add(self, now: float) -> None:
+        self.sent.append(now)
+        while len(self.sent) > self.KEEP:
+            self.sent.popleft()
+
+    def learn(self, header, status: int, now: float) -> float | None:
+        """Đọc giới hạn và số lượt đã dùng trong phản hồi; [header]: tên → giá trị hoặc None. Bị khóa (429) thì trả số
+        giây phải chờ."""
+        rules, locked = [], 0.0
+        for kind in ("Ip", "Account"):
+            limits = (header(f"X-Rate-Limit-{kind}") or "").split(",")
+            state = (header(f"X-Rate-Limit-{kind}-State") or "").split(",")
+            for i, part in enumerate(limits):
+                p = [int(x) for x in part.split(":") if x.strip().isdigit()]
+                if len(p) != 3:
+                    continue
+                u = [int(x) for x in state[i].split(":") if x.strip().isdigit()] if i < len(state) else []
+                used, left = (u[0], u[2]) if len(u) == 3 else (0, 0)
+                rules.append((p[0], p[1], max(0, used - sum(1 for t in self.sent if now - t < p[1]))))
+                locked = max(locked, float(left))
+        if rules:
+            self.rules, self.at = rules, now
+        if status == 429:
+            try:
+                locked = max(locked, float(header("Retry-After") or 60))
+            except ValueError:
+                locked = max(locked, 60.0)
+        if locked > 0:
+            self.blocked_until = max(self.blocked_until, now + locked + 1)     # trang trade ghi giây chẵn: đợi dư 1 giây
+        return locked if status == 429 else None
+
+
 # tiền dùng để định giá đồ bán theo lô: (mã trên sàn, chữ viết tắt hiện trên TV)
 MAIN_CURRENCY = {"poe1": (("chaos", "c"), ("divine", "div")), "poe2": (("exalted", "ex"), ("divine", "div"))}
 
@@ -35,56 +115,31 @@ class Trade:
         self.s = session or requests.Session()
         self.s.headers.update({"User-Agent": USER_AGENT, "Accept": "application/json"})
         self.league = league
-        self.rules = {}                      # policy -> [(max, window, timeout)]
-        self.sent = defaultdict(deque)       # policy -> thời điểm các lần gọi
-        self.blocked_until = defaultdict(float)
+        self.limits = defaultdict(Limiter)   # mỗi loại lệnh (search, fetch, exchange) một giới hạn riêng
         self.cache = {}
         # tra tự động (luồng đọc khung hình) và TRA LẠI trên trang (luồng máy chủ) gọi lần lượt, đúng giới hạn tốc độ
         self._lock = threading.RLock()
 
-    # ---------------- giới hạn tốc độ ----------------
-    def _wait_needed(self, policy):
-        now = time.time()
-        if self.blocked_until[policy] > now:
-            return self.blocked_until[policy] - now
-        need = 0.0
-        q = self.sent[policy]
-        for mx, window, _ in self.rules.get(policy, []):
-            recent = [t for t in q if now - t < window]
-            if len(recent) >= mx - 1:          # chừa 1 lần để an toàn
-                need = max(need, window - (now - recent[0]) + 0.2)
-        return need
-
-    def _learn(self, policy, resp):
-        rules = []
-        for key in ("X-Rate-Limit-Ip", "X-Rate-Limit-Account"):
-            v = resp.headers.get(key)
-            if v:
-                for part in v.split(","):
-                    mx, window, timeout = (int(x) for x in part.split(":"))
-                    rules.append((mx, window, timeout))
-        if rules:
-            self.rules[policy] = rules
-        if resp.status_code == 429:
-            ra = float(resp.headers.get("Retry-After", 60))
-            self.blocked_until[policy] = time.time() + ra
-            raise RateLimited(ra)
-
-    def _call(self, policy, method, url, **kw):
+    def _call(self, policy, method, url, alive=None, **kw):
         with self._lock:
-            return self._call_locked(policy, method, url, **kw)
+            return self._call_locked(policy, method, url, alive, **kw)
 
-    def _call_locked(self, policy, method, url, **kw):
-        w = self._wait_needed(policy)
+    def _call_locked(self, policy, method, url, alive=None, **kw):
+        """alive: hàm báo người chơi còn xem món đó không; hết xem trong lúc chờ tới lượt thì thôi (Cancelled)."""
+        lim = self.limits[policy]
+        w = lim.wait(time.time())
         if w > MAX_WAIT:
             raise RateLimited(w)
-        if w > 0:
-            time.sleep(w)
-        self.sent[policy].append(time.time())
-        while len(self.sent[policy]) > 200:
-            self.sent[policy].popleft()
+        end = time.time() + w
+        while (left := end - time.time()) > 0:
+            if alive is not None and not alive():
+                raise Cancelled()
+            time.sleep(min(left, 0.2))
+        lim.add(time.time())
         r = self.s.request(method, url, timeout=15, **kw)
-        self._learn(policy, r)
+        locked = lim.learn(r.headers.get, r.status_code, time.time())
+        if locked is not None:
+            raise RateLimited(locked)
         if r.status_code == 403:
             raise RuntimeError("Trang trade từ chối (403). Không cố vượt qua; dùng link mở trình duyệt bên dưới")
         r.raise_for_status()
@@ -113,33 +168,50 @@ class Trade:
         """Link mở trang trade trên trình duyệt."""
         return f"{BASE}/{self.api}/{kind}/{self.realm}/{quote(league)}/{qid}"
 
-    def search(self, query, fetch=10):
+    def search(self, query, fetch=10, min_total=0, alive=None):
+        """Tra món: 1 lượt tìm + 1 lượt lấy giá. min_total: ra ít món hơn bấy nhiêu thì khỏi lấy giá ("listings" rỗng);
+        cần thì gọi lại với min_total=0, chỉ tốn thêm lượt lấy giá."""
         league = self.pick_league()
         key = json.dumps(query, sort_keys=True)
         hit = self.cache.get(key)
-        if hit and time.time() - hit[0] < CACHE_TTL:
-            return {**hit[1], "cached": True}
-        res = self._call("search", "POST", self._path("search", league), json=query)
-        listings = []
-        ids = res.get("result", [])[:fetch]
-        if ids:
-            extra = f"&realm={self.realm}" if self.game == "poe1" else ""
-            got = self._call("fetch", "GET", f"{BASE}/api/{self.api}/fetch/{','.join(ids)}?query={res['id']}{extra}")
-            for x in got.get("result", []):
-                if not x:
-                    continue
-                p = (x.get("listing") or {}).get("price") or {}
-                listings.append({
-                    "amount": p.get("amount"), "currency": p.get("currency"),
-                    "name": f"{x['item'].get('name', '')} {x['item'].get('typeLine', '')}".strip(),
-                    "ilvl": x["item"].get("ilvl"), "indexed": x["listing"].get("indexed"),
-                    "mods": [m if isinstance(m, str) else str(m) for m in x["item"].get("explicitMods", [])],
-                })
-        out = {"total": res.get("total", 0), "league": league, "listings": listings,
-               "url": self._site("search", league, res.get("id")), "cached": False}
-        self.cache[key] = (time.time(), out)
-        return out
+        cached = bool(hit and time.time() - hit[0] < CACHE_TTL)
+        if cached:
+            out = hit[1]
+        else:
+            w = self.limits["fetch"].wait(time.time())
+            if w > MAX_WAIT:                     # chưa lấy giá được thì tìm cũng vô ích, để dành lượt tìm
+                raise RateLimited(w)
+            res = self._call("search", "POST", self._path("search", league), alive, json=query)
+            out = {"total": res.get("total", 0), "league": league, "listings": [],
+                   "todo": res.get("result", [])[:fetch], "qid": res.get("id"),
+                   "url": self._site("search", league, res.get("id"))}
+            self.cache[key] = (time.time(), out)
+        if out["todo"] and out["total"] >= min_total:
+            try:
+                out["listings"] = self._listings(out["todo"], out["qid"], alive)
+                out["todo"] = []
+            except (RateLimited, Cancelled):
+                raise                            # giữ kết quả tìm: lần sau chỉ cần lấy giá
+            except Exception:
+                self.cache.pop(key, None)
+                raise
+        return {**out, "cached": cached}
 
+    def _listings(self, ids, qid, alive=None):
+        extra = f"&realm={self.realm}" if self.game == "poe1" else ""
+        got = self._call("fetch", "GET", f"{BASE}/api/{self.api}/fetch/{','.join(ids)}?query={qid}{extra}", alive)
+        listings = []
+        for x in got.get("result", []):
+            if not x:
+                continue
+            p = (x.get("listing") or {}).get("price") or {}
+            listings.append({
+                "amount": p.get("amount"), "currency": p.get("currency"),
+                "name": f"{x['item'].get('name', '')} {x['item'].get('typeLine', '')}".strip(),
+                "ilvl": x["item"].get("ilvl"), "indexed": x["listing"].get("indexed"),
+                "mods": [m if isinstance(m, str) else str(m) for m in x["item"].get("explicitMods", [])],
+            })
+        return listings
 
     def exchange_any(self, tag):
         """Như exchange; không ai online bán thì tính cả người offline."""

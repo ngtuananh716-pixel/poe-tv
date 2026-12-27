@@ -49,7 +49,7 @@ Các tùy chọn:
 
 ## Giới hạn cần biết
 
-- **Trade giới hạn tốc độ** (đọc từ API ngày 21/11/2026): quá 5 lần tra/10 giây bị khóa 1 phút; quá 30 lần/5 phút bị khóa **30 phút**. Công cụ tự đếm và nhớ kết quả trong 10 phút để không tra lại cùng một món. Nếu bị giới hạn, nó báo "thử lại sau N giây" chứ không treo.
+- **Trade giới hạn tốc độ theo mạng nhà (IP), mọi máy cộng chung** (đọc từ header ngày 27/12/2026; số lượt/số giây → khóa): tìm món 5/10 → 1 phút, 15/60 → 5 phút, 30/300 → **30 phút**, 600/6 giờ → 1 giờ; lấy giá 12/4, 16/12, 50/300, 1000/6 giờ; sàn trao đổi 5/15, 10/90, 30/300. Công cụ đọc số lượt đã dùng trong mỗi phản hồi (kể cả lượt của máy khác), tự dừng trước khi chạm trần, nhớ kết quả trong 10 phút để không tra lại cùng một món. Hết lượt thì ghi "Trade khóa tới HH:MM" chứ không treo.
 - Mỗi lần tra mất khoảng 3–6 giây, chủ yếu là OCR. Sẽ tối ưu ở bước 2.
 - Hình Remote Play nên để **1080p**; ở 720p chữ tooltip nhỏ, OCR dễ sai.
 

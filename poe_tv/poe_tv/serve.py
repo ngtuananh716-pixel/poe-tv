@@ -33,7 +33,11 @@ from .ninja import Ninja, fmt_each
 
 REGION_ID = "poe-price"           # ô giá cạnh tooltip; bảng Runeshape: mỗi dòng một ô "poe-price-1", "poe-price-2"…
 KEEP_S = 5                # app TV tự xóa ô không được gửi lại trong 15 giây: gửi lại ô đang hiện sau mỗi bấy nhiêu giây
-BOARD_SCAN_S = 1.0        # đang hiện giá bảng Runeshape: đọc lại bảng mỗi bấy nhiêu giây (bảng cuộn, đổi nội dung)
+BOARD_SCAN_S = 1.0        # đang hiện giá bảng Runeshape: hình bảng đổi (cuộn, đổi nội dung) thì đọc lại, cách nhau bấy nhiêu giây
+BOARD_IDLE_S = 5.0        # hình bảng không đổi: vẫn đọc lại mỗi bấy nhiêu giây cho chắc
+BOARD_CHANGED = 0.005     # hình bảng khác quá tỉ lệ này = đổi
+DWELL_S = 0.7             # dừng ở món bấy nhiêu giây mới gọi trang trade; lướt qua thì khỏi tốn lượt tra
+NO_NINJA = "chưa tải được giá poe.ninja, vài phút nữa thử lại"
 GAME_NAME = {"poe1": "PoE1", "poe2": "PoE2"}
 SIG_W, SIG_H = 96, 54     # ảnh thu nhỏ để so khung hình
 PIX_DIFF = 20             # một điểm ảnh đổi hơn mức này (0–255) coi là "đổi"
@@ -77,6 +81,13 @@ def crop_sig(img: np.ndarray, box) -> np.ndarray:
     text = (cv2.cvtColor(crop, cv2.COLOR_BGR2GRAY) > TEXT_LEVEL).astype(np.uint8) * 255
     density = cv2.resize(text, TT_SIG, interpolation=cv2.INTER_AREA)
     return density > 25
+
+
+def board_sig(img: np.ndarray, box) -> np.ndarray:
+    """Ảnh xám thu nhỏ của vùng bảng Runeshape (nền giấy sáng nên không dùng bản đồ chữ sáng của tooltip được)."""
+    x0, y0, x1, y1 = box
+    small = cv2.resize(img[y0:y1, x0:x1], TT_SIG, interpolation=cv2.INTER_AREA)
+    return cv2.cvtColor(small, cv2.COLOR_BGR2GRAY).astype(np.int16)
 
 
 def sig_change(a: np.ndarray, b: np.ndarray) -> float:
@@ -323,6 +334,7 @@ class Watcher:
         self.pick_seq = 0
         self.ninja = None         # bảng giá poe.ninja (đồ bán theo lô PoE2), tạo khi cần
         self.learned = None       # bảng giá đã thêm tên món mới vào dữ liệu
+        self.warned = None        # lần tải poe.ninja lỗi đã báo
 
     def ninja_for(self, D, trade, game):
         """Nguồn giá đồ bán theo lô: chỉ PoE2 và chỉ khi có bật tra giá."""
@@ -380,7 +392,7 @@ class Watcher:
             if self.price_on and self.job is None and self.shown is None and now - self.last_done >= self.gap:
                 self.job = start = {"stale": False}
             elif self.shown is not None and self.shown.get("rows") and self.job is None \
-                    and now - self.last_done >= BOARD_SCAN_S:
+                    and now - self.last_done >= BOARD_SCAN_S and self._board_due(img, now):
                 self.job = start = {"stale": False, "board": self.shown}
         if start is not None:
             if self.threaded:
@@ -391,7 +403,44 @@ class Watcher:
             out, self.pending = self.pending, []
         return out
 
+    def _board_due(self, img, now) -> bool:
+        """Có cần đọc lại bảng không: hình bảng khác lần đọc trước, lần trước đọc ra khác (đọc thêm lần nữa cho chắc),
+        hoặc đã lâu chưa đọc."""
+        s = self.shown
+        return (s["again"] or now - self.last_done >= BOARD_IDLE_S
+                or frac(board_sig(img, s["area"]), s["area_sig"]) > BOARD_CHANGED)
+
     # ---- tìm tooltip và tra giá (chạy nền) ----
+    def _watching(self, job, s) -> bool:
+        """Tooltip của ô [s] còn đang mở không."""
+        with self.lock:
+            return not job["stale"] and self.shown is s
+
+    def _settled(self, job, s, t0) -> bool:
+        """Chờ tới khi món đã nằm yên trên màn hình DWELL_S giây (kể từ khung hình đầu tiên thấy món, [t0]) rồi mới cho
+        gọi trang trade. False = người chơi đã lướt sang món khác."""
+        while self._watching(job, s):
+            with self.lock:
+                same = sig_change(crop_sig(self.latest, s["box"]), s["sig"]) <= TT_CHANGED
+            if same and (not self.threaded or time.time() - t0 >= DWELL_S):
+                return True
+            if not self.threaded or time.time() - t0 > 10 + DWELL_S:      # không còn nhận được khung hình mới
+                return False
+            time.sleep(0.05)
+        return False
+
+    def _locked(self, title, item, nj, wait, put) -> list[str]:
+        """Ô giá lúc trang trade hết lượt: giờ mở lại; unique PoE2 thì kèm giá chung của poe.ninja."""
+        from .trade import locked_line
+        lines = [title, locked_line(wait)]
+        if nj is not None and item.rarity == "Unique" and not item.foulborn:
+            put(lines)                          # tải giá poe.ninja mất vài giây: hiện giờ mở khóa trước
+            t = nj.uniques()
+            e = t.find(item.name, item.base) if t else None
+            if e is not None:
+                lines = t.lines(title, e) + lines[1:]
+        return lines
+
     def _run(self, img, job):
         t0 = time.time()
         rec = {"at": time.strftime("%H:%M:%S"), "found": False}
@@ -436,7 +485,9 @@ class Watcher:
                 level = (it.props.get("level") or [None])[0]
                 entry = table.find(tt.header[0], int(level) if level else None) if table else None
             if it is not None and it.rarity == "Other" and entry is None:
-                skip = "đồ bán theo lô"       # PoE1 (người dùng bỏ), hoặc món poe.ninja không có giá
+                # PoE1: người dùng bỏ
+                skip = ("đồ bán theo lô" if nj is None else "poe.ninja chưa có giá món này" if table
+                        else NO_NINJA)
             if skip:
                 rec.update(skip=skip, name=it.name if it else " ".join(tt.header))
                 # theo dõi im lặng vùng tooltip này (không hiện ô): khỏi đọc lại mỗi 0,25 giây khi món vẫn đang mở
@@ -472,7 +523,7 @@ class Watcher:
                 if job["stale"] or self.latest is None or sig_change(crop_sig(self.latest, inner), sig) > TT_CHANGED:
                     rec["shown"] = False
                     return
-                self.shown = {"box": inner, "sig": sig, "key": key}
+                self.shown = mine = {"box": inner, "sig": sig, "key": key}
                 self.changed_frames = 0
                 cached = self.recent.get(key)
                 if cached and time.time() - cached[0] < RECENT_S:
@@ -480,6 +531,20 @@ class Watcher:
                     rec.update(text=cached[1], shown=True, cached=True)
                     return
                 self._put([region("\n".join(wait), place(tt.box, W, H, wait))])
+
+            def put(text):
+                with self.lock:
+                    ok = not job["stale"] and self.shown is mine and job.get("game") == self.game
+                    if ok:
+                        self._put([region("\n".join(text), place(tt.box, W, H, text))])
+                    return ok
+
+            if trade is not None and not self._settled(job, mine, t0):
+                rec.update(shown=False, passed=True)
+                with self.lock:
+                    if self.shown is mine:
+                        self._hide()
+                return
             tag = D.trade_tags.get(letters_key(it.name)) if it.rarity == "Other" else None
             if trade is None:
                 lines = [title, "(chưa bật tra giá)"] + note_lines(notes)[:1]
@@ -500,16 +565,22 @@ class Watcher:
                     with self.lock:
                         self.recent[key] = (time.time(), lines)
                 except RateLimited as e:
-                    lines = [title, f"Trade API bận, chờ {int(getattr(e, 'wait', 0)) + 1} giây"]
+                    lines = self._locked(title, it, None, e.wait, put)
                 except Exception as e:
                     lines = [title, "Lỗi tra giá", str(e)[:MAX_CHARS]]
                     rec["error"] = str(e)
             else:
-                from .trade import RateLimited
+                from .trade import Cancelled, RateLimited
+                alive = lambda: self._watching(job, mine)
                 try:
+                    # Dòng: TẤT CẢ ra quá ít món thì nới nhóm đếm, bớt 1 dòng rồi 2 dòng; lần tra bị bỏ không lấy giá
+                    cg = next((g for g in q["query"]["stats"] if g["type"] == "count"), None)
+                    n_all = len(cg["filters"]) if all_lines and cg else 0
+                    steps = [n for n in (n_all - 1, n_all - 2) if n >= 1]
+                    least = RELAX_MIN if steps else 0
                     try:
-                        res = trade.search(q)
-                    except RateLimited:
+                        res = trade.search(q, min_total=least, alive=alive)
+                    except (RateLimited, Cancelled):
                         raise
                     except Exception:
                         # phòng khi trade realm Sony không nhận bộ lọc foulborn_item: bỏ bộ lọc đó, tra lại 1 lần
@@ -517,22 +588,17 @@ class Watcher:
                         if mf.pop("foulborn_item", None) is None:
                             raise
                         rec["foulborn_filter_failed"] = True
-                        res = trade.search(q)
-                    # Dòng: TẤT CẢ ra quá ít món: nới nhóm đếm, bớt 1 dòng rồi 2 dòng
-                    cg = next((g for g in q["query"]["stats"] if g["type"] == "count"), None)
-                    if all_lines and cg and res["total"] < RELAX_MIN:
-                        n_all = len(cg["filters"])
-                        for need in (n_all - 1, n_all - 2):
-                            if need < 1:
-                                break
+                        res = trade.search(q, min_total=least, alive=alive)
+                    if res["total"] < least:
+                        for need in steps:
                             cg["value"]["min"] = need
-                            res = trade.search(q)
+                            res = trade.search(q, min_total=0 if need == steps[-1] else least, alive=alive)
                             if res["total"] >= RELAX_MIN:
                                 break
                         notes = [f"Ít món khớp đủ {n_all}/{n_all} → tự nới"] + notes
                     if it.foulborn and it.mutated and res["total"] == 0:
                         q["query"]["stats"] = [{"type": "and", "filters": []}]
-                        res = trade.search(q)
+                        res = trade.search(q, alive=alive)
                         notes = [n for n in notes if not n.startswith("Foulborn")] + ["Foulborn: chưa ai bán đúng dòng đột biến"]
                     try:
                         from .trade import get_rates
@@ -558,18 +624,16 @@ class Watcher:
                         if (game, strict, by_base, all_lines) == (self.game, self.strict, self.by_base, self.all_lines):
                             self.recent[key] = (time.time(), lines)
                     rec["summary"] = {"total": res["total"], "url": res["url"], "cached": res.get("cached")}
+                except Cancelled:
+                    rec.update(shown=False, passed=True)
+                    return
                 except RateLimited as e:
-                    lines = [title, f"Trade API bận, chờ {int(getattr(e, 'wait', 0)) + 1} giây"]
+                    lines = self._locked(title, it, nj, e.wait, put)
                 except Exception as e:  # mạng, 403…
                     lines = [title, "Lỗi tra giá", str(e)[:MAX_CHARS]]
                     rec["error"] = str(e)
             rec["text"] = lines
-            with self.lock:
-                ok = (not job["stale"] and self.shown is not None and self.shown["key"] == key
-                      and job.get("game") == self.game)
-                if ok:
-                    self._put([region("\n".join(lines), place(tt.box, W, H, lines))])
-            rec["shown"] = ok
+            rec["shown"] = put(lines)
         except Exception as e:
             rec["error"] = f"{type(e).__name__}: {e}"
             traceback.print_exc()
@@ -584,7 +648,9 @@ class Watcher:
                     self.window_detects += 1
                     self.window_found += 1 if rec.get("found") else 0
             if rec.get("rescan"):
-                pass                    # đọc lại bảng mỗi giây: không ghi nhật ký
+                pass                    # đọc lại bảng: không ghi nhật ký
+            elif rec.get("passed"):
+                pass                    # lướt qua, chưa tra
             elif rec.get("skip"):
                 print(f"[{rec['at']}] {rec.get('name') or ''} → bỏ qua ({rec['skip']})", flush=True)
             elif rec.get("found") or rec.get("error"):
@@ -605,6 +671,9 @@ class Watcher:
     def _board(self, img, job, lines, table, rec) -> bool:
         """Hiện giá từng dòng của bảng. Trả False nếu không phải bảng (tìm tooltip như thường)."""
         H, W = img.shape[:2]
+        if table is None and self.ninja.next_try != self.warned:       # mỗi lần tải lỗi chỉ báo một lần
+            self.warned = self.ninja.next_try
+            print(f"[{rec['at']}] Bảng Runeshape: {NO_NINJA}", flush=True)
         rows = board.find(lines, W, table) if table else []
         if not any(r.entry for r in rows):
             return False
@@ -617,7 +686,8 @@ class Watcher:
             if job["stale"] or self.latest is None or sig_change(crop_sig(self.latest, text), sig) > TT_CHANGED:
                 rec["shown"] = False
                 return True
-            self.shown = {"box": text, "sig": sig, "key": "", "rows": rows, "area": area, "missed": 0}
+            self.shown = {"box": text, "sig": sig, "key": "", "rows": rows, "area": area, "missed": 0,
+                          "area_sig": board_sig(img, area), "again": True}
             self.changed_frames = 0
             self._put(regions)
         rec["shown"] = True
@@ -628,20 +698,23 @@ class Watcher:
         s = job["board"]
         H, W = img.shape[:2]
         x0, y0, x1, y1 = s["area"]
-        lines = ocr.read_fast(img[y0:y1, x0:x1])
+        lines = ocr.read_fast(img[y0:y1, x0:x1], light=True)
         for l in lines:
             l.x0 += x0; l.x1 += x0; l.y0 += y0; l.y1 += y0
         rows = board.find(lines, W, table)
         with self.lock:
             if job["stale"] or self.shown is not s:
                 return
+            s["area_sig"] = board_sig(img, s["area"])
             if not any(r.entry for r in rows):
                 s["missed"] += 1
+                s["again"] = True
                 if s["missed"] >= 2:
                     self._hide()
                 return
             s["missed"] = 0
-            if not board.same(rows, s["rows"], H):
+            s["again"] = not board.same(rows, s["rows"], H)
+            if s["again"]:
                 s["rows"] = rows
                 self._put(self._board_regions(rows, table, W, H))
 
@@ -718,7 +791,7 @@ class Watcher:
         if trade is None:
             rec["result"], rec["url"] = ["Chưa bật tra giá"], None
             return rec
-        from .trade import RateLimited, get_rates
+        from .trade import RateLimited, get_rates, open_at
         q, _ = pick.build(rec["item"], rec["panel"], sel, status=self.status)
         try:
             res = trade.search(q)
@@ -729,7 +802,7 @@ class Watcher:
             rec["result"] = price_lines(rec["item"].title, res, [], None, rates, game)[1:]
             rec["url"] = res.get("url")
         except RateLimited as e:
-            rec["result"], rec["url"] = [f"Trade API bận, chờ {int(getattr(e, 'wait', 0)) + 1} giây rồi bấm lại"], None
+            rec["result"], rec["url"] = [f"Trade khóa tới {open_at(e.wait)}, lúc đó bấm lại"], None
         except Exception as e:
             rec["result"], rec["url"] = ["Lỗi tra giá", str(e)[:120]], None
         print(f"[{time.strftime('%H:%M:%S')}] Tra lại {rec['item'].title}: {' | '.join(rec['result'])}", flush=True)
