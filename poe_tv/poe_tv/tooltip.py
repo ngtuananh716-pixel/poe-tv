@@ -40,9 +40,10 @@ def needs_fine(header: list[str], data: Data) -> bool:
 # "Compare / More Actions", "Reorder Tabs"; PoE2 (ảnh TV 22/11/2026) "Price Check", "Manage Sockets", "Toggle Weapon Set".
 # Lúc đang đánh quái không có, nên đồ dưới đất không bị tra giá. Không dùng "Pick Up" (có cả khi nhặt đồ dưới đất).
 # Tab stash đặc biệt (Abyss, currency…; ảnh TV 26/12/2026) và đồ không gắn được sockets: chỉ có "Unstack", "Bulk Move",
-# "Edit Search". Không dùng "Clear Search": cây passive cũng có.
+# "Edit Search". Không dùng "Clear Search": cây passive cũng có. Bảng Runeshape: "Inspect Runes", "Quick Navigate".
+# OCR hay đọc "Inspect" thành "lnspect", "Search" thành "Scarch" nên hai mẫu đó để lỏng.
 UI_MARKERS = re.compile(r"NAVIGATE|COMPARE|MOREACTIONS|REORDERTABS|PRICECHECK|MANAGESOCKETS|TOGGLEWEAPONSET"
-                        r"|UNSTACK|BULKMOVE|EDITSEARCH")
+                        r"|UNSTACK|BULKMOVE|EDITS[EC]ARCH|NSPECTRUNES")
 UI_STRIP = 0.70        # chỉ đọc phần màn hình từ 70% chiều cao trở xuống (dòng gợi ý nằm ở đáy)
 # Dấu hiệu yếu ở dải đáy (chưa đủ để chắc chắn), thấy thì đọc thêm dải trên cùng tìm tiêu đề cửa sổ:
 # - PoE2 rê vào đồ đang mặc không có sockets: dòng gợi ý chỉ còn "Pick Up"/"Drop" (có thể có cả lúc nhặt đồ dưới đất)
@@ -65,10 +66,10 @@ def inventory_open(img: np.ndarray) -> tuple[bool, list[str]]:
     """Màn hình đang mở túi đồ/stash/cửa sổ mua bán chưa: đọc riêng dải đáy (nhẹ hơn đọc cả màn hình) và tìm chữ
     của dòng gợi ý nút; chỉ có "Pick Up"/"Drop" thì đọc thêm dải trên tìm nhãn "INVENTORY". Trả (có/không, các chữ khớp)."""
     H = img.shape[0]
-    strip = ocr.read_fast(img[int(H * UI_STRIP):, :])
+    strip = ocr.read_fast(img[int(H * UI_STRIP):, :], light=True)
     marks = [l.text for l in strip if UI_MARKERS.search(_key(l.text))]
     if not marks and any(UI_WEAK.search(_key(l.text)) for l in strip):
-        top = ocr.read_fast(img[:int(H * TITLE_STRIP), :])
+        top = ocr.read_fast(img[:int(H * TITLE_STRIP), :], light=True)
         marks = [l.text for l in top if UI_TITLE.search(_key(l.text))]
     return bool(marks), marks
 

@@ -45,9 +45,13 @@ CHƠI
 - Ô giá: tên món; Min (rẻ nhất); ≈ giá ước tính (khoảng giá); Tin cậy cao/vừa/thấp; số món đang bán; các dòng đã
   dùng để lọc.
 - Tra giá: mở túi đồ / stash / cửa sổ mua bán, đưa con trỏ vào món, chờ một chút: cạnh tooltip hiện
-  "Đang tra giá..." rồi ra giá. Chỉ tra khi đáy màn hình có dòng gợi ý nút (Navigate, Compare / More Actions);
-  đang đánh quái thì đồ dưới đất không hiện ô giá. Không tra đồ chưa giám định và đồ bán theo lô
+  "Đang tra giá..." rồi ra giá (dừng ở món khoảng 0,7 giây mới tra, lướt qua thì bỏ). Chỉ tra khi đáy màn hình có dòng gợi ý nút (Navigate, Compare / More Actions);
+  đang đánh quái thì đồ dưới đất không hiện ô giá. Không tra đồ chưa giám định. PoE1 không tra đồ bán theo lô
   (currency, fragment, offering, scarab, essence, thẻ bài).
+- PoE2, đồ bán theo lô (currency, rune, soul core, xương Abyss, omen, essence, uncut gem, lineage gem...): ô giá lấy
+  từ poe.ninja, tải lại mỗi 30 phút; dòng cuối ghi giờ tải.
+- PoE2, bảng "Runeshape Combinations": giá hiện ngay trên tên từng dòng, sao là dòng đắt nhất, dấu "?" là món ít
+  giao dịch nên giá dễ sai.
   Mặc định tra league Softcore mới nhất (PoE1 realm Sony; PoE2 dùng chung trade), chỉ tính hàng mua ngay.
   PoE2 đang thử nghiệm: dữ liệu và cách đọc tooltip chưa kiểm bằng ảnh PoE2 thật.
 - Ảnh và kết quả 30 lần tra gần nhất nằm ở <thư mục cài>\poe_tv\logs (để báo lỗi khi tra sai).
@@ -58,7 +62,8 @@ LƯU Ý
 - Khóa Gemini, tài khoản PSN, tài khoản LG là của riêng bạn. Đừng gửi cho ai, đừng chép thư mục
   %LOCALAPPDATA%\CouchSubs sang máy khác (trong đó có khóa và thông tin ghép PS5/TV).
 - Tra giá dùng API trade của GGG (không có trong tài liệu chính thức). Cộng đồng dùng nhiều năm nhưng rủi ro
-  không bằng 0. Lướt quá nhanh nhiều món có thể bị trade khóa tạm vài phút.
+  không bằng 0. Trade giới hạn số lượt theo mạng nhà (khoảng 30 lượt mỗi 5 phút, mọi máy cộng chung). App tự dừng
+  trước khi chạm giới hạn; lúc đó ô giá ghi "Trade khóa tới HH:MM", riêng unique PoE2 hiện tạm giá chung của poe.ninja.
 - Bộ tra giá đọc chữ ngay trên laptop, không gửi ảnh game đi đâu; chỉ gửi bộ lọc tìm kiếm lên trang trade.
 - Khi bật dịch, chữ phụ đề tiếng Anh được gửi tới Gemini để dịch. CouchSubs mặc định còn gửi các câu phụ đề
   tiếng Anh chưa có trong gói game vào kho chung của họ; muốn tắt thì tìm mục này trong Settings của CouchSubs.

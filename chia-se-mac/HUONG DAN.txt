@@ -48,16 +48,19 @@ CHƠI
 - Mỗi lần chơi: bật PS5, mở app CouchSubs trên TV, bấm đúp "PoE TV" trên Mac, bấm Start translating.
 - Dưới nút Start có 4 nút: "Tra giá: BẬT/TẮT", "Dịch: BẬT/TẮT", "Dịch cả màn hình", "Game: PoE1/PoE2".
 - Mở túi đồ / stash / cửa sổ mua bán, đưa con trỏ vào món, chờ một chút: cạnh tooltip hiện "Đang tra giá..." rồi
-  ra giá. Chỉ tra khi đáy màn hình có dòng gợi ý nút (Navigate, Compare / More Actions); đang đánh quái thì đồ dưới đất
-  không hiện ô giá. Không tra đồ chưa giám định và đồ bán theo lô (currency, fragment, offering, scarab, essence, thẻ bài).
-  PoE1 tra realm Sony; PoE2 đang thử nghiệm (ô giá ghi "PoE2 ·" ở đầu).
+  ra giá (dừng ở món khoảng 0,7 giây mới tra, lướt qua thì bỏ). Chỉ tra khi đáy màn hình có dòng gợi ý nút (Navigate, Compare / More Actions); đang đánh quái thì đồ dưới đất
+  không hiện ô giá. Không tra đồ chưa giám định. PoE1 không tra đồ bán theo lô (currency, fragment, scarab, thẻ bài...).
+  PoE1 tra realm Sony, PoE2 dùng chung trade.
+- PoE2, đồ bán theo lô (currency, rune, soul core, xương Abyss, omen, essence, uncut gem, lineage gem...): ô giá lấy từ
+  poe.ninja, tải lại mỗi 30 phút. Bảng "Runeshape Combinations": giá hiện ngay trên tên từng dòng.
 - Ảnh và kết quả 30 lần tra gần nhất ở ~/poe_tv/poe_tv/logs (gửi kèm khi báo tra sai).
 
 LƯU Ý
 - App này là bản sửa của CouchSubs, KHÔNG tự cập nhật. Có gói mới thì làm lại bước CÀI.
 - Khóa Gemini, tài khoản PSN, tài khoản LG là của riêng bạn, đừng gửi cho ai.
 - Tra giá dùng API trade của GGG (không có trong tài liệu chính thức); cộng đồng dùng nhiều năm nhưng rủi ro không
-  bằng 0. Lướt quá nhanh nhiều món có thể bị trade khóa tạm vài phút.
+  bằng 0. Trade giới hạn số lượt theo mạng nhà (khoảng 30 lượt mỗi 5 phút, mọi máy cộng chung). App tự dừng trước khi
+  chạm giới hạn; lúc đó ô giá ghi "Trade khóa tới HH:MM", riêng unique PoE2 hiện tạm giá chung của poe.ninja.
 - Khi bật dịch, chữ phụ đề tiếng Anh được gửi tới Gemini để dịch. CouchSubs mặc định gửi câu phụ đề tiếng Anh chưa có
   trong gói game vào kho chung của họ; muốn tắt thì tìm mục này trong Settings.
 - Gỡ: xóa thư mục ~/poe_tv và file "PoE TV" ngoài màn hình nền.

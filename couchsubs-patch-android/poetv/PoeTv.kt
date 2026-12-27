@@ -33,10 +33,12 @@ object PoeTv {
     const val TT_CHANGED = 0.5           // bản đồ chữ vùng tooltip khác quá tỉ lệ này = đã đóng hoặc sang món khác
     const val KEEP_MS = 5000L            // app TV tự xóa ô không được gửi lại trong 15 giây: gửi lại ô đang hiện mỗi 5 giây
     const val BOARD_SCAN_MS = 1000L      // đang hiện giá bảng Runeshape: đọc lại bảng mỗi bấy nhiêu (bảng cuộn, đổi nội dung)
+    const val DWELL_MS = 700L            // dừng ở món bấy nhiêu ms mới gọi trang trade; lướt qua thì khỏi tốn lượt tra
     const val RECENT_MS = 600_000L       // mở lại đúng món đã tra trong 10 phút thì hiện giá cũ ngay
     const val RELAX_MIN = 5              // Dòng: TẤT CẢ ra ít hơn bấy nhiêu món thì tự nới (bớt 1 dòng, rồi 2 dòng)
     private const val SIG = 96
     private const val TEXT_LEVEL = 110
+    private const val NO_NINJA = "chưa tải được giá poe.ninja, vài phút nữa thử lại"
     val GAME_NAME = mapOf("poe1" to "PoE1", "poe2" to "PoE2")
     private val FULL = CropRegion(top = 0.0, bottom = 1.0, left = 0.0, right = 1.0)
 
@@ -241,7 +243,7 @@ object PoeTv {
                 PickResult(rec.id, false,
                     PriceBox.priceLines(rec.item.title, res.total, res.listings, emptyList(), null, rates, game).drop(1), res.url)
             } catch (e: Trade.RateLimited) {
-                PickResult(rec.id, false, listOf("Trade API bận, chờ ${e.waitSeconds.toInt() + 1} giây rồi bấm lại"), null)
+                PickResult(rec.id, false, listOf("Trade khóa tới ${Trade.openAt(e.waitSeconds)}, lúc đó bấm lại"), null)
             } catch (e: Exception) {
                 Log.w(TAG, "retry", e)
                 PickResult(rec.id, false, listOf("Lỗi tra giá", (e.message ?: e.javaClass.simpleName).take(120)), null)
@@ -332,6 +334,43 @@ object PoeTv {
     private fun ninjaFor(game: String, data: PoeData, trade: Trade): Ninja? = if (game != "poe2") null else
         synchronized(lock) { ninja ?: Ninja({ trade.pickLeague() }, data.bulkNames).also { ninja = it } }
 
+    /** Hiện nội dung mới cho ô [s] nếu tooltip đó vẫn đang mở. */
+    private fun put(j: Job, s: Shown, lines: List<String>) = synchronized(lock) {
+        if (!j.stale && shown === s && j.game == _status.value.game) {
+            s.price(lines)
+            flush(s)
+        }
+    }
+
+    /** Tooltip của ô [s] còn đang mở không. */
+    private fun watching(j: Job, s: Shown) = synchronized(lock) { !j.stale && shown === s }
+
+    /**
+     * Chờ tới khi món đã nằm yên trên màn hình [DWELL_MS] (kể từ khung hình đầu tiên thấy món, [t0]) rồi mới cho gọi
+     * trang trade. false = người chơi đã lướt sang món khác.
+     */
+    private fun settled(j: Job, s: Shown, t0: Long): Boolean {
+        while (true) {
+            val dt = SystemClock.elapsedRealtime() - t0
+            synchronized(lock) {
+                if (j.stale || shown !== s) return false
+                if (s.verified && changedFrames == 0 && dt >= DWELL_MS) return true
+                if (dt > 10_000 + DWELL_MS) { clear(s); return false }       // không còn nhận được khung hình mới
+            }
+            Thread.sleep(50)
+        }
+    }
+
+    /** Ô giá lúc trang trade hết lượt: giờ mở lại; unique PoE2 thì kèm giá chung của poe.ninja. */
+    private fun locked(title: String, item: Item, nj: Ninja?, wait: Double, show: (List<String>) -> Unit): List<String> {
+        val line = Trade.lockedLine(wait)
+        if (nj == null || item.rarity != "Unique" || item.foulborn) return listOf(title, line)
+        show(listOf(title, line))               // tải giá poe.ninja mất vài giây: hiện giờ mở khóa trước
+        val t = nj.uniques() ?: return listOf(title, line)
+        val e = t.find(item.name, item.base) ?: return listOf(title, line)
+        return t.lines(title, e) + line
+    }
+
     private fun run(px: RegionPixels, j: Job) {
         var uiClosed = false
         val t0 = SystemClock.elapsedRealtime()
@@ -366,10 +405,11 @@ object PoeTv {
                 if (t !== learned) { learned = t; data.learn(t.entries.values.map { it.name }) }
             }
             val all = o.read(px.nv21, W, H)
-            if (nj != null && Board.maybe(all) && showBoard(px, all, j, nj)) return
+            val board = nj != null && Board.maybe(all)
+            if (board && showBoard(px, all, j, nj!!)) return
             val tt0 = TooltipFinder.find(all, W, H, data)
             if (tt0 == null) {
-                note("Đã mở túi đồ · chưa thấy tooltip món")
+                note(if (board && nj?.cur == null) "Bảng Runeshape · $NO_NINJA" else "Đã mở túi đồ · chưa thấy tooltip món")
                 return
             }
             // 3) Rare/magic: đọc lại vùng tooltip phóng to 2 lần cho đúng từng dòng mod.
@@ -390,7 +430,11 @@ object PoeTv {
             // giá poe.ninja cho đồ bán theo lô và lineage gem (PoE2); món không có ở đó thì như cũ
             val table = if (item != null && (item.rarity == "Other" || item.rarity == "Gem")) nj?.table() else null
             val entry = table?.find(tt.header[0], item?.props?.get("level")?.firstOrNull()?.toInt())
-            val skipWhy = skip ?: if (item?.rarity == "Other" && planEntry == null && entry == null) "đồ bán theo lô" else null
+            val skipWhy = skip ?: if (item?.rarity == "Other" && planEntry == null && entry == null) when {
+                nj == null -> "đồ bán theo lô"                   // PoE1: người dùng bỏ
+                table == null -> NO_NINJA
+                else -> "poe.ninja chưa có giá món này"
+            } else null
             if (skipWhy != null) {
                 // theo dõi im lặng vùng này (không hiện ô): khỏi đọc lại liên tục khi món vẫn đang mở
                 synchronized(lock) {
@@ -435,17 +479,23 @@ object PoeTv {
                 s.price(listOf(title, "Đang tra giá…"))
             }
             note("${item.title} → đang tra giá…")
+            if (!settled(j, s, t0)) {
+                note("${item.title} → lướt qua, không tra")
+                return
+            }
+            val alive = { watching(j, s) }
             val lines: List<String> = try {
-                var res = trade.search(q)
-                // Dòng: TẤT CẢ ra quá ít món: nới nhóm đếm, bớt 1 dòng rồi 2 dòng
+                // Dòng: TẤT CẢ ra quá ít món thì nới nhóm đếm, bớt 1 dòng rồi 2 dòng; lần tra bị bỏ không lấy giá
                 val groups = q.getJSONObject("query").getJSONArray("stats")
                 val cg = (0 until groups.length()).map { i -> groups.getJSONObject(i) }.firstOrNull { g -> g.getString("type") == "count" }
-                if (j.allLines && cg != null && res.total < RELAX_MIN) {
-                    val nAll = cg.getJSONArray("filters").length()
-                    for (need in listOf(nAll - 1, nAll - 2)) {
-                        if (need < 1) break
-                        cg.getJSONObject("value").put("min", need)
-                        res = trade.search(q)
+                val nAll = if (j.allLines && cg != null) cg.getJSONArray("filters").length() else 0
+                val steps = listOf(nAll - 1, nAll - 2).filter { it >= 1 }
+                val least = if (steps.isEmpty()) 0 else RELAX_MIN
+                var res = trade.search(q, minTotal = least, alive = alive)
+                if (res.total < least) {
+                    for (need in steps) {
+                        cg!!.getJSONObject("value").put("min", need)
+                        res = trade.search(q, minTotal = if (need == steps.last()) 0 else least, alive = alive)
                         if (res.total >= RELAX_MIN) break
                     }
                     notes = listOf("Ít món khớp đủ $nAll/$nAll → tự nới") + notes
@@ -454,7 +504,7 @@ object PoeTv {
                     // chưa ai bán đúng dòng đột biến: tra lại món Foulborn cùng tên
                     q.getJSONObject("query").put("stats", org.json.JSONArray().put(
                         org.json.JSONObject().put("type", "and").put("filters", org.json.JSONArray())))
-                    res = trade.search(q)
+                    res = trade.search(q, alive = alive)
                     notes = notes.filter { n -> !n.startsWith("Foulborn") } + "Foulborn: chưa ai bán đúng dòng đột biến"
                 }
                 val rates = if (res.listings.isEmpty()) null else try { trade.rates() } catch (e: Exception) {
@@ -479,18 +529,16 @@ object PoeTv {
                             recent[key] = SystemClock.elapsedRealtime() to l
                     }
                 }
+            } catch (e: Trade.Cancelled) {
+                note("${item.title} → lướt qua, không tra")
+                return
             } catch (e: Trade.RateLimited) {
-                listOf(title, "Trade API bận, chờ ${e.waitSeconds.toInt() + 1} giây")
+                locked(title, item, nj, e.waitSeconds) { put(j, s, it) }
             } catch (e: Exception) {
                 Log.w(TAG, "trade", e)
                 listOf(title, "Lỗi tra giá", (e.message ?: e.javaClass.simpleName).take(PriceBox.MAX_CHARS))
             }
-            synchronized(lock) {
-                if (!j.stale && shown === s && j.game == _status.value.game) {
-                    s.price(lines)
-                    flush(s)
-                }
-            }
+            put(j, s, lines)
             val secs = (SystemClock.elapsedRealtime() - t0) / 1000.0
             note("${item.title} → ${lines.drop(1).joinToString(" · ")} (${"%.1f".format(secs)} giây)")
             _status.value = _status.value.copy(last = lines.joinToString(" · "))
@@ -528,6 +576,7 @@ object PoeTv {
             s.price(listOf(title, "Đang tra giá…"))
         }
         note("${e.name} → đang tra giá…")
+        if (!settled(j, s, t0)) return
         val advice = table.advice(e, day)
         val tag = e.tradeTag
         val lines: List<String> = try {
@@ -537,17 +586,12 @@ object PoeTv {
                 synchronized(lock) { if (j.game == _status.value.game) recent[key] = SystemClock.elapsedRealtime() to l }
             }
         } catch (ex: Trade.RateLimited) {
-            listOf(title, "Trade API bận, chờ ${ex.waitSeconds.toInt() + 1} giây") + advice
+            listOf(title, Trade.lockedLine(ex.waitSeconds)) + advice
         } catch (ex: Exception) {
             Log.w(TAG, "bulk", ex)
             listOf(title, "Lỗi tra giá") + advice
         }
-        synchronized(lock) {
-            if (!j.stale && shown === s && j.game == _status.value.game) {
-                s.price(lines)
-                flush(s)
-            }
-        }
+        put(j, s, lines)
         val secs = (SystemClock.elapsedRealtime() - t0) / 1000.0
         note("${e.name} → ${lines.drop(1).joinToString(" · ")} (${"%.1f".format(secs)} giây)")
         _status.value = _status.value.copy(last = lines.joinToString(" · "))

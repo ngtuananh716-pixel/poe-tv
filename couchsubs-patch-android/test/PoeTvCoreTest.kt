@@ -49,6 +49,11 @@ class PoeTvCoreTest {
         assertEquals(listOf("FAVOURS"), TooltipFinder.titleMarks(listOf(Line("FAVOURS", 0.0, 0.0, 10.0, 10.0))))
     }
 
+    @Test fun misreadHintsOpenGate() {
+        for (t in listOf("lnspect Runes", "Inspect Runes", "Edit Scarch", "EditSearch"))
+            assertEquals(listOf(t), TooltipFinder.inventoryMarks(listOf(Line(t, 100.0, 1000.0, 300.0, 1030.0))))
+    }
+
     @Test fun gameplayHintsDoNotOpenGate() {
         val l = listOf(Line("X Pick Up", 0.0, 0.0, 10.0, 10.0), Line("Toggle Chat", 0.0, 0.0, 10.0, 10.0))
         assertTrue(TooltipFinder.inventoryMarks(l).isEmpty())
@@ -303,6 +308,56 @@ class PoeTvCoreTest {
                 assertTrue(at, lines.all { it.length <= PriceBox.MAX_CHARS })
             }
         }
+    }
+
+    /** Giá unique lúc trade hết lượt: đúng base (bản Runeforged/Runemastered khác giá), không rõ base thì không đoán. */
+    @Test fun uniquePricesMatchPython() {
+        val r = fixture.getJSONObject("ninja").getJSONArray("uniques")
+        val t = Ninja.UniqueTable((0 until r.length()).map { r.getJSONObject(it) }, 0L)
+        val finds = fixture.getJSONObject("ninja").getJSONArray("unique_finds")
+        assertTrue(finds.length() >= 12)
+        for (i in 0 until finds.length()) {
+            val f = finds.getJSONObject(i)
+            val at = "${f.getString("name")} / ${str(f, "base")}"
+            val e = t.find(f.getString("name"), str(f, "base"))
+            assertEquals(at, str(f, "found"), e?.base)
+            if (e != null) {
+                val lines = t.lines(f.getString("name"), e)
+                assertEquals(at, f.getJSONArray("lines").toList(), lines.dropLast(1))
+                assertTrue(at, lines.last().startsWith("poe.ninja "))
+                assertTrue(at, lines.all { it.length <= PriceBox.MAX_CHARS })
+            }
+        }
+    }
+
+    /** Giới hạn tốc độ: chờ đúng như bản Python, kể cả khi máy khác trong nhà cùng tra và khi bị khóa (429). */
+    @Test fun rateLimitMatchesPython() {
+        val cases = fixture.getJSONArray("limit_cases")
+        assertTrue(cases.length() >= 4)
+        for (i in 0 until cases.length()) {
+            val c = cases.getJSONObject(i)
+            val lim = Trade.Limiter()
+            val steps = c.getJSONArray("steps")
+            for (k in 0 until steps.length()) {
+                val st = steps.getJSONObject(k)
+                val at = "${c.getString("name")} $k"
+                assertEquals(at, st.getDouble("wait"), lim.wait(st.getDouble("t")), 1e-5)
+                if (!st.has("sent")) continue
+                val h = st.getJSONObject("headers")
+                lim.add(st.getDouble("sent"))
+                val locked = lim.learn({ n -> if (h.has(n)) h.getString(n) else null }, st.getInt("code"), st.getDouble("sent"))
+                assertEquals(at, if (st.isNull("locked")) null else st.getDouble("locked"), locked)
+            }
+        }
+        val zone = java.util.TimeZone.getDefault()
+        java.util.TimeZone.setDefault(java.util.TimeZone.getTimeZone("UTC"))
+        try {
+            val lines = fixture.getJSONArray("lock_lines")
+            for (i in 0 until lines.length()) {
+                val l = lines.getJSONObject(i)
+                assertEquals(l.getString("line"), Trade.lockedLine(l.getDouble("wait"), l.getDouble("now")))
+            }
+        } finally { java.util.TimeZone.setDefault(zone) }
     }
 
     /** Món mới có trên poe.ninja mà dữ liệu có sẵn chưa có: học thêm tên thì nhận ra tooltip, tên cũ giữ nguyên. */

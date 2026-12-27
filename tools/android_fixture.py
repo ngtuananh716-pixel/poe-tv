@@ -1,7 +1,7 @@
 """Tạo dữ liệu kiểm thử cho bản Android: dòng OCR của ảnh mẫu + kết quả lõi Python (tooltip, phân tích, bộ lọc trade).
 Kiểm thử JVM của bản Android chạy cùng dòng OCR qua mã Kotlin và so kết quả với file này.
 Chạy: cd poe_tv && python ../tools/android_fixture.py ../couchsubs-patch-android/test/resources/poetv/fixture.json"""
-import json, sys
+import json, os, sys, time
 import cv2
 from poe_tv import data, ocr, parse, query, tooltip
 from poe_tv.serve import filter_lines, price_lines
@@ -289,6 +289,66 @@ for text, level in [("PRESERVEDCOLLARBONE", None), ("Preserved Colarbone", None)
     ninja_finds.append({"text": text, "level": level, "name": e.name if e else None, "resolve": TB.resolve(text),
                         "lines": TB.lines(e)[:-1] if e else None})          # dòng cuối là giờ tải theo múi giờ của máy
 
+# giá unique lúc trade hết lượt: mẫu rút gọn, số thật trên poe.ninja lúc 13:57 27/12/2026 (Bramblejack: số đặt ra để thử)
+def _uresp(rows):
+    return {"core": {"primary": "divine", "rates": {"exalted": 341.4, "chaos": 24.0}},
+            "lines": [{"name": n, "baseType": b, "primaryValue": v, "listingCount": c, "variant": ""} for n, b, v, c in rows]}
+UNIQUES = [
+    _uresp([("Runeseeker's Call", "Runic Fork", 315.0, 34), ("Runeseeker's Call", "Runemastered Runic Fork", 300.5, 22),
+            ("Hiltless", "Arced Blade", 0.00265, 8144), ("Hiltless", "Runeforged Arced Blade", 0.3986, 225),
+            ("Mjölner", "Torment Club", 0.1196, 2379), ("The Celestial Brace", "Runemastered Destroyer Mitts", 4.0, 1),
+            ("Elysium", "Sickle Sword", 0.00265, 10000), ("Bramblejack", "Rusted Cuirass", 0.00001, 7324), ("No Price", "Ring", None, 3)]),
+    _uresp([("Grand Spectrum", "Ruby", 38.0, 28), ("Grand Spectrum", "Sapphire", 13.0, 105), ("Grand Spectrum", "Emerald", 4.59, 83)]),
+]
+TU = ninja.UniqueTable(UNIQUES, at=0)
+unique_finds = []
+for name, base in [("Runeseeker's Call", "Runic Fork"), ("Runeseeker's Call", "Runemastered Runic Fork"), ("Hiltless", "Arced Blade"),
+                   ("Hiltless", "Runeforged Arced Blade"), ("Hiltless", "Runemastered Arced Blade"), ("Hiltless", "Broadsword"),
+                   ("Mjölner", "Torment Club"), ("The Celestial Brace", "Destroyer Mitts"),
+                   ("The Celestial Brace", "Runemastered Destroyer Mitts"), ("Elysium", None), ("Bramblejack", "Rusted Cuirass"),
+                   ("Grand Spectrum", "Sapphire"), ("Grand Spectrum", None), ("No Price", "Ring"), ("Heavy Belt", "Heavy Belt")]:
+    e = TU.find(name, base)
+    unique_finds.append({"name": name, "base": base, "found": e.base if e else None,
+                         "lines": TU.lines(name, e)[:-1] if e else None})
+
+# giới hạn tốc độ: máy chủ giả đếm lượt theo cửa sổ trượt, gồm cả lượt của máy khác trong nhà ([others]: giây gọi)
+from poe_tv.trade import Limiter, locked_line
+SEARCH_LIMIT = [(5, 10, 60), (15, 60, 300), (30, 300, 1800), (600, 21600, 3600)]
+def _limit_case(name, gap, others, steps, limits=SEARCH_LIMIT):
+    lim, hits, locked, t, out = Limiter(), [], 0.0, 1000.0, []
+    others = [1000.0 + x for x in others]
+    for _ in range(steps):
+        while others and others[0] <= t:
+            hits.append(others.pop(0))
+        wait = lim.wait(t)
+        step = {"t": t, "wait": round(wait, 6)}
+        if wait <= 15:
+            t = round(t + wait, 3)
+            hits.append(t)
+            for mx, window, penalty in limits:
+                if locked <= t and sum(t - h < window for h in hits) > mx:
+                    locked = t + penalty
+            code = 429 if locked > t else 200
+            head = {"X-Rate-Limit-Ip": ",".join("%d:%d:%d" % x for x in limits),
+                    "X-Rate-Limit-Ip-State": ",".join(
+                        f"{sum(t - h < w for h in hits)}:{w}:{int(max(0, locked - t))}" for _, w, _ in limits)}
+            if code == 429:
+                head["Retry-After"] = str(int(locked - t))
+            lim.add(t)
+            step.update(sent=t, code=code, headers=head, locked=lim.learn(head.get, code, t))
+        out.append(step)
+        t = round(t + gap, 3)
+    return {"name": name, "steps": out}
+limit_cases = [_limit_case("mot_minh", 4.0, [], 60), _limit_case("may_khac_cung_tra", 7.0, [20 + 32 * i for i in range(20)], 60),
+               _limit_case("may_khac_tra_don", 6.0, [100 + i for i in range(12)], 40),
+               _limit_case("fetch", 0.4, [], 60, [(12, 4, 10), (16, 12, 300), (50, 300, 300), (1000, 21600, 1800)])]
+assert sum(s.get("code") == 429 for c in limit_cases[:2] for s in c["steps"]) == 0      # tự dừng trước khi bị khóa
+assert any(s.get("code") == 429 for s in limit_cases[2]["steps"])                      # máy khác làm khóa: chờ đúng hạn
+os.environ["TZ"] = "UTC"            # giờ hiện trong ô theo múi giờ của máy: bài kiểm thử dùng UTC
+time.tzset()
+lock_lines = [{"wait": w, "now": n, "line": locked_line(w, n)} for w, n in
+              [(577, 1798205374.0), (0.2, 1798205400.0), (60, 1798205400.0), (3600, 1798243199.5), (16.4, 1798205399.9)]]
+
 
 def _row(text, y, x1=550.0, h=26.0):
     return ocr.Line(text=text, x0=x1 - 13.0 * len(text), y0=float(y), x1=x1, y1=float(y) + h, conf=0.95)
@@ -317,7 +377,8 @@ for name, (W, H, lines) in BOARDS:
                         "area": list(board.area(rows, lines, W, H)) if rows else None})
 assert [len(c["rows"]) for c in board_cases] == [5, 6, 4, 1, 0, 0, 0], [(c["name"], len(c["rows"])) for c in board_cases]
 json.dump({"cases": cases, "parse_cases": parse_cases, "mods": checks, "names": names, "price_cases": price_cases,
-           "ninja": {"responses": NINJA, "finds": ninja_finds}, "board_cases": board_cases}, open(sys.argv[1], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+           "ninja": {"responses": NINJA, "finds": ninja_finds, "uniques": UNIQUES, "unique_finds": unique_finds},
+           "limit_cases": limit_cases, "lock_lines": lock_lines, "board_cases": board_cases}, open(sys.argv[1], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("ok", [ (c["name"], c.get("expect", {}).get("title")) for c in cases])
-for f in ninja_finds: print(f)
+for f in ninja_finds + unique_finds + lock_lines: print(f)
 for c in board_cases: print(c["name"], list(zip([r["name"] for r in c["rows"]], c["texts"])))

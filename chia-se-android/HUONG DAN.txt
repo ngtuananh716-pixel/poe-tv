@@ -33,7 +33,10 @@ CÀI (lần đầu)
 
 DÙNG
 - Chỉ tra khi đang mở túi đồ / stash / cửa sổ mua bán (lúc đánh quái không hiện ô giá che màn hình).
-- Bỏ qua đồ bán theo lô (currency, fragment, scarab, essence, thẻ bài…) và đồ chưa giám định.
+- Dừng con trỏ ở món khoảng 0,7 giây thì mới tra; lướt qua thì bỏ, đỡ tốn lượt tra.
+- Bỏ qua đồ chưa giám định. PoE1 bỏ qua cả đồ bán theo lô (currency, fragment, scarab, essence, thẻ bài…).
+- PoE2, đồ bán theo lô (currency, rune, xương Abyss, omen, essence, lineage gem…): ô giá lấy từ poe.ninja, tải lại mỗi
+  30 phút. Bảng "Runeshape Combinations": giá hiện ngay trên tên từng dòng.
 - Ô giá hiện cạnh tooltip trên TV: tên món; Min (rẻ nhất); ≈ giá ước tính (khoảng giá); Tin cậy cao/vừa/thấp;
   số món đang bán; các dòng đã dùng để lọc. Dòng trạng thái trong ô "Tra giá PoE" trên điện thoại cho biết đang làm gì.
 - TẮT app CouchSubs trên laptop khi dùng điện thoại (TV chỉ nên nối với một máy).
@@ -49,4 +52,6 @@ LƯU Ý AN TOÀN
 - Chỉ cài APK từ đúng link trên (kho github.com/ngtuananh716-pixel/poe-tv). Khóa ký của bản này để công khai trong kho
   cho máy GitHub tự build, nên một file APK ở nơi khác dù cùng tên cũng có thể là giả.
 - App là bản sửa của CouchSubs (mã nguồn mở, AGPL-3.0), cài tách riêng, không đụng tới CouchSubs bản Play nếu có.
-- Tra giá gọi trang trade chính thức của pathofexile.com, có giới hạn tốc độ; không điều khiển game.
+- Tra giá gọi trang trade chính thức của pathofexile.com; không điều khiển game. Trade giới hạn số lượt theo mạng nhà
+  (khoảng 30 lượt mỗi 5 phút, mọi máy cộng chung). App tự dừng trước khi chạm giới hạn; lúc đó ô giá ghi
+  "Trade khóa tới HH:MM", riêng unique PoE2 hiện tạm giá chung của poe.ninja.

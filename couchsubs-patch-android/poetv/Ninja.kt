@@ -14,7 +14,8 @@ import java.util.Locale
  * Giá đồ bán theo lô PoE2 (currency, rune, xương Abyss, omen, essence, soul core, lineage gem…) lấy từ poe.ninja
  * (bản Kotlin của poe_tv/ninja.py). Trang trade không tra được từng món loại này; poe.ninja tính giá theo giao dịch đã
  * khớp trên sàn trao đổi trong game và trả cả nhóm trong một lần gọi: 14 nhóm ≈ 680 món. Tải một lượt, nhớ 30 phút;
- * lỗi mạng thì giữ bảng cũ, thử lại sau 2 phút.
+ * lỗi mạng thì giữ bảng cũ, thử lại sau 2 phút. Trang trade hết lượt tra thì unique cũng lấy tạm giá ở đây ([UniqueTable],
+ * chỉ tải khi cần).
  *
  * [league]: tên league theo trade2 (poe.ninja dùng cùng tên). [known]: tên mọi đồ theo lô và gem trong dữ liệu có sẵn.
  */
@@ -38,9 +39,7 @@ class Ninja(private val league: () -> String, private val known: Collection<Stri
         init {
             var rate = 0.0
             for (o in responses) {
-                val core = o.optJSONObject("core") ?: JSONObject()
-                if (core.optString("primary") != "divine") throw IllegalStateException("poe.ninja đổi đơn vị giá")
-                core.optJSONObject("rates")?.optDouble("exalted", 0.0)?.takeIf { it > 0 }?.let { rate = it }
+                rateEx(o).takeIf { it > 0 }?.let { rate = it }
                 val byId = HashMap<String, String>()
                 o.optJSONArray("items")?.let { a ->
                     for (i in 0 until a.length()) a.getJSONObject(i).let { x ->
@@ -75,20 +74,65 @@ class Ninja(private val league: () -> String, private val known: Collection<Stri
             return entries[n to (split(text).second ?: level)] ?: entries[n to null]
         }
 
-        /** Giá ngắn gọn: "2.4 div" / "4.6 ex" / "<0.01 ex". */
-        fun money(div: Double): String {
-            if (div >= DIV_FROM || ex <= 0) return "${PriceBox.fmtEach(div)} div"
-            val v = div * ex
-            return if (v >= 0.01) "${PriceBox.fmtEach(v)} ex" else "<0.01 ex"
-        }
+        fun money(div: Double) = money(div, ex)
 
         /** Nội dung ô giá cạnh tooltip. */
         fun lines(e: Entry): List<String> {
-            val each = money(e.div) + "/món"
-            val out = arrayListOf(e.name.take(PriceBox.MAX_CHARS), if (each.startsWith("<")) each else "≈ $each")
+            val out = arrayListOf(e.name.take(PriceBox.MAX_CHARS), about(money(e.div) + "/món"))
             if (e.div >= DIV_FROM && e.div < EX_TO && ex > 0) out.add("Hoặc: ${PriceBox.fmtEach(e.div * ex)} ex/món")
             if (e.low) out.add("! Ít giao dịch, giá dễ sai")
-            out.add("poe.ninja " + SimpleDateFormat("HH:mm", Locale.ROOT).format(Date(at)))
+            out.add(stamp(at))
+            return out
+        }
+    }
+
+    /** Giá chung 1 unique tính bằng Divine; [listed]: số món đang bán. */
+    class Unique(val name: String, val base: String, val div: Double, val listed: Int)
+
+    /**
+     * Giá unique PoE2: giá chung của món, không xét chỉ số roll. Cùng tên có thể có nhiều dòng theo base (bản
+     * Runeforged / Runemastered, Grand Spectrum theo màu ngọc).
+     */
+    class UniqueTable(responses: List<JSONObject>, val at: Long = System.currentTimeMillis()) {
+        val ex: Double
+        val rows = HashMap<String, HashMap<String, Unique>>()       // chữ cái của tên → chữ cái của base → giá
+
+        init {
+            var rate = 0.0
+            for (o in responses) {
+                rateEx(o).takeIf { it > 0 }?.let { rate = it }
+                val ls = o.optJSONArray("lines") ?: continue
+                for (i in 0 until ls.length()) {
+                    val l = ls.getJSONObject(i)
+                    if (l.isNull("name")) continue
+                    val name = l.getString("name")
+                    val base = if (l.isNull("baseType")) "" else l.getString("baseType")
+                    val v = l.optDouble("primaryValue", 0.0)
+                    if (name.isEmpty() || v.isNaN() || v <= 0) continue
+                    val byBase = rows.getOrPut(PoeData.letters(name)) { HashMap() }
+                    val b = PoeData.letters(base)
+                    if (b !in byBase) byBase[b] = Unique(name, base, v, l.optInt("listingCount", 0))
+                }
+            }
+            ex = rate
+        }
+
+        fun find(name: String, base: String?): Unique? {
+            val byBase = rows[PoeData.letters(name)] ?: return null
+            val b = PoeData.letters(base ?: "")
+            byBase[b]?.let { return it }
+            if (FORGED.containsMatchIn(b)) return null      // bản nâng bằng rune chưa ai bán: không lấy giá bản thường
+            return byBase.filterKeys { !FORGED.containsMatchIn(it) }.values.singleOrNull()
+        }
+
+        /** Nội dung ô giá (chưa có dòng giờ mở khóa). */
+        fun lines(title: String, e: Unique): List<String> {
+            val out = arrayListOf(title, about(money(e.div, ex)))
+            if (e.div >= DIV_FROM && e.div < EX_TO && ex > 0) out.add("Hoặc: ${PriceBox.fmtEach(e.div * ex)} ex")
+            out.add("${e.listed}${if (e.listed >= MAX_LISTED) "+" else ""} món đang bán")
+            if (e.listed < FEW_LISTED) out.add("! Ít món bán, giá dễ sai")
+            out.add("! Giá chung, chưa xét chỉ số")
+            out.add(stamp(at))
             return out
         }
     }
@@ -101,26 +145,33 @@ class Ninja(private val league: () -> String, private val known: Collection<Stri
 
     private fun due() = System.currentTimeMillis() >= nextTry
 
+    /** Tải từng nhóm giá vào [got]. Trả số nhóm lỗi; 2 nhóm lỗi thì dừng, khỏi chờ hết các nhóm còn lại. */
+    private fun fetch(url: String, types: List<String>, got: MutableList<JSONObject>): Int {
+        val lg = URLEncoder.encode(league(), "UTF-8").replace("+", "%20")
+        var failed = 0
+        for (t in types) {
+            try {
+                val req = Request.Builder().url("$url?league=$lg&type=$t").header("User-Agent", Trade.USER_AGENT)
+                    .header("Accept", "application/json").build()
+                http.newCall(req).execute().use { r ->
+                    if (!r.isSuccessful) throw RuntimeException("HTTP ${r.code}")
+                    got.add(JSONObject(r.body?.string() ?: "{}"))
+                }
+            } catch (e: Exception) {
+                Log.w(TAG, "$t: ${e.message}")
+                if (++failed >= 2) break
+            }
+        }
+        return failed
+    }
+
     /** Tải lại nếu tới hạn (chờ mạng, gọi ở luồng nền). Trả bảng mới nhất đang có, null nếu chưa tải được lần nào. */
     @Synchronized fun load(): Table? {
         if (!due()) return cur
         val got = ArrayList<JSONObject>()
         var failed = 0
         try {
-            val lg = URLEncoder.encode(league(), "UTF-8").replace("+", "%20")
-            for (t in TYPES) {
-                try {
-                    val req = Request.Builder().url("$URL?league=$lg&type=$t").header("User-Agent", Trade.USER_AGENT)
-                        .header("Accept", "application/json").build()
-                    http.newCall(req).execute().use { r ->
-                        if (!r.isSuccessful) throw RuntimeException("HTTP ${r.code}")
-                        got.add(JSONObject(r.body?.string() ?: "{}"))
-                    }
-                } catch (e: Exception) {
-                    Log.w(TAG, "$t: ${e.message}")
-                    if (++failed >= 2) break           // mạng hỏng: thôi, khỏi chờ hết 14 nhóm
-                }
-            }
+            failed = fetch(URL, TYPES, got)
             // thiếu nhóm mà đang có bảng cũ đủ hơn thì giữ bảng cũ
             if (got.isNotEmpty() && (failed == 0 || cur == null)) {
                 val t = Table(got, known)
@@ -144,11 +195,37 @@ class Ninja(private val league: () -> String, private val known: Collection<Stri
     /** Bảng giá để dùng ngay: có bảng (dù quá hạn, đang tải lại ở nền) thì dùng luôn, chưa có thì chờ tải. */
     fun table(): Table? = cur ?: load()
 
+    private val uniqueLock = Any()
+    private var uniqueCur: UniqueTable? = null
+    private var uniqueNext = 0L
+
+    /** Bảng giá unique, chỉ tải khi trade hết lượt (6 nhóm ≈ 800 món), nhớ 30 phút. null nếu chưa tải được lần nào. */
+    fun uniques(): UniqueTable? = synchronized(uniqueLock) {
+        if (System.currentTimeMillis() < uniqueNext) return uniqueCur
+        val got = ArrayList<JSONObject>()
+        var failed = 0
+        try {
+            failed = fetch(UNIQUE_URL, UNIQUE_TYPES, got)
+            if (got.isNotEmpty() && (failed == 0 || uniqueCur == null)) {
+                val t = UniqueTable(got)
+                if (t.rows.isNotEmpty() && t.ex > 0) uniqueCur = t else failed++
+            }
+        } catch (e: Exception) {
+            Log.w(TAG, "uniques", e)
+            failed++
+        }
+        uniqueNext = System.currentTimeMillis() + if (failed > 0 || got.isEmpty()) RETRY_MS else TTL_MS
+        uniqueCur
+    }
+
     companion object {
         private const val TAG = "PoeTvNinja"
         const val URL = "https://poe.ninja/poe2/api/economy/exchange/current/overview"
         val TYPES = listOf("Currency", "Fragments", "Abyss", "UncutGems", "LineageSupportGems", "Essences", "SoulCores",
             "Idols", "Runes", "Ritual", "Expedition", "Delirium", "Breach", "Verisium")
+        const val UNIQUE_URL = "https://poe.ninja/poe2/api/economy/stash/current/item/overview"
+        val UNIQUE_TYPES = listOf("UniqueWeapons", "UniqueArmours", "UniqueAccessories", "UniqueFlasks", "UniqueCharms",
+            "UniqueJewels")
         const val TTL_MS = 1_800_000L        // nhớ bảng giá 30 phút
         const val RETRY_MS = 120_000L        // tải lỗi (hoặc thiếu nhóm): 2 phút sau mới thử lại
         const val CUTOFF = 88.0              // điểm khớp tên khi OCR sai vài chữ
@@ -156,6 +233,29 @@ class Ninja(private val league: () -> String, private val known: Collection<Stri
         const val EX_TO = 10.0               // dưới 10 Divine thì ghi thêm giá quy ra ex
         const val LOW_DIV = 10.0             // khớp dưới 10 div VÀ dưới 20 món: "ít giao dịch"
         const val LOW_UNITS = 20.0
+        const val FEW_LISTED = 10            // unique có dưới bấy nhiêu món đang bán: giá dễ sai
+        const val MAX_LISTED = 10_000        // poe.ninja chỉ đếm tới đây
+
+        /** Base đã nâng bằng rune (chữ cái thường): giá khác hẳn base thường. */
+        private val FORGED = Regex("^rune(forged|mastered)")
+
+        /** 1 Divine = bấy nhiêu Exalted (0 = không ghi) trong một phản hồi của poe.ninja. */
+        private fun rateEx(o: JSONObject): Double {
+            val core = o.optJSONObject("core") ?: JSONObject()
+            if (core.optString("primary") != "divine") throw IllegalStateException("poe.ninja đổi đơn vị giá")
+            return core.optJSONObject("rates")?.optDouble("exalted", 0.0)?.takeIf { !it.isNaN() } ?: 0.0
+        }
+
+        /** Giá ngắn gọn: "2.4 div" / "4.6 ex" / "<0.01 ex"; [ex]: 1 Divine = bấy nhiêu Exalted. */
+        fun money(div: Double, ex: Double): String {
+            if (div >= DIV_FROM || ex <= 0) return "${PriceBox.fmtEach(div)} div"
+            val v = div * ex
+            return if (v >= 0.01) "${PriceBox.fmtEach(v)} ex" else "<0.01 ex"
+        }
+
+        private fun about(price: String) = if (price.startsWith("<")) price else "≈ $price"
+
+        private fun stamp(at: Long) = "poe.ninja " + SimpleDateFormat("HH:mm", Locale.ROOT).format(Date(at))
 
         /** Đuôi "(Level 18)" của uncut gem, Thaumaturgic Flux; OCR hay đọc l/1/i lẫn nhau, mất dấu cách và dấu ngoặc. */
         private val LEVEL = Regex("[(\\[{]?\\s*[l1i|]eve[l1i|]\\s*:?\\s*([0-9lio|]{1,2})\\s*[)\\]}]?\\s*$", RegexOption.IGNORE_CASE)
