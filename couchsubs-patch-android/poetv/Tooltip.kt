@@ -176,6 +176,38 @@ object TooltipFinder {
         return intArrayOf(maxOf(0, box[0] - ex), box[1], minOf(width, box[2] + ex), box[3])
     }
 
+    // Món rare/magic đọc thiếu thân tooltip ([Item.unread]): đọc kỹ vùng rộng dưới tiêu đề, rồi thử lại ở khung hình sau
+    const val UNREAD_TRIES = 3            // số khung hình liền nhau cho một món, vẫn không có dòng nào thì báo thay vì ra giá
+    const val UNREAD_GAP_MS = 15_000L     // lâu hơn bấy nhiêu không gặp lại thì đếm lại từ đầu
+
+    /** Vùng đọc lại khi thân tooltip bị sót: 17% bề ngang mỗi bên quanh giữa tiêu đề, 70% chiều cao kể từ tiêu đề. */
+    fun wideCrop(box: IntArray, width: Int, height: Int): IntArray {
+        val cx = (box[0] + box[2]) / 2.0
+        return intArrayOf(maxOf(0, (cx - 0.17 * width).toInt()), box[1], minOf(width, (cx + 0.17 * width).toInt()),
+            minOf(height, (box[1] + 0.70 * height).toInt()))
+    }
+
+    fun sameHeader(a: List<String>, b: List<String>) =
+        Fuzz.ratio(PoeData.letters(a.joinToString("")), PoeData.letters(b.joinToString(""))) >= 80
+
+    /** Đếm số khung hình liền nhau đọc thiếu cùng một món. */
+    class Retries {
+        private var header: List<String> = emptyList()
+        private var n = 0
+        private var at = 0L
+
+        /** true: chờ khung hình sau đọc lại; false: đã thử đủ, báo cho người chơi. */
+        fun again(header: List<String>, now: Long): Boolean {
+            val same = n > 0 && now - at < UNREAD_GAP_MS && sameHeader(header, this.header)
+            n = if (same) n + 1 else 1
+            this.header = header
+            at = now
+            if (n < UNREAD_TRIES) return true
+            n = 0
+            return false
+        }
+    }
+
     /**
      * Các hàng chữ màu hồng (dòng mod đột biến của đồ Foulborn). [rgb] (x, y) → 0xRRGGBB trên khung gốc.
      * Ngưỡng như bản Python: hồng = G/R < 0,58 và B/R > 0,62 (đo trên ảnh TV 21/11/2026).

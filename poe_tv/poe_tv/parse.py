@@ -376,6 +376,12 @@ def is_jewellery(it: Item):
     return it.category in JEWELLERY
 
 
+def unread(it: Item) -> bool:
+    """Đồ rare/magic mà chưa thấy dòng mod nào: khung hình chỉ đọc được phần đầu tooltip, tra lúc này ra giá của cả loại đồ."""
+    return (it.rarity in ("Rare", "Magic") and not it.mods
+            and (is_weapon(it) or is_armour(it) or is_jewellery(it) or it.category in ("Quiver", "Jewel", "Abyss Jewel")))
+
+
 def add_mutated(it: Item, rows_text: list[str], data: Data, min_score: float = 90):
     """Gắn các dòng đột biến (chữ hồng của đồ Foulborn) vào món đồ để lọc trade theo đúng dòng đó."""
     for raw in rows_text:

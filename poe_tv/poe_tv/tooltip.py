@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from statistics import median
 
 import numpy as np
+from rapidfuzz import fuzz
 
 from . import ocr
 from .data import Data, letters, unique_fits
@@ -183,6 +184,48 @@ def find(img: np.ndarray, data: Data, fine: bool | None = False, fast: bool = Tr
     for l in got:
         l.x0 += cx0; l.x1 += cx0; l.y0 += box[1]; l.y1 += box[1]
     return Tooltip(box=box, header=names, lines=got)
+
+
+# Món rare/magic đọc thiếu thân tooltip (parse.unread): đọc kỹ vùng rộng dưới tiêu đề, rồi thử lại ở khung hình sau
+UNREAD_TRIES = 3       # số khung hình liền nhau cho một món, vẫn không có dòng nào thì báo thay vì ra giá
+UNREAD_GAP_S = 15.0    # lâu hơn bấy nhiêu không gặp lại thì đếm lại từ đầu
+
+
+def wide_crop(box, W: int, H: int) -> tuple[int, int, int, int]:
+    """Vùng đọc lại khi thân tooltip bị sót: 17% bề ngang mỗi bên quanh giữa tiêu đề, 70% chiều cao kể từ tiêu đề."""
+    cx = (box[0] + box[2]) / 2
+    return max(0, int(cx - 0.17 * W)), box[1], min(W, int(cx + 0.17 * W)), min(H, int(box[1] + 0.70 * H))
+
+
+def same_header(a: list[str], b: list[str]) -> bool:
+    return fuzz.ratio(letters("".join(a)), letters("".join(b))) >= 80
+
+
+def reread(img: np.ndarray, tt: Tooltip, data: Data) -> Tooltip | None:
+    """Đọc lại tooltip [tt] trên vùng rộng phóng to 2 lần; None nếu không thấy lại đúng món đó."""
+    H, W = img.shape[:2]
+    x0, y0, x1, y1 = wide_crop(tt.box, W, H)
+    lines = ocr.read(img[y0:y1, x0:x1], scale=2.0)
+    for l in lines:
+        l.x0 += x0; l.x1 += x0; l.y0 += y0; l.y1 += y0
+    got = find(img, data, lines=lines)
+    return got if got and same_header(got.header, tt.header) else None
+
+
+class Retries:
+    """Đếm số khung hình liền nhau đọc thiếu cùng một món."""
+
+    def __init__(self):
+        self.header, self.n, self.at = [], 0, 0.0
+
+    def again(self, header: list[str], now: float) -> bool:
+        """True: chờ khung hình sau đọc lại; False: đã thử đủ, báo cho người chơi."""
+        same = self.n > 0 and now - self.at < UNREAD_GAP_S and same_header(header, self.header)
+        self.header, self.n, self.at = header, self.n + 1 if same else 1, now
+        if self.n < UNREAD_TRIES:
+            return True
+        self.n = 0
+        return False
 
 
 def pink_rows(img: np.ndarray, tt: Tooltip) -> list[str]:

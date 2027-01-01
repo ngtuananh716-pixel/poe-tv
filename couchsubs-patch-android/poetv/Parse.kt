@@ -54,6 +54,10 @@ class Item {
     val isWeapon get() = category in PoeData.WEAPON
     val isArmour get() = category in PoeData.ARMOUR
     val isJewellery get() = category in PoeData.JEWELLERY
+
+    /** Đồ rare/magic mà chưa thấy dòng mod nào: khung hình chỉ đọc được phần đầu tooltip, tra lúc này ra giá của cả loại đồ. */
+    val unread get() = (rarity == "Rare" || rarity == "Magic") && mods.isEmpty() &&
+        (isWeapon || isArmour || isJewellery || category in setOf("Quiver", "Jewel", "Abyss Jewel"))
 }
 
 /** Bản Kotlin của poe_tv/parse.py: biến các dòng OCR của tooltip thành thông tin món đồ. */

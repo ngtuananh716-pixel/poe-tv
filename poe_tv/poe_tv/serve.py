@@ -38,6 +38,7 @@ BOARD_IDLE_S = 5.0        # hình bảng không đổi: vẫn đọc lại mỗi
 BOARD_CHANGED = 0.005     # hình bảng khác quá tỉ lệ này = đổi
 DWELL_S = 0.7             # dừng ở món bấy nhiêu giây mới gọi trang trade; lướt qua thì khỏi tốn lượt tra
 NO_NINJA = "chưa tải được giá poe.ninja, vài phút nữa thử lại"
+UNREAD_LINES = ("Chưa đọc được dòng nào", "Trỏ ra rồi trỏ lại để đọc lại")
 GAME_NAME = {"poe1": "PoE1", "poe2": "PoE2"}
 SIG_W, SIG_H = 96, 54     # ảnh thu nhỏ để so khung hình
 PIX_DIFF = 20             # một điểm ảnh đổi hơn mức này (0–255) coi là "đổi"
@@ -333,6 +334,7 @@ class Watcher:
         self.picks = deque(maxlen=10)   # các món vừa tra (khung "Món vừa tra" trên trang để tự chọn dòng)
         self.pick_seq = 0
         self.ninja = None         # bảng giá poe.ninja (đồ bán theo lô PoE2), tạo khi cần
+        self.retries = tooltip.Retries()
         self.learned = None       # bảng giá đã thêm tên món mới vào dữ liệu
         self.warned = None        # lần tải poe.ninja lỗi đã báo
 
@@ -477,8 +479,17 @@ class Watcher:
             rec["found"] = True
             H, W = img.shape[:2]
             inner = inner_box(tt.box, W, H)
-            skip = "chưa giám định" if tooltip.unidentified(tt) else None
-            it = None if skip else parse.parse(tt.header, tt.lines, D)
+            it = None if tooltip.unidentified(tt) else parse.parse(tt.header, tt.lines, D)
+            if it is not None and parse.unread(it):
+                full = tooltip.reread(img, tt, D)
+                if full:
+                    tt, inner = full, inner_box(full.box, W, H)
+                    it = None if tooltip.unidentified(tt) else parse.parse(tt.header, tt.lines, D)
+            skip = "chưa giám định" if it is None else None
+            unread = it is not None and parse.unread(it)
+            if unread and self.retries.again(tt.header, time.time()):
+                rec.update(passed=True, unread=True)      # không hiện gì, đọc lại ở khung hình sau
+                return
             entry = None
             if it is not None and nj is not None and it.rarity in ("Other", "Gem"):
                 table = nj.table()           # currency, rune, xương, omen, essence, lineage gem…: giá poe.ninja
@@ -520,7 +531,7 @@ class Watcher:
                 key += f"|{it.sockets}"         # hai món cùng base, khác số lỗ: giá khác nhau
             rec.update(name=it.name, base=it.base, rarity=it.rarity, notes=notes, game=game)
             title = head(it.title, game)
-            wait = [title, "Đang tra giá…"]
+            wait = [title, *UNREAD_LINES] if unread else [title, "Đang tra giá…"]
             sig = crop_sig(img, inner)
             with self.lock:
                 # OCR mất 1–2 giây: tooltip đã đóng hoặc đổi trong lúc đó thì thôi
@@ -535,6 +546,9 @@ class Watcher:
                     rec.update(text=cached[1], shown=True, cached=True)
                     return
                 self._put([region("\n".join(wait), place(tt.box, W, H, wait))])
+            if unread:                      # chưa biết món có gì: không tra, không nhớ
+                rec.update(text=wait, shown=True)
+                return
 
             def put(text):
                 with self.lock:

@@ -54,6 +54,20 @@ class PoeTvCoreTest {
             assertEquals(listOf(t), TooltipFinder.inventoryMarks(listOf(Line(t, 100.0, 1000.0, 300.0, 1030.0))))
     }
 
+    @Test fun unreadTooltipRetriesThenGivesUp() {
+        val r = TooltipFinder.Retries()
+        val hat = listOf("CORPSE BROW", "ANCESTRAL TIARA")
+        assertTrue(r.again(hat, 1000))
+        assertTrue(r.again(listOf("C0RPSE BRCW", "ANCESTRAL TIARA"), 2000))      // OCR sai vài chữ vẫn là món đó
+        assertFalse(r.again(hat, 3000))
+        assertTrue(r.again(hat, 4000))                                           // đã báo rồi thì đếm lại từ đầu
+        assertTrue(r.again(listOf("DOOM LOOP", "RUBY RING"), 5000))              // món khác
+        assertTrue(r.again(listOf("DOOM LOOP", "RUBY RING"), 40_000))            // lâu quá: đếm lại
+        // 70% chiều cao kể từ tiêu đề, không ra ngoài khung hình
+        assertEquals(listOf(633, 189, 1286, 945), TooltipFinder.wideCrop(intArrayOf(816, 189, 1104, 276), 1920, 1080).toList())
+        assertEquals(listOf(1473, 600, 1920, 1080), TooltipFinder.wideCrop(intArrayOf(1700, 600, 1900, 700), 1920, 1080).toList())
+    }
+
     @Test fun gameplayHintsDoNotOpenGate() {
         val l = listOf(Line("X Pick Up", 0.0, 0.0, 10.0, 10.0), Line("Toggle Chat", 0.0, 0.0, 10.0, 10.0))
         assertTrue(TooltipFinder.inventoryMarks(l).isEmpty())
@@ -255,6 +269,7 @@ class PoeTvCoreTest {
                 assertEquals("$name mod $j", m.getString("kind"), it.mods[j].kind)
                 assertEquals("$name mod $j", m.getJSONArray("values").toList().map { (it as Number).toDouble() }, it.mods[j].values)
             }
+            assertEquals("$name unread", e.getBoolean("unread"), it.unread)
             val props = e.getJSONObject("props")
             assertEquals(name, props.keySet(), it.props.keys)
             for (k in props.keySet())

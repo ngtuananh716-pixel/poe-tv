@@ -166,6 +166,8 @@ HAT = [
     ("poe2_hat_khong_khoang", _hat("SENERGY SHIELD: 198", "1136", "+126", "70%", "136%", "+45%", "30%")),
 ]
 SYNTH += [(n, "poe2", t) for n, t in HAT]
+# 01/01/2027: khung hình chỉ đọc được phần đầu tooltip → app tra giá mọi cái mũ ("Min: 1 aug", 100000 món). Phải đọc lại.
+SYNTH.append(("poe2_hat_doc_thieu", "poe2", _tooltip(["Corpse Brow", "Ancestral Tiara"], [["Helmet", "Quality: +20%"]])))
 
 ALL = [(name, game) + sample_lines(name, path) for name, game, path in SAMPLES] + [(n, g) + t for n, g, t in SYNTH]
 for name, game, W, H, lines in ALL:
@@ -186,7 +188,7 @@ for name, game, W, H, lines in ALL:
         it.sockets = sockets.of(it, img[:, :, 0], tt.box)           # ảnh đen: chỉ suy được từ chữ "Exceptional"
         q, notes = query.build(it, status="securable", game=game)
         case["expect"] = {"box": list(tt.box), "header": tt.header, "rarity": it.rarity, "name": it.name, "base": it.base,
-                          "category": it.category, "title": it.title, "sockets": it.sockets,
+                          "category": it.category, "title": it.title, "sockets": it.sockets, "unread": parse.unread(it),
                           "mods": [{"ref": m.ref, "values": m.values, "kind": m.kind} for m in it.mods],
                           "props": it.props, "query": q, "notes": notes,
                           "labels": query.labels(q, it), "filter_lines": filter_lines(query.labels(q, it))}
@@ -196,6 +198,7 @@ for name, game, W, H, lines in ALL:
                                "filter_lines_all": filter_lines(query.labels(qa, it)), "query_strict_base": qs})
         case["expect"]["picks"] = pick_cases(it, game)
     cases.append(case)
+assert [c["name"] for c in cases if c.get("expect", {}).get("unread")] == ["poe2_hat_doc_thieu"]
 for c in cases:
     if c["name"] in dict(HAT):
         assert c["expect"]["labels"]["req"] == ["ES ≥ 178", "Máu ≥ 122", "K.NT ≥ 99"], (c["name"], c["expect"]["labels"])

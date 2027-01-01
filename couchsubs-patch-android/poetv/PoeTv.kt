@@ -39,6 +39,7 @@ object PoeTv {
     private const val SIG = 96
     private const val TEXT_LEVEL = 110
     private const val NO_NINJA = "chưa tải được giá poe.ninja, vài phút nữa thử lại"
+    private val UNREAD_LINES = listOf("Chưa đọc được dòng nào", "Trỏ ra rồi trỏ lại để đọc lại")
     val GAME_NAME = mapOf("poe1" to "PoE1", "poe2" to "PoE2")
     private val FULL = CropRegion(top = 0.0, bottom = 1.0, left = 0.0, right = 1.0)
 
@@ -122,6 +123,7 @@ object PoeTv {
     private var lastCheck = 0L
     private var gap = DETECT_GAP_MS
     private var changedFrames = 0
+    private val retries = TooltipFinder.Retries()    // chỉ luồng nền dùng
     private val recent = HashMap<String, Pair<Long, List<String>>>()
     private var loaded = false
 
@@ -415,16 +417,34 @@ object PoeTv {
                 return
             }
             // 3) Rare/magic: đọc lại vùng tooltip phóng to 2 lần cho đúng từng dòng mod.
-            val tt = if (!TooltipFinder.needsFine(tt0.header, data)) tt0 else {
+            var read = if (!TooltipFinder.needsFine(tt0.header, data)) tt0 else {
                 val c = TooltipFinder.fineCrop(tt0.box, W)
                 val factor = minOf(2.0, 2400.0 / maxOf(c[2] - c[0], c[3] - c[1]).coerceAtLeast(1))
                 val (img, w, h) = PoeOcr.cropScaled(px.nv21, W, c[0], c[1], c[2], c[3], factor)
                 Tooltip(tt0.box, tt0.header, o.read(img, w, h, c[0], c[1], factor))
             }
+            fun parsed(t: Tooltip) = if (TooltipFinder.unidentified(t)) null else Parse.parse(t.header, t.lines, data)
+            var got = parsed(read)
+            if (got?.unread == true) {
+                // chỉ đọc được phần đầu tooltip: đọc kỹ cả vùng bên dưới, vẫn thiếu thì chờ khung hình sau
+                val c = TooltipFinder.wideCrop(read.box, W, H)
+                val factor = minOf(2.0, 2400.0 / maxOf(c[2] - c[0], c[3] - c[1]).coerceAtLeast(1))
+                val (img, w, h) = PoeOcr.cropScaled(px.nv21, W, c[0], c[1], c[2], c[3], factor)
+                val full = TooltipFinder.find(o.read(img, w, h, c[0], c[1], factor), W, H, data)
+                if (full != null && TooltipFinder.sameHeader(full.header, read.header)) {
+                    read = full
+                    got = parsed(full)
+                }
+                if (got?.unread == true && retries.again(read.header, SystemClock.elapsedRealtime())) {
+                    note("${got?.title} → mới đọc được phần đầu, đang đọc lại")
+                    return
+                }
+            }
+            val tt = read
+            val item = got
             val inner = innerBox(tt.box, W, H)
             val sig = bytesSig(px.nv21, W, inner)
-            val skip = if (TooltipFinder.unidentified(tt)) "chưa giám định" else null
-            val item = if (skip != null) null else Parse.parse(tt.header, tt.lines, data)
+            val skip = if (item == null) "chưa giám định" else null
             // gợi ý giữ/bán PoE2 1.0 (ngày 1–21 theo đồng hồ điện thoại) cho món có trong bảng giá 0.5.0
             val planDay = Plan.day(System.currentTimeMillis())
             val planTable = if (j.game == "poe2" && Plan.active(planDay)) data.plan else null
@@ -470,6 +490,16 @@ object PoeTv {
             val key = PriceBox.key(tt) + (item.sockets?.let { n -> "|$n" } ?: "")
             val title = PriceBox.head(item.title, j.game)
             val s = Shown(tt.box, inner, sig, key, false, j.game, W, H)
+            if (item.unread) {          // chưa biết món có gì: không tra, không nhớ
+                synchronized(lock) {
+                    if (j.stale) return
+                    shown = s
+                    changedFrames = 0
+                    s.price(listOf(title) + UNREAD_LINES)
+                }
+                note("${item.title} → ${UNREAD_LINES.joinToString(". ")}")
+                return
+            }
             synchronized(lock) {
                 if (j.stale) return
                 shown = s
