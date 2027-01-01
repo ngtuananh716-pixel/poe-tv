@@ -104,7 +104,7 @@ fun PickDialog(initial: PoeTv.PickRecord, onClose: () -> Unit) {
                 if (rows.isNotEmpty() || nones > 0) {
                     Text(title, style = Tokens.Type.caption, color = Tokens.Color.secondary, modifier = Modifier.padding(top = 6.dp))
                     for (r in rows) {
-                        val shown = if (r.section == "base" && r.key != "ilvl") null else Pick.showMin(pn, r)
+                        val shown = if (r.key == "base") null else Pick.showMin(pn, r)
                         val txt = if (shown == null || !r.enabled || r.eq) null else texts[r.key] ?: PriceBox.g(shown.toDouble())
                         PickRowView(r, on[r.key] == true, txt, if (r.eq && shown != null) "= ${PriceBox.g(shown.toDouble())}" else null,
                             onCheck = { v -> sel = sel.copy(on = sel.on + (r.key to v)) },

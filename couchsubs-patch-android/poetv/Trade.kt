@@ -106,7 +106,7 @@ class Trade(val game: String, private val http: OkHttpClient = DEFAULT_CLIENT) {
         private set
     private val limits = HashMap<String, Limiter>()          // mỗi loại lệnh (search, fetch, exchange) một giới hạn riêng
     private val cache = HashMap<String, Pair<Double, Found>>()
-    private val xcache = HashMap<String, Pair<Double, Pair<Map<String, Double>, Int>>>()
+    private val xcache = HashMap<String, Pair<Double, Map<String, Double>>>()
     private var ratesAt = 0.0
     private var ratesVal: Map<String, Double>? = null
 
@@ -212,23 +212,9 @@ class Trade(val game: String, private val http: OkHttpClient = DEFAULT_CLIENT) {
 
     /**
      * Sàn trao đổi (như exchange của bản Python): giá rẻ nhất mỗi món [tag], tính bằng từng loại tiền chính của game
-     * (PoE1 chaos/divine, PoE2 exalted/divine). 1 lần gọi là có giá, không cần bước fetch.
+     * (PoE1 chaos/divine, PoE2 exalted/divine), nhớ [CACHE_TTL] giây. 1 lần gọi là có giá, không cần bước fetch.
      */
-    fun exchangeBest(tag: String, status: String = "online"): Map<String, Double> = exchangeOffers(tag, status).first
-
-    /** Đồ bán theo lô trên sàn trao đổi: giá rẻ nhất mỗi loại tiền, số người bán, có phải tính cả người offline. */
-    class Bulk(val best: Map<String, Double>, val sellers: Int, val offline: Boolean)
-
-    /** Như exchange_any của bản Python: không ai online bán thì tính cả người offline. */
-    fun exchangeBulk(tag: String): Bulk {
-        val on = exchangeOffers(tag, "online")
-        if (on.first.isNotEmpty()) return Bulk(on.first, on.second, false)
-        val any = exchangeOffers(tag, "any")
-        return Bulk(any.first, any.second, true)
-    }
-
-    /** (giá rẻ nhất mỗi loại tiền, số lời rao hợp lệ), nhớ [CACHE_TTL] giây. */
-    private fun exchangeOffers(tag: String, status: String): Pair<Map<String, Double>, Int> {
+    fun exchangeBest(tag: String, status: String = "online"): Map<String, Double> {
         val lg = pickLeague()
         val have = JSONArray()
         for (c in MAIN_CURRENCY.getValue(game)) if (c != tag) have.put(c)          // không đổi divine lấy chính divine
@@ -240,7 +226,6 @@ class Trade(val game: String, private val http: OkHttpClient = DEFAULT_CLIENT) {
         synchronized(this) { xcache[key]?.let { (at, r) -> if (now() - at < CACHE_TTL) return r } }
         val res = call("exchange", post(path("exchange", lg), body))
         val best = HashMap<String, Double>()
-        var n = 0
         val result = res.optJSONObject("result")
         if (result != null) for (k in result.keys()) {
             val offers = result.optJSONObject(k)?.optJSONObject("listing")?.optJSONArray("offers") ?: continue
@@ -252,37 +237,32 @@ class Trade(val game: String, private val http: OkHttpClient = DEFAULT_CLIENT) {
             val each = ex.optDouble("amount", Double.NaN) / itemAmount
             val cur = ex.optString("currency")
             if (each.isNaN() || cur.isEmpty()) continue
-            n++
             val was = best[cur]
             if (was == null || each < was) best[cur] = each
         }
-        val out = best to n
-        synchronized(this) { xcache[key] = now() to out }
-        return out
+        synchronized(this) { xcache[key] = now() to best }
+        return best
     }
 
     /** Như [exchangeBest]; không ai online bán thì tính cả người offline. */
     fun exchangeAnyBest(tag: String): Map<String, Double> = exchangeBest(tag, "online").ifEmpty { exchangeBest(tag, "any") }
 
     /**
-     * Giá các loại tiền tính bằng tiền nhỏ của game (PoE1: chaos, PoE2: exalted), lấy trên sàn trao đổi của league,
-     * nhớ 30 phút (như get_rates của bản Python). Không lấy được thì null (ô giá hiện giá phổ biến như cũ).
+     * Giá các loại tiền tính bằng tiền nhỏ của game (PoE1: chaos, PoE2: exalted), như get_rates của bản Python. Không lấy
+     * được thì null (ô giá hiện giá phổ biến như cũ).
+     * PoE2: lấy ở bảng giá poe.ninja [ninja], vì sàn trao đổi của trade2 chỉ trả lời khi đã đăng nhập (01/01/2027: lỗi
+     * 401). PoE1: lấy trên sàn trao đổi của league, nhớ 30 phút.
      */
-    fun rates(): Map<String, Double>? {
-        synchronized(this) { if (ratesAt > 0 && now() - ratesAt < RATE_TTL) return ratesVal }
+    fun rates(ninja: Ninja?): Map<String, Double>? {
+        if (game == "poe2") return ninja?.table()?.rates()
+        synchronized(this) { if (ratesAt > 0 && now() - ratesAt < (if (ratesVal != null) RATE_TTL else RATE_RETRY)) return ratesVal }
         val (small, big) = MAIN_CURRENCY.getValue(game)
         var out: Map<String, Double>? = null
-        val b = exchangeAnyBest(big)[small]
-        if (b != null && b > 0) {
-            val r = linkedMapOf(small to 1.0, big to b)
-            if (game == "poe2") {
-                try {                                     // PoE2 vẫn có người rao giá bằng chaos
-                    exchangeAnyBest("chaos")[small]?.takeIf { it > 0 }?.let { r["chaos"] = it }
-                } catch (e: Exception) { }
-            }
-            out = r
+        try {
+            exchangeAnyBest(big)[small]?.takeIf { it > 0 }?.let { b -> out = mapOf(small to 1.0, big to b) }
+        } finally {
+            synchronized(this) { ratesAt = now(); ratesVal = out }
         }
-        synchronized(this) { ratesAt = now(); ratesVal = out }
         return out
     }
 
@@ -290,6 +270,8 @@ class Trade(val game: String, private val http: OkHttpClient = DEFAULT_CLIENT) {
         /** Tiền nhỏ, tiền lớn của mỗi game (để quy giá). */
         val MAIN_CURRENCY = mapOf("poe1" to listOf("chaos", "divine"), "poe2" to listOf("exalted", "divine"))
         const val RATE_TTL = 1800.0
+        /** Không lấy được tỉ giá: bấy nhiêu giây sau mới thử lại. */
+        const val RATE_RETRY = 300.0
         const val BASE = "https://www.pathofexile.com"
         const val USER_AGENT = "poe-tv-pricecheck/0.1 (personal console price check)"
         const val CACHE_TTL = 600.0

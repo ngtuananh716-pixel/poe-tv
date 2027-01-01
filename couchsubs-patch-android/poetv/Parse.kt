@@ -24,11 +24,17 @@ class Item {
     var corrupted = false
     var foulborn = false
     val mutated = ArrayList<Mutated>()
+    /** Đồ trắng PoE2: giá nằm ở base, số lỗ rune, quality. */
+    var white = false
+    /** Đồ trắng PoE2 tên có chữ "Exceptional". */
+    var exceptional = false
+    /** Đồ trắng PoE2: số lỗ rune ([Sockets.of] đếm trên hình), null = không biết. */
+    var sockets: Int? = null
 
     /** Tên ngắn để hiện: unique thì tên riêng, đồ khác thì loại đồ. */
     val title: String
         get() = if (rarity == "Unique" && name.isNotEmpty()) (if (foulborn) "Foulborn " else "") + name
-        else base.ifEmpty { name.ifEmpty { "?" } }
+        else base.ifEmpty { name.ifEmpty { "?" } } + if (white) " (trắng)" else ""
 
     private fun avg(key: String): Double {
         val v = props[key] ?: return 0.0
@@ -183,7 +189,11 @@ object Parse {
             val o = data.findOther(h)
             when {
                 g != null -> { it.rarity = "Gem"; it.name = g; it.base = g }
-                b != null -> { it.rarity = "Normal"; it.base = b.name; it.category = b.category }
+                b != null -> {
+                    it.rarity = "Normal"; it.base = b.name; it.category = b.category
+                    it.white = data.game == "poe2"
+                    it.exceptional = it.white && data.isExceptional(h)
+                }
                 o != null -> { it.rarity = "Other"; it.name = o.name; it.base = o.name }
                 else -> {
                     val bi = data.findBaseIn(h)
@@ -236,7 +246,8 @@ object Parse {
 
         // khối mod đầu tiên là implicit nếu còn khối mod khác phía sau
         for ((i, sec) in modSecs.withIndex()) {
-            val kind0 = if (modSecs.size > 1 && i == 0 && it.rarity != "Gem") "implicit" else "explicit"
+            // đồ trắng không có mod nào ngoài dòng có sẵn của base
+            val kind0 = if (it.white || modSecs.size > 1 && i == 0 && it.rarity != "Gem") "implicit" else "explicit"
             for ((sm, score, txt) in sec) {
                 // dòng trong khối đầu mà trade chỉ có mã enchant (không có mã implicit): enchant, ví dụ 3 dòng đầu của
                 // cluster jewel (số passive, loại passive nhỏ, số ô jewel)

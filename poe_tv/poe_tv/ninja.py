@@ -58,12 +58,12 @@ def about(price: str) -> str:
     return price if price[0] == "<" else "≈ " + price
 
 
-def rate_ex(o: dict) -> float:
-    """1 Divine = bấy nhiêu Exalted (0 = không ghi) trong một phản hồi của poe.ninja."""
+def rate(o: dict, currency: str = "exalted") -> float:
+    """1 Divine = bấy nhiêu Exalted hoặc Chaos (0 = không ghi) trong một phản hồi của poe.ninja."""
     core = o.get("core") or {}
     if core.get("primary") != "divine":
         raise ValueError("poe.ninja đổi đơn vị giá")
-    return float((core.get("rates") or {}).get("exalted") or 0)
+    return float((core.get("rates") or {}).get(currency) or 0)
 
 
 def split(text: str) -> tuple[str, int | None]:
@@ -92,16 +92,25 @@ class Table:
 
     def __init__(self, responses: list[dict], known=(), at: float | None = None):
         self.at = time.time() if at is None else at
-        self.ex = 0.0                    # 1 Divine = bấy nhiêu Exalted
+        self.ex = self.chaos = 0.0       # 1 Divine = bấy nhiêu Exalted, bấy nhiêu Chaos
         self.entries: dict[tuple[str, int | None], Entry] = {}
         for o in responses:
-            self.ex = rate_ex(o) or self.ex
+            self.ex, self.chaos = rate(o) or self.ex, rate(o, "chaos") or self.chaos
             names = {i["id"]: i.get("name") for i in o.get("items") or []}
             for l in o.get("lines") or []:
                 name, v = names.get(l.get("id")), l.get("primaryValue")
                 if name and v and v > 0:
                     self.entries.setdefault(split(name), Entry(name, float(v), float(l.get("volumePrimaryValue") or 0)))
         self.names = sorted({k[0] for k in self.entries} | set(known))
+
+    def rates(self) -> dict | None:
+        """Giá 1 Exalted, Divine, Chaos tính bằng Exalted (để quy giá trên trang trade về một loại tiền)."""
+        if not self.ex:
+            return None
+        r = {"exalted": 1.0, "divine": self.ex}
+        if self.chaos:
+            r["chaos"] = self.ex / self.chaos
+        return r
 
     def resolve(self, text: str) -> str | None:
         """Tên (chữ cái thường) đã biết khớp với chữ OCR, None nếu không phải tên đồ theo lô."""
@@ -153,7 +162,7 @@ class UniqueTable:
         self.ex = 0.0
         self.rows: dict[str, dict[str, Unique]] = {}        # chữ cái của tên → chữ cái của base → giá
         for o in responses:
-            self.ex = rate_ex(o) or self.ex
+            self.ex = rate(o) or self.ex
             for l in o.get("lines") or []:
                 name, base, v = l.get("name"), l.get("baseType") or "", l.get("primaryValue")
                 if name and v and v > 0:

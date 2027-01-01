@@ -8,7 +8,7 @@ from statistics import median
 from rapidfuzz import fuzz
 
 from . import ocr
-from .data import ARMOUR, JEWELLERY, WEAPON, Data, letters, unique_fits
+from .data import ARMOUR, JEWELLERY, WEAPON, Data, letters, unique_fits, white_prefix
 
 PROP_PATTERNS = {
     "quality": r"^QUALITY",
@@ -101,13 +101,16 @@ class Item:
     corrupted: bool = False
     foulborn: bool = False      # unique "Foulborn …": có một dòng mod đột biến (từ 3.26)
     mutated: list = field(default_factory=list)   # dòng đột biến nhận ra qua màu hồng: [(StatMatch, values, text)]
+    white: bool = False         # đồ trắng PoE2: giá nằm ở base, số lỗ rune, quality
+    exceptional: bool = False   # đồ trắng PoE2 tên có chữ "Exceptional"
+    sockets: int | None = None  # đồ trắng PoE2: số lỗ rune (sockets.of đếm trên hình), None = không biết
 
     @property
     def title(self):
         """Tên ngắn để hiện: unique thì tên riêng, đồ khác thì loại đồ."""
         if self.rarity == "Unique" and self.name:
             return ("Foulborn " if self.foulborn else "") + self.name
-        return self.base or self.name or "?"
+        return (self.base or self.name or "?") + (" (trắng)" if self.white else "")
 
     # ----- chỉ số tính sẵn cho vũ khí -----
     def _avg(self, key):
@@ -194,6 +197,8 @@ def parse(header: list[str], lines: list[ocr.Line], data: Data) -> Item:
             it.rarity, it.name, it.base = "Gem", g, g
         elif b:
             it.rarity, it.base, it.category = "Normal", b["name"], b["category"]
+            it.white = getattr(data, "game", "poe1") == "poe2"
+            it.exceptional = it.white and letters(h) not in data.bases and white_prefix(letters(h)) == "exceptional"
         elif o:
             it.rarity, it.name, it.base = "Other", o[0], o[0]
         else:
@@ -252,7 +257,8 @@ def parse(header: list[str], lines: list[ocr.Line], data: Data) -> Item:
 
     # khối mod đầu tiên sau yêu cầu cấp độ là implicit nếu còn khối mod khác phía sau
     for i, sec in enumerate(mod_secs):
-        kind0 = "implicit" if (len(mod_secs) > 1 and i == 0 and it.rarity != "Gem") else "explicit"
+        # đồ trắng không có mod nào ngoài dòng có sẵn của base
+        kind0 = "implicit" if it.white or (len(mod_secs) > 1 and i == 0 and it.rarity != "Gem") else "explicit"
         for sm, score, txt in sec:
             ids = sm.trade_ids or {}
             # dòng trong khối đầu mà trade chỉ có mã enchant (không có mã implicit): enchant, ví dụ 3 dòng đầu của

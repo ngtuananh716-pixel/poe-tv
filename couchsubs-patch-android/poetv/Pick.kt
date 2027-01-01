@@ -20,7 +20,7 @@ class PickRow(
 class PickPanel(
     val game: String, val title: String, val rarity: String, val base: String, val strict: Boolean,
     val allLines: Boolean, val rng: Double, val rows: List<PickRow>, val slots: Int, val nExplicit: Int,
-    val corrupted: Boolean, val category: String?,
+    val corrupted: Boolean, val category: String?, val white: Boolean = false,
 ) {
     var m0 = 0
         internal set
@@ -89,14 +89,19 @@ object Pick {
             val v = v0.toLong().toDouble()
             rows.add(row("ilvl", "base", "Item level ${PriceBox.g(v)}", it.rarity == "Normal" || it.rarity == "Magic", raw = v, exact = true))
         }
+        val white = it.white
+        if (white) {
+            it.sockets?.takeIf { n -> n > 0 }?.let { n -> rows.add(row("sockets", "base", "Lỗ rune $n", true, raw = n.toDouble(), exact = true)) }
+            it.props["quality"]?.firstOrNull()?.let { v -> rows.add(row("quality", "base", "Quality ${PriceBox.g(v)}%", true, raw = v, pct = true)) }
+        }
         if (weapon) {
             for ((k, name, v) in listOf(Triple("g_pdps", "pDPS", it.pdps), Triple("g_edps", "eDPS", it.edps)))
-                if (v > 0) rows.add(row(k, "gear", "$name ${Math.floor(v).toLong()}", v >= 30, raw = v))
+                if (v > 0) rows.add(row(k, "gear", "$name ${Math.floor(v).toLong()}", v >= 30 && !white, raw = v))
         }
         if (armour) {
             for ((prop, k, name) in listOf(Triple("armour", "g_ar", "Giáp"), Triple("evasion", "g_ev", "Né"), Triple("es", "g_es", "ES"))) {
                 val v = it.props[prop]?.firstOrNull() ?: continue
-                rows.add(row(k, "gear", "$name ${PriceBox.g(v)}", true, raw = v))
+                rows.add(row(k, "gear", "$name ${PriceBox.g(v)}", !white, raw = v))
             }
         }
 
@@ -197,7 +202,7 @@ object Pick {
         }
         val slots = (if (it.category in JEWELS) JEWEL_SLOTS else SLOTS)[it.rarity] ?: 0
         val pn = PickPanel(game, it.title, it.rarity, it.base, strict, allLines, rng, rows,
-            maxOf(slots, nExpl), nExpl, it.corrupted, it.category)
+            maxOf(slots, nExpl), nExpl, it.corrupted, it.category, white)
         pn.fallback = fallback
         val m0 = pool(pn, selOn(pn, null), emptyMap()).first.size
         pn.m0 = m0
@@ -295,17 +300,16 @@ object Pick {
             if (!flt.has("misc_filters")) flt.put("misc_filters", JSONObject().put("filters", JSONObject()))
             return flt.getJSONObject("misc_filters").getJSONObject("filters")
         }
-        if (pn.corrupted) misc().put("corrupted", JSONObject().put("option", "true"))
-        var ilvl: Number? = null
-        rows["ilvl"]?.let { r -> if (on["ilvl"] == true) { ilvl = minOf(pn, r, edit); misc().put("ilvl", JSONObject().put("min", ilvl)) } }
+        if (pn.corrupted || pn.white) misc().put("corrupted", JSONObject().put("option", if (pn.corrupted) "true" else "false"))
         if (on["base"] == true && it.base.isNotEmpty()) qq.put("type", it.base)
         val cat = PoeData.tradeCategory(it.category, pn.game)
-        val tf = JSONObject().put("rarity", JSONObject().put("option", "nonunique"))
+        val tf = JSONObject().put("rarity", JSONObject().put("option", if (pn.white) "normal" else "nonunique"))
         if (cat != null) tf.put("category", JSONObject().put("option", cat)) else qq.put("type", it.base)
         flt.put("type_filters", JSONObject().put("filters", tf))
         if (qq.optString("type").isNotEmpty()) req.add("Base: ${qq.getString("type")}")
         val wf = JSONObject()
-        for ((k, tk, name) in listOf(Triple("g_pdps", "pdps", "pDPS"), Triple("g_edps", "edps", "eDPS"))) {
+        for ((k, tk, name) in listOf(Triple("g_pdps", "pdps", "pDPS"), Triple("g_edps", "edps", "eDPS"),
+                Triple("sockets", "rune_sockets", "Lỗ rune"))) {
             val r = rows[k] ?: continue
             if (on[k] != true) continue
             val v = minOf(pn, r, edit)
@@ -313,8 +317,17 @@ object Pick {
             req.add("$name ≥ ${num(v)}")
         }
         if (wf.length() > 0) flt.put(if (poe2) "equipment_filters" else "weapon_filters", JSONObject().put("filters", wf))
-        ilvl?.let { v -> req.add("iLvl ≥ ${num(v)}") }
-        if (pn.corrupted) req.add("Corrupted")
+        rows["quality"]?.takeIf { on["quality"] == true }?.let { r ->
+            val v = minOf(pn, r, edit)
+            tf.put("quality", JSONObject().put("min", v))
+            req.add("Quality ≥ ${num(v)}%")
+        }
+        rows["ilvl"]?.takeIf { on["ilvl"] == true }?.let { r ->
+            val v = minOf(pn, r, edit)
+            (if (poe2) tf else misc()).put("ilvl", JSONObject().put("min", v))
+            req.add("iLvl ≥ ${num(v)}")
+        }
+        if (pn.corrupted) req.add("Corrupted") else if (pn.white) req.add("Không corrupt")
 
         for (r in pn.rows) {                       // enchant, notable: bắt buộc, theo thứ tự dòng
             val rid = r.id

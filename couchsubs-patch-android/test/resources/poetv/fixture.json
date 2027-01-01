@@ -256,6 +256,7 @@
     "base": "Heavy Belt",
     "category": "Belt",
     "title": "Heavy Belt",
+    "sockets": null,
     "mods": [
      {
       "ref": "+# to Strength",
@@ -2611,6 +2612,7 @@
     "base": "Foul Staff",
     "category": "Warstaff",
     "title": "Foul Staff",
+    "sockets": null,
     "mods": [
      {
       "ref": "#% Chance to Block Attack Damage",
@@ -5210,6 +5212,7 @@
     "base": "Awl",
     "category": "Claw",
     "title": "Wildslash",
+    "sockets": null,
     "mods": [
      {
       "ref": "Grants # Life per Enemy Hit",
@@ -5623,6 +5626,7 @@
     "base": "Tribal Mask",
     "category": "Helmet",
     "title": "The Vertex",
+    "sockets": null,
     "mods": [
      {
       "ref": "Minions have #% increased maximum Life",
@@ -5926,6 +5930,7 @@
     "base": "Detailed Mitts",
     "category": "Gloves",
     "title": "Detailed Mitts",
+    "sockets": null,
     "mods": [
      {
       "ref": "#% increased Accuracy Rating",
@@ -8161,6 +8166,7 @@
     "base": "Utility Belt",
     "category": "Belt",
     "title": "Utility Belt",
+    "sockets": null,
     "mods": [
      {
       "ref": "Has # Charm Slot",
@@ -10451,6 +10457,7 @@
     "base": "Preserved Collarbone",
     "category": null,
     "title": "Preserved Collarbone",
+    "sockets": null,
     "mods": [],
     "props": {
      "stack": [
@@ -10634,6 +10641,7 @@
     "base": "Runeforged Blades",
     "category": null,
     "title": "Runeforged Blades",
+    "sockets": null,
     "mods": [],
     "props": {
      "level": [
@@ -10843,6 +10851,7 @@
     "base": "Remnants of Kalguur",
     "category": null,
     "title": "Remnants of Kalguur",
+    "sockets": null,
     "mods": [],
     "props": {
      "level": [
@@ -11074,6 +11083,7 @@
     "base": "Threaded Shoes",
     "category": "Boots",
     "title": "Beetlebite",
+    "sockets": null,
     "mods": [
      {
       "ref": "Grants Skill: Level # Beetle Swarm",
@@ -11312,6 +11322,7 @@
     "base": "Ancestor Tower Shield",
     "category": "Shield",
     "title": "Ancestor Tower Shield",
+    "sockets": null,
     "mods": [
      {
       "ref": "# to maximum Life",
@@ -13530,6 +13541,7 @@
     "base": "Titan Mitts",
     "category": "Gloves",
     "title": "Caged Mammoth",
+    "sockets": null,
     "mods": [
      {
       "ref": "#% increased Attack Speed",
@@ -13628,6 +13640,8083 @@
      }
     },
     "picks": []
+   }
+  },
+  {
+   "name": "poe2_ritual_favours",
+   "game": "poe2",
+   "width": 1920,
+   "height": 1080,
+   "marks": [
+    "Reroll Favours"
+   ],
+   "weak": true,
+   "titles": [],
+   "lines": [
+    {
+     "text": "Fellflight",
+     "x0": 890.0,
+     "y0": 150.0,
+     "x1": 1030.0,
+     "y1": 180.0
+    },
+    {
+     "text": "Stellar Amulet",
+     "x0": 862.0,
+     "y0": 190.0,
+     "x1": 1058.0,
+     "y1": 220.0
+    },
+    {
+     "text": "Amulet",
+     "x0": 918.0,
+     "y0": 250.0,
+     "x1": 1002.0,
+     "y1": 280.0
+    },
+    {
+     "text": "Requires: Level 60",
+     "x0": 834.0,
+     "y0": 306.0,
+     "x1": 1086.0,
+     "y1": 336.0
+    },
+    {
+     "text": "+14 to all Attributes",
+     "x0": 813.0,
+     "y0": 362.0,
+     "x1": 1107.0,
+     "y1": 392.0
+    },
+    {
+     "text": "+20% to Chaos Resistance",
+     "x0": 792.0,
+     "y0": 418.0,
+     "x1": 1128.0,
+     "y1": 448.0
+    },
+    {
+     "text": "Reroll Favours",
+     "x0": 202.0,
+     "y0": 1030.0,
+     "x1": 398.0,
+     "y1": 1060.0
+    }
+   ],
+   "expect": {
+    "box": [
+     753,
+     139,
+     1166,
+     458
+    ],
+    "header": [
+     "Fellflight",
+     "Stellar Amulet"
+    ],
+    "rarity": "Unique",
+    "name": "Fellflight",
+    "base": "Stellar Amulet",
+    "category": "Amulet",
+    "title": "Fellflight",
+    "sockets": null,
+    "mods": [],
+    "props": {
+     "requires": [
+      60.0
+     ]
+    },
+    "query": {
+     "query": {
+      "status": {
+       "option": "securable"
+      },
+      "filters": {},
+      "stats": [
+       {
+        "type": "and",
+        "filters": []
+       }
+      ],
+      "name": "Fellflight",
+      "type": "Stellar Amulet"
+     },
+     "sort": {
+      "price": "asc"
+     }
+    },
+    "notes": [],
+    "labels": {
+     "req": [],
+     "count": [],
+     "need": 0,
+     "of": 0
+    },
+    "filter_lines": [],
+    "query_all": {
+     "query": {
+      "status": {
+       "option": "securable"
+      },
+      "filters": {},
+      "stats": [
+       {
+        "type": "and",
+        "filters": []
+       }
+      ],
+      "name": "Fellflight",
+      "type": "Stellar Amulet"
+     },
+     "sort": {
+      "price": "asc"
+     }
+    },
+    "labels_all": {
+     "req": [],
+     "count": [],
+     "need": 0,
+     "of": 0
+    },
+    "filter_lines_all": [],
+    "query_strict_base": {
+     "query": {
+      "status": {
+       "option": "securable"
+      },
+      "filters": {},
+      "stats": [
+       {
+        "type": "and",
+        "filters": []
+       }
+      ],
+      "name": "Fellflight",
+      "type": "Stellar Amulet"
+     },
+     "sort": {
+      "price": "asc"
+     }
+    },
+    "picks": []
+   }
+  },
+  {
+   "name": "poe2_white_exceptional",
+   "game": "poe2",
+   "width": 1920,
+   "height": 1080,
+   "marks": [
+    "Manage Sockets"
+   ],
+   "weak": false,
+   "titles": [],
+   "lines": [
+    {
+     "text": "Exceptional Elegant Crossbow",
+     "x0": 764.0,
+     "y0": 150.0,
+     "x1": 1156.0,
+     "y1": 180.0
+    },
+    {
+     "text": "Crossbow",
+     "x0": 904.0,
+     "y0": 210.0,
+     "x1": 1016.0,
+     "y1": 240.0
+    },
+    {
+     "text": "Quality: +14%",
+     "x0": 869.0,
+     "y0": 246.0,
+     "x1": 1051.0,
+     "y1": 276.0
+    },
+    {
+     "text": "Physical Damage: 27-127",
+     "x0": 799.0,
+     "y0": 282.0,
+     "x1": 1121.0,
+     "y1": 312.0
+    },
+    {
+     "text": "Critical Hit Chance: 8.50%",
+     "x0": 778.0,
+     "y0": 318.0,
+     "x1": 1142.0,
+     "y1": 348.0
+    },
+    {
+     "text": "Attacks per Second: 1.55",
+     "x0": 792.0,
+     "y0": 354.0,
+     "x1": 1128.0,
+     "y1": 384.0
+    },
+    {
+     "text": "Reload Time: 0.85",
+     "x0": 841.0,
+     "y0": 390.0,
+     "x1": 1079.0,
+     "y1": 420.0
+    },
+    {
+     "text": "Requires: Level 78, 89 Str, 89 Dex",
+     "x0": 722.0,
+     "y0": 446.0,
+     "x1": 1198.0,
+     "y1": 476.0
+    },
+    {
+     "text": "Bolts Pierce 1 additional Target",
+     "x0": 736.0,
+     "y0": 502.0,
+     "x1": 1184.0,
+     "y1": 532.0
+    },
+    {
+     "text": "Manage Sockets",
+     "x0": 202.0,
+     "y0": 1030.0,
+     "x1": 398.0,
+     "y1": 1060.0
+    }
+   ],
+   "expect": {
+    "box": [
+     683,
+     139,
+     1236,
+     542
+    ],
+    "header": [
+     "Exceptional Elegant Crossbow"
+    ],
+    "rarity": "Normal",
+    "name": "",
+    "base": "Elegant Crossbow",
+    "category": "Crossbow",
+    "title": "Elegant Crossbow (trắng)",
+    "sockets": 3,
+    "mods": [
+     {
+      "ref": "Bolts Pierce # additional target",
+      "values": [
+       1.0
+      ],
+      "kind": "implicit"
+     }
+    ],
+    "props": {
+     "quality": [
+      14.0
+     ],
+     "phys": [
+      27.0,
+      127.0
+     ],
+     "crit": [
+      8.5
+     ],
+     "aps": [
+      1.55
+     ],
+     "reload": [
+      0.85
+     ],
+     "requires": [
+      78.0,
+      89.0,
+      89.0
+     ]
+    },
+    "query": {
+     "query": {
+      "status": {
+       "option": "securable"
+      },
+      "filters": {
+       "misc_filters": {
+        "filters": {
+         "corrupted": {
+          "option": "false"
+         }
+        }
+       },
+       "type_filters": {
+        "filters": {
+         "rarity": {
+          "option": "normal"
+         },
+         "category": {
+          "option": "weapon.crossbow"
+         },
+         "quality": {
+          "min": 12
+         }
+        }
+       },
+       "equipment_filters": {
+        "filters": {
+         "rune_sockets": {
+          "min": 3
+         }
+        }
+       }
+      },
+      "stats": [
+       {
+        "type": "and",
+        "filters": []
+       }
+      ],
+      "type": "Elegant Crossbow"
+     },
+     "sort": {
+      "price": "asc"
+     }
+    },
+    "notes": [],
+    "labels": {
+     "req": [
+      "Base: Elegant Crossbow",
+      "Lỗ rune ≥ 3",
+      "Quality ≥ 12%",
+      "Không corrupt"
+     ],
+     "count": [],
+     "need": 0,
+     "of": 0
+    },
+    "filter_lines": [
+     "Lọc:",
+     "• Base: Elegant Crossbow",
+     "• Lỗ rune ≥ 3",
+     "• Quality ≥ 12%",
+     "• Không corrupt"
+    ],
+    "query_all": {
+     "query": {
+      "status": {
+       "option": "securable"
+      },
+      "filters": {
+       "misc_filters": {
+        "filters": {
+         "corrupted": {
+          "option": "false"
+         }
+        }
+       },
+       "type_filters": {
+        "filters": {
+         "rarity": {
+          "option": "normal"
+         },
+         "category": {
+          "option": "weapon.crossbow"
+         },
+         "quality": {
+          "min": 12
+         }
+        }
+       },
+       "equipment_filters": {
+        "filters": {
+         "rune_sockets": {
+          "min": 3
+         }
+        }
+       }
+      },
+      "stats": [
+       {
+        "type": "and",
+        "filters": []
+       }
+      ],
+      "type": "Elegant Crossbow"
+     },
+     "sort": {
+      "price": "asc"
+     }
+    },
+    "labels_all": {
+     "req": [
+      "Base: Elegant Crossbow",
+      "Lỗ rune ≥ 3",
+      "Quality ≥ 12%",
+      "Không corrupt"
+     ],
+     "count": [],
+     "need": 0,
+     "of": 0
+    },
+    "filter_lines_all": [
+     "Lọc:",
+     "• Base: Elegant Crossbow",
+     "• Lỗ rune ≥ 3",
+     "• Quality ≥ 12%",
+     "• Không corrupt"
+    ],
+    "query_strict_base": {
+     "query": {
+      "status": {
+       "option": "securable"
+      },
+      "filters": {
+       "misc_filters": {
+        "filters": {
+         "corrupted": {
+          "option": "false"
+         }
+        }
+       },
+       "type_filters": {
+        "filters": {
+         "rarity": {
+          "option": "normal"
+         },
+         "category": {
+          "option": "weapon.crossbow"
+         },
+         "quality": {
+          "min": 14
+         }
+        }
+       },
+       "equipment_filters": {
+        "filters": {
+         "rune_sockets": {
+          "min": 3
+         }
+        }
+       }
+      },
+      "stats": [
+       {
+        "type": "and",
+        "filters": []
+       }
+      ],
+      "type": "Elegant Crossbow"
+     },
+     "sort": {
+      "price": "asc"
+     }
+    },
+    "picks": [
+     {
+      "mode": {
+       "strict": false,
+       "by_base": false,
+       "all_lines": false
+      },
+      "rows": [
+       {
+        "key": "base",
+        "section": "base",
+        "text": "Đúng base: Elegant Crossbow",
+        "on": true,
+        "enabled": true,
+        "tag": null,
+        "show_min": null
+       },
+       {
+        "key": "sockets",
+        "section": "base",
+        "text": "Lỗ rune 3",
+        "on": true,
+        "enabled": true,
+        "tag": null,
+        "show_min": 3
+       },
+       {
+        "key": "quality",
+        "section": "base",
+        "text": "Quality 14%",
+        "on": true,
+        "enabled": true,
+        "tag": null,
+        "show_min": 12
+       },
+       {
+        "key": "g_pdps",
+        "section": "gear",
+        "text": "pDPS 119",
+        "on": false,
+        "enabled": true,
+        "tag": null,
+        "show_min": 107
+       }
+      ],
+      "slots": 0,
+      "n_explicit": 0,
+      "need": 0,
+      "m0": 0,
+      "builds": [
+       {
+        "sel": {
+         "on": {},
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "weapon.crossbow"
+             },
+             "quality": {
+              "min": 12
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "rune_sockets": {
+              "min": 3
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Elegant Crossbow"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Elegant Crossbow",
+          "Lỗ rune ≥ 3",
+          "Quality ≥ 12%",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true,
+          "sockets": true,
+          "quality": true,
+          "g_pdps": false
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "weapon.crossbow"
+             },
+             "quality": {
+              "min": 12
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "rune_sockets": {
+              "min": 3
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Elegant Crossbow"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Elegant Crossbow",
+          "Lỗ rune ≥ 3",
+          "Quality ≥ 12%",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true,
+          "sockets": true,
+          "quality": true,
+          "g_pdps": false
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "weapon.crossbow"
+             },
+             "quality": {
+              "min": 12
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "rune_sockets": {
+              "min": 3
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Elegant Crossbow"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Elegant Crossbow",
+          "Lỗ rune ≥ 3",
+          "Quality ≥ 12%",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true,
+          "sockets": true,
+          "quality": true,
+          "g_pdps": false
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "weapon.crossbow"
+             },
+             "quality": {
+              "min": 12
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "rune_sockets": {
+              "min": 3
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Elegant Crossbow"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Elegant Crossbow",
+          "Lỗ rune ≥ 3",
+          "Quality ≥ 12%",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "g_pdps": true
+         },
+         "edit": {
+          "g_pdps": 112
+         },
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "weapon.crossbow"
+             },
+             "quality": {
+              "min": 12
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "pdps": {
+              "min": 112
+             },
+             "rune_sockets": {
+              "min": 3
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Elegant Crossbow"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Elegant Crossbow",
+          "pDPS ≥ 112",
+          "Lỗ rune ≥ 3",
+          "Quality ≥ 12%",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "g_pdps": true
+         },
+         "edit": {
+          "g_pdps": 112
+         },
+         "need": 1
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "weapon.crossbow"
+             },
+             "quality": {
+              "min": 12
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "pdps": {
+              "min": 112
+             },
+             "rune_sockets": {
+              "min": 3
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Elegant Crossbow"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Elegant Crossbow",
+          "pDPS ≥ 112",
+          "Lỗ rune ≥ 3",
+          "Quality ≥ 12%",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "sockets": false,
+          "g_ar": true
+         },
+         "edit": {
+          "quality": 20,
+          "ilvl": 75
+         },
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "weapon.crossbow"
+             },
+             "quality": {
+              "min": 20
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Elegant Crossbow"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Elegant Crossbow",
+          "Quality ≥ 20%",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "weapon.crossbow"
+             },
+             "quality": {
+              "min": 12
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "rune_sockets": {
+              "min": 3
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Elegant Crossbow"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Elegant Crossbow",
+          "Lỗ rune ≥ 3",
+          "Quality ≥ 12%",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       }
+      ]
+     },
+     {
+      "mode": {
+       "strict": false,
+       "by_base": false,
+       "all_lines": true
+      },
+      "rows": [
+       {
+        "key": "base",
+        "section": "base",
+        "text": "Đúng base: Elegant Crossbow",
+        "on": true,
+        "enabled": true,
+        "tag": null,
+        "show_min": null
+       },
+       {
+        "key": "sockets",
+        "section": "base",
+        "text": "Lỗ rune 3",
+        "on": true,
+        "enabled": true,
+        "tag": null,
+        "show_min": 3
+       },
+       {
+        "key": "quality",
+        "section": "base",
+        "text": "Quality 14%",
+        "on": true,
+        "enabled": true,
+        "tag": null,
+        "show_min": 12
+       },
+       {
+        "key": "g_pdps",
+        "section": "gear",
+        "text": "pDPS 119",
+        "on": false,
+        "enabled": true,
+        "tag": null,
+        "show_min": 107
+       }
+      ],
+      "slots": 0,
+      "n_explicit": 0,
+      "need": 0,
+      "m0": 0,
+      "builds": [
+       {
+        "sel": {
+         "on": {},
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "weapon.crossbow"
+             },
+             "quality": {
+              "min": 12
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "rune_sockets": {
+              "min": 3
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Elegant Crossbow"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Elegant Crossbow",
+          "Lỗ rune ≥ 3",
+          "Quality ≥ 12%",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true,
+          "sockets": true,
+          "quality": true,
+          "g_pdps": false
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "weapon.crossbow"
+             },
+             "quality": {
+              "min": 12
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "rune_sockets": {
+              "min": 3
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Elegant Crossbow"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Elegant Crossbow",
+          "Lỗ rune ≥ 3",
+          "Quality ≥ 12%",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true,
+          "sockets": true,
+          "quality": true,
+          "g_pdps": false
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "weapon.crossbow"
+             },
+             "quality": {
+              "min": 12
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "rune_sockets": {
+              "min": 3
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Elegant Crossbow"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Elegant Crossbow",
+          "Lỗ rune ≥ 3",
+          "Quality ≥ 12%",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true,
+          "sockets": true,
+          "quality": true,
+          "g_pdps": false
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "weapon.crossbow"
+             },
+             "quality": {
+              "min": 12
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "rune_sockets": {
+              "min": 3
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Elegant Crossbow"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Elegant Crossbow",
+          "Lỗ rune ≥ 3",
+          "Quality ≥ 12%",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "g_pdps": true
+         },
+         "edit": {
+          "g_pdps": 112
+         },
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "weapon.crossbow"
+             },
+             "quality": {
+              "min": 12
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "pdps": {
+              "min": 112
+             },
+             "rune_sockets": {
+              "min": 3
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Elegant Crossbow"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Elegant Crossbow",
+          "pDPS ≥ 112",
+          "Lỗ rune ≥ 3",
+          "Quality ≥ 12%",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "g_pdps": true
+         },
+         "edit": {
+          "g_pdps": 112
+         },
+         "need": 1
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "weapon.crossbow"
+             },
+             "quality": {
+              "min": 12
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "pdps": {
+              "min": 112
+             },
+             "rune_sockets": {
+              "min": 3
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Elegant Crossbow"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Elegant Crossbow",
+          "pDPS ≥ 112",
+          "Lỗ rune ≥ 3",
+          "Quality ≥ 12%",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "sockets": false,
+          "g_ar": true
+         },
+         "edit": {
+          "quality": 20,
+          "ilvl": 75
+         },
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "weapon.crossbow"
+             },
+             "quality": {
+              "min": 20
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Elegant Crossbow"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Elegant Crossbow",
+          "Quality ≥ 20%",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "weapon.crossbow"
+             },
+             "quality": {
+              "min": 12
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "rune_sockets": {
+              "min": 3
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Elegant Crossbow"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Elegant Crossbow",
+          "Lỗ rune ≥ 3",
+          "Quality ≥ 12%",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       }
+      ]
+     },
+     {
+      "mode": {
+       "strict": true,
+       "by_base": true,
+       "all_lines": false
+      },
+      "rows": [
+       {
+        "key": "base",
+        "section": "base",
+        "text": "Đúng base: Elegant Crossbow",
+        "on": true,
+        "enabled": true,
+        "tag": null,
+        "show_min": null
+       },
+       {
+        "key": "sockets",
+        "section": "base",
+        "text": "Lỗ rune 3",
+        "on": true,
+        "enabled": true,
+        "tag": null,
+        "show_min": 3
+       },
+       {
+        "key": "quality",
+        "section": "base",
+        "text": "Quality 14%",
+        "on": true,
+        "enabled": true,
+        "tag": null,
+        "show_min": 14
+       },
+       {
+        "key": "g_pdps",
+        "section": "gear",
+        "text": "pDPS 119",
+        "on": false,
+        "enabled": true,
+        "tag": null,
+        "show_min": 119
+       }
+      ],
+      "slots": 0,
+      "n_explicit": 0,
+      "need": 0,
+      "m0": 0,
+      "builds": [
+       {
+        "sel": {
+         "on": {},
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "weapon.crossbow"
+             },
+             "quality": {
+              "min": 14
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "rune_sockets": {
+              "min": 3
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Elegant Crossbow"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Elegant Crossbow",
+          "Lỗ rune ≥ 3",
+          "Quality ≥ 14%",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true,
+          "sockets": true,
+          "quality": true,
+          "g_pdps": false
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "weapon.crossbow"
+             },
+             "quality": {
+              "min": 14
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "rune_sockets": {
+              "min": 3
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Elegant Crossbow"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Elegant Crossbow",
+          "Lỗ rune ≥ 3",
+          "Quality ≥ 14%",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true,
+          "sockets": true,
+          "quality": true,
+          "g_pdps": false
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "weapon.crossbow"
+             },
+             "quality": {
+              "min": 14
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "rune_sockets": {
+              "min": 3
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Elegant Crossbow"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Elegant Crossbow",
+          "Lỗ rune ≥ 3",
+          "Quality ≥ 14%",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true,
+          "sockets": true,
+          "quality": true,
+          "g_pdps": false
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "weapon.crossbow"
+             },
+             "quality": {
+              "min": 14
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "rune_sockets": {
+              "min": 3
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Elegant Crossbow"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Elegant Crossbow",
+          "Lỗ rune ≥ 3",
+          "Quality ≥ 14%",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "g_pdps": true
+         },
+         "edit": {
+          "g_pdps": 124
+         },
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "weapon.crossbow"
+             },
+             "quality": {
+              "min": 14
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "pdps": {
+              "min": 124
+             },
+             "rune_sockets": {
+              "min": 3
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Elegant Crossbow"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Elegant Crossbow",
+          "pDPS ≥ 124",
+          "Lỗ rune ≥ 3",
+          "Quality ≥ 14%",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "g_pdps": true
+         },
+         "edit": {
+          "g_pdps": 124
+         },
+         "need": 1
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "weapon.crossbow"
+             },
+             "quality": {
+              "min": 14
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "pdps": {
+              "min": 124
+             },
+             "rune_sockets": {
+              "min": 3
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Elegant Crossbow"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Elegant Crossbow",
+          "pDPS ≥ 124",
+          "Lỗ rune ≥ 3",
+          "Quality ≥ 14%",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "sockets": false,
+          "g_ar": true
+         },
+         "edit": {
+          "quality": 20,
+          "ilvl": 75
+         },
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "weapon.crossbow"
+             },
+             "quality": {
+              "min": 20
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Elegant Crossbow"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Elegant Crossbow",
+          "Quality ≥ 20%",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "weapon.crossbow"
+             },
+             "quality": {
+              "min": 14
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "rune_sockets": {
+              "min": 3
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Elegant Crossbow"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Elegant Crossbow",
+          "Lỗ rune ≥ 3",
+          "Quality ≥ 14%",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "poe2_white_quality_24",
+   "game": "poe2",
+   "width": 1920,
+   "height": 1080,
+   "marks": [
+    "Defer Mode"
+   ],
+   "weak": true,
+   "titles": [],
+   "lines": [
+    {
+     "text": "EXCEPTI0NAL WARLORD CUIRAS",
+     "x0": 778.0,
+     "y0": 150.0,
+     "x1": 1142.0,
+     "y1": 180.0
+    },
+    {
+     "text": "Body Armour",
+     "x0": 883.0,
+     "y0": 210.0,
+     "x1": 1037.0,
+     "y1": 240.0
+    },
+    {
+     "text": "Quality: +24%",
+     "x0": 869.0,
+     "y0": 246.0,
+     "x1": 1051.0,
+     "y1": 276.0
+    },
+    {
+     "text": "Armour: 712",
+     "x0": 883.0,
+     "y0": 282.0,
+     "x1": 1037.0,
+     "y1": 312.0
+    },
+    {
+     "text": "Item Level: 82",
+     "x0": 862.0,
+     "y0": 318.0,
+     "x1": 1058.0,
+     "y1": 348.0
+    },
+    {
+     "text": "Requires: Level 65, 121 Str",
+     "x0": 771.0,
+     "y0": 374.0,
+     "x1": 1149.0,
+     "y1": 404.0
+    },
+    {
+     "text": "Defer Mode",
+     "x0": 230.0,
+     "y0": 1030.0,
+     "x1": 370.0,
+     "y1": 1060.0
+    }
+   ],
+   "expect": {
+    "box": [
+     732,
+     139,
+     1187,
+     414
+    ],
+    "header": [
+     "EXCEPTI0NAL WARLORD CUIRAS"
+    ],
+    "rarity": "Normal",
+    "name": "",
+    "base": "Warlord Cuirass",
+    "category": "Body Armour",
+    "title": "Warlord Cuirass (trắng)",
+    "sockets": null,
+    "mods": [],
+    "props": {
+     "quality": [
+      24.0
+     ],
+     "armour": [
+      712.0
+     ],
+     "ilvl": [
+      82.0
+     ],
+     "requires": [
+      65.0,
+      121.0
+     ]
+    },
+    "query": {
+     "query": {
+      "status": {
+       "option": "securable"
+      },
+      "filters": {
+       "misc_filters": {
+        "filters": {
+         "corrupted": {
+          "option": "false"
+         }
+        }
+       },
+       "type_filters": {
+        "filters": {
+         "rarity": {
+          "option": "normal"
+         },
+         "category": {
+          "option": "armour.chest"
+         },
+         "ilvl": {
+          "min": 82
+         },
+         "quality": {
+          "min": 21
+         }
+        }
+       }
+      },
+      "stats": [
+       {
+        "type": "and",
+        "filters": []
+       }
+      ],
+      "type": "Warlord Cuirass"
+     },
+     "sort": {
+      "price": "asc"
+     }
+    },
+    "notes": [],
+    "labels": {
+     "req": [
+      "Base: Warlord Cuirass",
+      "Quality ≥ 21%",
+      "iLvl ≥ 82",
+      "Không corrupt"
+     ],
+     "count": [],
+     "need": 0,
+     "of": 0
+    },
+    "filter_lines": [
+     "Lọc:",
+     "• Base: Warlord Cuirass",
+     "• Quality ≥ 21%",
+     "• iLvl ≥ 82",
+     "• Không corrupt"
+    ],
+    "query_all": {
+     "query": {
+      "status": {
+       "option": "securable"
+      },
+      "filters": {
+       "misc_filters": {
+        "filters": {
+         "corrupted": {
+          "option": "false"
+         }
+        }
+       },
+       "type_filters": {
+        "filters": {
+         "rarity": {
+          "option": "normal"
+         },
+         "category": {
+          "option": "armour.chest"
+         },
+         "ilvl": {
+          "min": 82
+         },
+         "quality": {
+          "min": 21
+         }
+        }
+       }
+      },
+      "stats": [
+       {
+        "type": "and",
+        "filters": []
+       }
+      ],
+      "type": "Warlord Cuirass"
+     },
+     "sort": {
+      "price": "asc"
+     }
+    },
+    "labels_all": {
+     "req": [
+      "Base: Warlord Cuirass",
+      "Quality ≥ 21%",
+      "iLvl ≥ 82",
+      "Không corrupt"
+     ],
+     "count": [],
+     "need": 0,
+     "of": 0
+    },
+    "filter_lines_all": [
+     "Lọc:",
+     "• Base: Warlord Cuirass",
+     "• Quality ≥ 21%",
+     "• iLvl ≥ 82",
+     "• Không corrupt"
+    ],
+    "query_strict_base": {
+     "query": {
+      "status": {
+       "option": "securable"
+      },
+      "filters": {
+       "misc_filters": {
+        "filters": {
+         "corrupted": {
+          "option": "false"
+         }
+        }
+       },
+       "type_filters": {
+        "filters": {
+         "rarity": {
+          "option": "normal"
+         },
+         "category": {
+          "option": "armour.chest"
+         },
+         "ilvl": {
+          "min": 82
+         },
+         "quality": {
+          "min": 24
+         }
+        }
+       }
+      },
+      "stats": [
+       {
+        "type": "and",
+        "filters": []
+       }
+      ],
+      "type": "Warlord Cuirass"
+     },
+     "sort": {
+      "price": "asc"
+     }
+    },
+    "picks": [
+     {
+      "mode": {
+       "strict": false,
+       "by_base": false,
+       "all_lines": false
+      },
+      "rows": [
+       {
+        "key": "base",
+        "section": "base",
+        "text": "Đúng base: Warlord Cuirass",
+        "on": true,
+        "enabled": true,
+        "tag": null,
+        "show_min": null
+       },
+       {
+        "key": "ilvl",
+        "section": "base",
+        "text": "Item level 82",
+        "on": true,
+        "enabled": true,
+        "tag": null,
+        "show_min": 82
+       },
+       {
+        "key": "quality",
+        "section": "base",
+        "text": "Quality 24%",
+        "on": true,
+        "enabled": true,
+        "tag": null,
+        "show_min": 21
+       },
+       {
+        "key": "g_ar",
+        "section": "gear",
+        "text": "Giáp 712",
+        "on": false,
+        "enabled": true,
+        "tag": null,
+        "show_min": 640
+       }
+      ],
+      "slots": 0,
+      "n_explicit": 0,
+      "need": 0,
+      "m0": 0,
+      "builds": [
+       {
+        "sel": {
+         "on": {},
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 21
+             },
+             "ilvl": {
+              "min": 82
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 21%",
+          "iLvl ≥ 82",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true,
+          "ilvl": true,
+          "quality": true,
+          "g_ar": false
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 21
+             },
+             "ilvl": {
+              "min": 82
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 21%",
+          "iLvl ≥ 82",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true,
+          "ilvl": true,
+          "quality": true,
+          "g_ar": false
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 21
+             },
+             "ilvl": {
+              "min": 82
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 21%",
+          "iLvl ≥ 82",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true,
+          "ilvl": true,
+          "quality": true,
+          "g_ar": false
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 21
+             },
+             "ilvl": {
+              "min": 82
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 21%",
+          "iLvl ≥ 82",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "g_ar": true
+         },
+         "edit": {
+          "g_ar": 645
+         },
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 21
+             },
+             "ilvl": {
+              "min": 82
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "ar": {
+              "min": 645
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 21%",
+          "iLvl ≥ 82",
+          "Không corrupt",
+          "Giáp ≥ 645"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "g_ar": true
+         },
+         "edit": {
+          "g_ar": 645
+         },
+         "need": 1
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 21
+             },
+             "ilvl": {
+              "min": 82
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "ar": {
+              "min": 645
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 21%",
+          "iLvl ≥ 82",
+          "Không corrupt",
+          "Giáp ≥ 645"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "sockets": false,
+          "g_ar": true
+         },
+         "edit": {
+          "quality": 20,
+          "ilvl": 75
+         },
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 20
+             },
+             "ilvl": {
+              "min": 75
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "ar": {
+              "min": 640
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 20%",
+          "iLvl ≥ 75",
+          "Không corrupt",
+          "Giáp ≥ 640"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 21
+             },
+             "ilvl": {
+              "min": 82
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 21%",
+          "iLvl ≥ 82",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       }
+      ]
+     },
+     {
+      "mode": {
+       "strict": false,
+       "by_base": false,
+       "all_lines": true
+      },
+      "rows": [
+       {
+        "key": "base",
+        "section": "base",
+        "text": "Đúng base: Warlord Cuirass",
+        "on": true,
+        "enabled": true,
+        "tag": null,
+        "show_min": null
+       },
+       {
+        "key": "ilvl",
+        "section": "base",
+        "text": "Item level 82",
+        "on": true,
+        "enabled": true,
+        "tag": null,
+        "show_min": 82
+       },
+       {
+        "key": "quality",
+        "section": "base",
+        "text": "Quality 24%",
+        "on": true,
+        "enabled": true,
+        "tag": null,
+        "show_min": 21
+       },
+       {
+        "key": "g_ar",
+        "section": "gear",
+        "text": "Giáp 712",
+        "on": false,
+        "enabled": true,
+        "tag": null,
+        "show_min": 640
+       }
+      ],
+      "slots": 0,
+      "n_explicit": 0,
+      "need": 0,
+      "m0": 0,
+      "builds": [
+       {
+        "sel": {
+         "on": {},
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 21
+             },
+             "ilvl": {
+              "min": 82
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 21%",
+          "iLvl ≥ 82",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true,
+          "ilvl": true,
+          "quality": true,
+          "g_ar": false
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 21
+             },
+             "ilvl": {
+              "min": 82
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 21%",
+          "iLvl ≥ 82",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true,
+          "ilvl": true,
+          "quality": true,
+          "g_ar": false
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 21
+             },
+             "ilvl": {
+              "min": 82
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 21%",
+          "iLvl ≥ 82",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true,
+          "ilvl": true,
+          "quality": true,
+          "g_ar": false
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 21
+             },
+             "ilvl": {
+              "min": 82
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 21%",
+          "iLvl ≥ 82",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "g_ar": true
+         },
+         "edit": {
+          "g_ar": 645
+         },
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 21
+             },
+             "ilvl": {
+              "min": 82
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "ar": {
+              "min": 645
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 21%",
+          "iLvl ≥ 82",
+          "Không corrupt",
+          "Giáp ≥ 645"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "g_ar": true
+         },
+         "edit": {
+          "g_ar": 645
+         },
+         "need": 1
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 21
+             },
+             "ilvl": {
+              "min": 82
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "ar": {
+              "min": 645
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 21%",
+          "iLvl ≥ 82",
+          "Không corrupt",
+          "Giáp ≥ 645"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "sockets": false,
+          "g_ar": true
+         },
+         "edit": {
+          "quality": 20,
+          "ilvl": 75
+         },
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 20
+             },
+             "ilvl": {
+              "min": 75
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "ar": {
+              "min": 640
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 20%",
+          "iLvl ≥ 75",
+          "Không corrupt",
+          "Giáp ≥ 640"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 21
+             },
+             "ilvl": {
+              "min": 82
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 21%",
+          "iLvl ≥ 82",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       }
+      ]
+     },
+     {
+      "mode": {
+       "strict": true,
+       "by_base": true,
+       "all_lines": false
+      },
+      "rows": [
+       {
+        "key": "base",
+        "section": "base",
+        "text": "Đúng base: Warlord Cuirass",
+        "on": true,
+        "enabled": true,
+        "tag": null,
+        "show_min": null
+       },
+       {
+        "key": "ilvl",
+        "section": "base",
+        "text": "Item level 82",
+        "on": true,
+        "enabled": true,
+        "tag": null,
+        "show_min": 82
+       },
+       {
+        "key": "quality",
+        "section": "base",
+        "text": "Quality 24%",
+        "on": true,
+        "enabled": true,
+        "tag": null,
+        "show_min": 24
+       },
+       {
+        "key": "g_ar",
+        "section": "gear",
+        "text": "Giáp 712",
+        "on": false,
+        "enabled": true,
+        "tag": null,
+        "show_min": 712
+       }
+      ],
+      "slots": 0,
+      "n_explicit": 0,
+      "need": 0,
+      "m0": 0,
+      "builds": [
+       {
+        "sel": {
+         "on": {},
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 24
+             },
+             "ilvl": {
+              "min": 82
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 24%",
+          "iLvl ≥ 82",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true,
+          "ilvl": true,
+          "quality": true,
+          "g_ar": false
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 24
+             },
+             "ilvl": {
+              "min": 82
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 24%",
+          "iLvl ≥ 82",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true,
+          "ilvl": true,
+          "quality": true,
+          "g_ar": false
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 24
+             },
+             "ilvl": {
+              "min": 82
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 24%",
+          "iLvl ≥ 82",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true,
+          "ilvl": true,
+          "quality": true,
+          "g_ar": false
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 24
+             },
+             "ilvl": {
+              "min": 82
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 24%",
+          "iLvl ≥ 82",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "g_ar": true
+         },
+         "edit": {
+          "g_ar": 717
+         },
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 24
+             },
+             "ilvl": {
+              "min": 82
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "ar": {
+              "min": 717
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 24%",
+          "iLvl ≥ 82",
+          "Không corrupt",
+          "Giáp ≥ 717"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "g_ar": true
+         },
+         "edit": {
+          "g_ar": 717
+         },
+         "need": 1
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 24
+             },
+             "ilvl": {
+              "min": 82
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "ar": {
+              "min": 717
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 24%",
+          "iLvl ≥ 82",
+          "Không corrupt",
+          "Giáp ≥ 717"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "sockets": false,
+          "g_ar": true
+         },
+         "edit": {
+          "quality": 20,
+          "ilvl": 75
+         },
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 20
+             },
+             "ilvl": {
+              "min": 75
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "ar": {
+              "min": 712
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 20%",
+          "iLvl ≥ 75",
+          "Không corrupt",
+          "Giáp ≥ 712"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 24
+             },
+             "ilvl": {
+              "min": 82
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 24%",
+          "iLvl ≥ 82",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "poe2_white_superior_corrupted",
+   "game": "poe2",
+   "width": 1920,
+   "height": 1080,
+   "marks": [
+    "Price Check"
+   ],
+   "weak": false,
+   "titles": [],
+   "lines": [
+    {
+     "text": "Superior Warlord Cuirass",
+     "x0": 792.0,
+     "y0": 150.0,
+     "x1": 1128.0,
+     "y1": 180.0
+    },
+    {
+     "text": "Body Armour",
+     "x0": 883.0,
+     "y0": 210.0,
+     "x1": 1037.0,
+     "y1": 240.0
+    },
+    {
+     "text": "Quality: +20%",
+     "x0": 869.0,
+     "y0": 246.0,
+     "x1": 1051.0,
+     "y1": 276.0
+    },
+    {
+     "text": "Armour: 690",
+     "x0": 883.0,
+     "y0": 282.0,
+     "x1": 1037.0,
+     "y1": 312.0
+    },
+    {
+     "text": "Requires: Level 65, 121 Str",
+     "x0": 771.0,
+     "y0": 338.0,
+     "x1": 1149.0,
+     "y1": 368.0
+    },
+    {
+     "text": "Corrupted",
+     "x0": 897.0,
+     "y0": 394.0,
+     "x1": 1023.0,
+     "y1": 424.0
+    },
+    {
+     "text": "Price Check",
+     "x0": 223.0,
+     "y0": 1030.0,
+     "x1": 377.0,
+     "y1": 1060.0
+    }
+   ],
+   "expect": {
+    "box": [
+     732,
+     139,
+     1187,
+     434
+    ],
+    "header": [
+     "Superior Warlord Cuirass"
+    ],
+    "rarity": "Normal",
+    "name": "",
+    "base": "Warlord Cuirass",
+    "category": "Body Armour",
+    "title": "Warlord Cuirass (trắng)",
+    "sockets": null,
+    "mods": [],
+    "props": {
+     "quality": [
+      20.0
+     ],
+     "armour": [
+      690.0
+     ],
+     "requires": [
+      65.0,
+      121.0
+     ]
+    },
+    "query": {
+     "query": {
+      "status": {
+       "option": "securable"
+      },
+      "filters": {
+       "misc_filters": {
+        "filters": {
+         "corrupted": {
+          "option": "true"
+         }
+        }
+       },
+       "type_filters": {
+        "filters": {
+         "rarity": {
+          "option": "normal"
+         },
+         "category": {
+          "option": "armour.chest"
+         },
+         "quality": {
+          "min": 18
+         }
+        }
+       }
+      },
+      "stats": [
+       {
+        "type": "and",
+        "filters": []
+       }
+      ],
+      "type": "Warlord Cuirass"
+     },
+     "sort": {
+      "price": "asc"
+     }
+    },
+    "notes": [],
+    "labels": {
+     "req": [
+      "Base: Warlord Cuirass",
+      "Quality ≥ 18%",
+      "Corrupted"
+     ],
+     "count": [],
+     "need": 0,
+     "of": 0
+    },
+    "filter_lines": [
+     "Lọc:",
+     "• Base: Warlord Cuirass",
+     "• Quality ≥ 18%",
+     "• Corrupted"
+    ],
+    "query_all": {
+     "query": {
+      "status": {
+       "option": "securable"
+      },
+      "filters": {
+       "misc_filters": {
+        "filters": {
+         "corrupted": {
+          "option": "true"
+         }
+        }
+       },
+       "type_filters": {
+        "filters": {
+         "rarity": {
+          "option": "normal"
+         },
+         "category": {
+          "option": "armour.chest"
+         },
+         "quality": {
+          "min": 18
+         }
+        }
+       }
+      },
+      "stats": [
+       {
+        "type": "and",
+        "filters": []
+       }
+      ],
+      "type": "Warlord Cuirass"
+     },
+     "sort": {
+      "price": "asc"
+     }
+    },
+    "labels_all": {
+     "req": [
+      "Base: Warlord Cuirass",
+      "Quality ≥ 18%",
+      "Corrupted"
+     ],
+     "count": [],
+     "need": 0,
+     "of": 0
+    },
+    "filter_lines_all": [
+     "Lọc:",
+     "• Base: Warlord Cuirass",
+     "• Quality ≥ 18%",
+     "• Corrupted"
+    ],
+    "query_strict_base": {
+     "query": {
+      "status": {
+       "option": "securable"
+      },
+      "filters": {
+       "misc_filters": {
+        "filters": {
+         "corrupted": {
+          "option": "true"
+         }
+        }
+       },
+       "type_filters": {
+        "filters": {
+         "rarity": {
+          "option": "normal"
+         },
+         "category": {
+          "option": "armour.chest"
+         },
+         "quality": {
+          "min": 20
+         }
+        }
+       }
+      },
+      "stats": [
+       {
+        "type": "and",
+        "filters": []
+       }
+      ],
+      "type": "Warlord Cuirass"
+     },
+     "sort": {
+      "price": "asc"
+     }
+    },
+    "picks": [
+     {
+      "mode": {
+       "strict": false,
+       "by_base": false,
+       "all_lines": false
+      },
+      "rows": [
+       {
+        "key": "base",
+        "section": "base",
+        "text": "Đúng base: Warlord Cuirass",
+        "on": true,
+        "enabled": true,
+        "tag": null,
+        "show_min": null
+       },
+       {
+        "key": "quality",
+        "section": "base",
+        "text": "Quality 20%",
+        "on": true,
+        "enabled": true,
+        "tag": null,
+        "show_min": 18
+       },
+       {
+        "key": "g_ar",
+        "section": "gear",
+        "text": "Giáp 690",
+        "on": false,
+        "enabled": true,
+        "tag": null,
+        "show_min": 621
+       }
+      ],
+      "slots": 0,
+      "n_explicit": 0,
+      "need": 0,
+      "m0": 0,
+      "builds": [
+       {
+        "sel": {
+         "on": {},
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "true"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 18
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 18%",
+          "Corrupted"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true,
+          "quality": true,
+          "g_ar": false
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "true"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 18
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 18%",
+          "Corrupted"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true,
+          "quality": true,
+          "g_ar": false
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "true"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 18
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 18%",
+          "Corrupted"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true,
+          "quality": true,
+          "g_ar": false
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "true"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 18
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 18%",
+          "Corrupted"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "g_ar": true
+         },
+         "edit": {
+          "g_ar": 626
+         },
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "true"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 18
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "ar": {
+              "min": 626
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 18%",
+          "Corrupted",
+          "Giáp ≥ 626"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "g_ar": true
+         },
+         "edit": {
+          "g_ar": 626
+         },
+         "need": 1
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "true"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 18
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "ar": {
+              "min": 626
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 18%",
+          "Corrupted",
+          "Giáp ≥ 626"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "sockets": false,
+          "g_ar": true
+         },
+         "edit": {
+          "quality": 20,
+          "ilvl": 75
+         },
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "true"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 20
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "ar": {
+              "min": 621
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 20%",
+          "Corrupted",
+          "Giáp ≥ 621"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "true"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 18
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 18%",
+          "Corrupted"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       }
+      ]
+     },
+     {
+      "mode": {
+       "strict": false,
+       "by_base": false,
+       "all_lines": true
+      },
+      "rows": [
+       {
+        "key": "base",
+        "section": "base",
+        "text": "Đúng base: Warlord Cuirass",
+        "on": true,
+        "enabled": true,
+        "tag": null,
+        "show_min": null
+       },
+       {
+        "key": "quality",
+        "section": "base",
+        "text": "Quality 20%",
+        "on": true,
+        "enabled": true,
+        "tag": null,
+        "show_min": 18
+       },
+       {
+        "key": "g_ar",
+        "section": "gear",
+        "text": "Giáp 690",
+        "on": false,
+        "enabled": true,
+        "tag": null,
+        "show_min": 621
+       }
+      ],
+      "slots": 0,
+      "n_explicit": 0,
+      "need": 0,
+      "m0": 0,
+      "builds": [
+       {
+        "sel": {
+         "on": {},
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "true"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 18
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 18%",
+          "Corrupted"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true,
+          "quality": true,
+          "g_ar": false
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "true"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 18
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 18%",
+          "Corrupted"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true,
+          "quality": true,
+          "g_ar": false
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "true"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 18
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 18%",
+          "Corrupted"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true,
+          "quality": true,
+          "g_ar": false
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "true"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 18
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 18%",
+          "Corrupted"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "g_ar": true
+         },
+         "edit": {
+          "g_ar": 626
+         },
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "true"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 18
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "ar": {
+              "min": 626
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 18%",
+          "Corrupted",
+          "Giáp ≥ 626"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "g_ar": true
+         },
+         "edit": {
+          "g_ar": 626
+         },
+         "need": 1
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "true"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 18
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "ar": {
+              "min": 626
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 18%",
+          "Corrupted",
+          "Giáp ≥ 626"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "sockets": false,
+          "g_ar": true
+         },
+         "edit": {
+          "quality": 20,
+          "ilvl": 75
+         },
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "true"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 20
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "ar": {
+              "min": 621
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 20%",
+          "Corrupted",
+          "Giáp ≥ 621"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "true"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 18
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 18%",
+          "Corrupted"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       }
+      ]
+     },
+     {
+      "mode": {
+       "strict": true,
+       "by_base": true,
+       "all_lines": false
+      },
+      "rows": [
+       {
+        "key": "base",
+        "section": "base",
+        "text": "Đúng base: Warlord Cuirass",
+        "on": true,
+        "enabled": true,
+        "tag": null,
+        "show_min": null
+       },
+       {
+        "key": "quality",
+        "section": "base",
+        "text": "Quality 20%",
+        "on": true,
+        "enabled": true,
+        "tag": null,
+        "show_min": 20
+       },
+       {
+        "key": "g_ar",
+        "section": "gear",
+        "text": "Giáp 690",
+        "on": false,
+        "enabled": true,
+        "tag": null,
+        "show_min": 690
+       }
+      ],
+      "slots": 0,
+      "n_explicit": 0,
+      "need": 0,
+      "m0": 0,
+      "builds": [
+       {
+        "sel": {
+         "on": {},
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "true"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 20
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 20%",
+          "Corrupted"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true,
+          "quality": true,
+          "g_ar": false
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "true"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 20
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 20%",
+          "Corrupted"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true,
+          "quality": true,
+          "g_ar": false
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "true"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 20
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 20%",
+          "Corrupted"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true,
+          "quality": true,
+          "g_ar": false
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "true"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 20
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 20%",
+          "Corrupted"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "g_ar": true
+         },
+         "edit": {
+          "g_ar": 695
+         },
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "true"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 20
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "ar": {
+              "min": 695
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 20%",
+          "Corrupted",
+          "Giáp ≥ 695"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "g_ar": true
+         },
+         "edit": {
+          "g_ar": 695
+         },
+         "need": 1
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "true"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 20
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "ar": {
+              "min": 695
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 20%",
+          "Corrupted",
+          "Giáp ≥ 695"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "sockets": false,
+          "g_ar": true
+         },
+         "edit": {
+          "quality": 20,
+          "ilvl": 75
+         },
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "true"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 20
+             }
+            }
+           },
+           "equipment_filters": {
+            "filters": {
+             "ar": {
+              "min": 690
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 20%",
+          "Corrupted",
+          "Giáp ≥ 690"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "true"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "armour.chest"
+             },
+             "quality": {
+              "min": 20
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Warlord Cuirass"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Warlord Cuirass",
+          "Quality ≥ 20%",
+          "Corrupted"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "poe2_white_ring",
+   "game": "poe2",
+   "width": 1920,
+   "height": 1080,
+   "marks": [
+    "Price Check"
+   ],
+   "weak": false,
+   "titles": [],
+   "lines": [
+    {
+     "text": "Ruby Ring",
+     "x0": 897.0,
+     "y0": 150.0,
+     "x1": 1023.0,
+     "y1": 180.0
+    },
+    {
+     "text": "Ring",
+     "x0": 932.0,
+     "y0": 210.0,
+     "x1": 988.0,
+     "y1": 240.0
+    },
+    {
+     "text": "Item Level: 80",
+     "x0": 862.0,
+     "y0": 246.0,
+     "x1": 1058.0,
+     "y1": 276.0
+    },
+    {
+     "text": "+27% to Fire Resistance",
+     "x0": 799.0,
+     "y0": 302.0,
+     "x1": 1121.0,
+     "y1": 332.0
+    },
+    {
+     "text": "Price Check",
+     "x0": 223.0,
+     "y0": 1030.0,
+     "x1": 377.0,
+     "y1": 1060.0
+    }
+   ],
+   "expect": {
+    "box": [
+     760,
+     139,
+     1159,
+     342
+    ],
+    "header": [
+     "Ruby Ring"
+    ],
+    "rarity": "Normal",
+    "name": "",
+    "base": "Ruby Ring",
+    "category": "Ring",
+    "title": "Ruby Ring (trắng)",
+    "sockets": null,
+    "mods": [
+     {
+      "ref": "#% to Fire Resistance",
+      "values": [
+       27.0
+      ],
+      "kind": "implicit"
+     }
+    ],
+    "props": {
+     "ilvl": [
+      80.0
+     ]
+    },
+    "query": {
+     "query": {
+      "status": {
+       "option": "securable"
+      },
+      "filters": {
+       "misc_filters": {
+        "filters": {
+         "corrupted": {
+          "option": "false"
+         }
+        }
+       },
+       "type_filters": {
+        "filters": {
+         "rarity": {
+          "option": "normal"
+         },
+         "category": {
+          "option": "accessory.ring"
+         },
+         "ilvl": {
+          "min": 80
+         }
+        }
+       }
+      },
+      "stats": [
+       {
+        "type": "and",
+        "filters": [
+         {
+          "id": "pseudo.pseudo_total_elemental_resistance",
+          "value": {
+           "min": 24
+          }
+         }
+        ]
+       }
+      ],
+      "type": "Ruby Ring"
+     },
+     "sort": {
+      "price": "asc"
+     }
+    },
+    "notes": [],
+    "labels": {
+     "req": [
+      "Base: Ruby Ring",
+      "iLvl ≥ 80",
+      "Không corrupt",
+      "K.NT ≥ 24"
+     ],
+     "count": [],
+     "need": 0,
+     "of": 0
+    },
+    "filter_lines": [
+     "Lọc:",
+     "• Base: Ruby Ring",
+     "• iLvl ≥ 80",
+     "• Không corrupt",
+     "• K.NT ≥ 24"
+    ],
+    "query_all": {
+     "query": {
+      "status": {
+       "option": "securable"
+      },
+      "filters": {
+       "misc_filters": {
+        "filters": {
+         "corrupted": {
+          "option": "false"
+         }
+        }
+       },
+       "type_filters": {
+        "filters": {
+         "rarity": {
+          "option": "normal"
+         },
+         "category": {
+          "option": "accessory.ring"
+         },
+         "ilvl": {
+          "min": 80
+         }
+        }
+       }
+      },
+      "stats": [
+       {
+        "type": "and",
+        "filters": [
+         {
+          "id": "pseudo.pseudo_total_elemental_resistance",
+          "value": {
+           "min": 24
+          }
+         }
+        ]
+       }
+      ],
+      "type": "Ruby Ring"
+     },
+     "sort": {
+      "price": "asc"
+     }
+    },
+    "labels_all": {
+     "req": [
+      "Base: Ruby Ring",
+      "iLvl ≥ 80",
+      "Không corrupt",
+      "K.NT ≥ 24"
+     ],
+     "count": [],
+     "need": 0,
+     "of": 0
+    },
+    "filter_lines_all": [
+     "Lọc:",
+     "• Base: Ruby Ring",
+     "• iLvl ≥ 80",
+     "• Không corrupt",
+     "• K.NT ≥ 24"
+    ],
+    "query_strict_base": {
+     "query": {
+      "status": {
+       "option": "securable"
+      },
+      "filters": {
+       "misc_filters": {
+        "filters": {
+         "corrupted": {
+          "option": "false"
+         }
+        }
+       },
+       "type_filters": {
+        "filters": {
+         "rarity": {
+          "option": "normal"
+         },
+         "category": {
+          "option": "accessory.ring"
+         },
+         "ilvl": {
+          "min": 80
+         }
+        }
+       }
+      },
+      "stats": [
+       {
+        "type": "and",
+        "filters": [
+         {
+          "id": "pseudo.pseudo_total_elemental_resistance",
+          "value": {
+           "min": 27
+          }
+         }
+        ]
+       }
+      ],
+      "type": "Ruby Ring"
+     },
+     "sort": {
+      "price": "asc"
+     }
+    },
+    "picks": [
+     {
+      "mode": {
+       "strict": false,
+       "by_base": false,
+       "all_lines": false
+      },
+      "rows": [
+       {
+        "key": "base",
+        "section": "base",
+        "text": "Đúng base: Ruby Ring",
+        "on": true,
+        "enabled": true,
+        "tag": null,
+        "show_min": null
+       },
+       {
+        "key": "ilvl",
+        "section": "base",
+        "text": "Item level 80",
+        "on": true,
+        "enabled": true,
+        "tag": null,
+        "show_min": 80
+       },
+       {
+        "key": "m0",
+        "section": "implicit",
+        "text": "+27% to Fire Resistance",
+        "on": true,
+        "enabled": true,
+        "tag": "→ gộp vào K.NT tổng",
+        "show_min": 24
+       }
+      ],
+      "slots": 0,
+      "n_explicit": 0,
+      "need": 1,
+      "m0": 1,
+      "builds": [
+       {
+        "sel": {
+         "on": {},
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "accessory.ring"
+             },
+             "ilvl": {
+              "min": 80
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": [
+             {
+              "id": "pseudo.pseudo_total_elemental_resistance",
+              "value": {
+               "min": 24
+              }
+             }
+            ]
+           }
+          ],
+          "type": "Ruby Ring"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Ruby Ring",
+          "iLvl ≥ 80",
+          "Không corrupt"
+         ],
+         "stats": [
+          "K.NT tổng ≥ 24"
+         ],
+         "need": 1,
+         "of": 1
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true,
+          "ilvl": true,
+          "m0": true
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "accessory.ring"
+             },
+             "ilvl": {
+              "min": 80
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": [
+             {
+              "id": "pseudo.pseudo_total_elemental_resistance",
+              "value": {
+               "min": 24
+              }
+             }
+            ]
+           }
+          ],
+          "type": "Ruby Ring"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Ruby Ring",
+          "iLvl ≥ 80",
+          "Không corrupt"
+         ],
+         "stats": [
+          "K.NT tổng ≥ 24"
+         ],
+         "need": 1,
+         "of": 1
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true,
+          "ilvl": true,
+          "m0": false
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "accessory.ring"
+             },
+             "ilvl": {
+              "min": 80
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Ruby Ring"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Ruby Ring",
+          "iLvl ≥ 80",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true,
+          "ilvl": true,
+          "m0": true
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "accessory.ring"
+             },
+             "ilvl": {
+              "min": 80
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": [
+             {
+              "id": "pseudo.pseudo_total_elemental_resistance",
+              "value": {
+               "min": 24
+              }
+             }
+            ]
+           }
+          ],
+          "type": "Ruby Ring"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Ruby Ring",
+          "iLvl ≥ 80",
+          "Không corrupt"
+         ],
+         "stats": [
+          "K.NT tổng ≥ 24"
+         ],
+         "need": 1,
+         "of": 1
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "m0": false
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "accessory.ring"
+             },
+             "ilvl": {
+              "min": 80
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Ruby Ring"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Ruby Ring",
+          "iLvl ≥ 80",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "m0": false
+         },
+         "edit": {},
+         "need": 1
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "accessory.ring"
+             },
+             "ilvl": {
+              "min": 80
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Ruby Ring"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Ruby Ring",
+          "iLvl ≥ 80",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "sockets": false,
+          "g_ar": true
+         },
+         "edit": {
+          "quality": 20,
+          "ilvl": 75
+         },
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "accessory.ring"
+             },
+             "ilvl": {
+              "min": 75
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": [
+             {
+              "id": "pseudo.pseudo_total_elemental_resistance",
+              "value": {
+               "min": 24
+              }
+             }
+            ]
+           }
+          ],
+          "type": "Ruby Ring"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Ruby Ring",
+          "iLvl ≥ 75",
+          "Không corrupt"
+         ],
+         "stats": [
+          "K.NT tổng ≥ 24"
+         ],
+         "need": 1,
+         "of": 1
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true
+         },
+         "edit": {
+          "m0": 7
+         },
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "accessory.ring"
+             },
+             "ilvl": {
+              "min": 80
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": [
+             {
+              "id": "pseudo.pseudo_total_elemental_resistance",
+              "value": {
+               "min": 7
+              }
+             }
+            ]
+           }
+          ],
+          "type": "Ruby Ring"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Ruby Ring",
+          "iLvl ≥ 80",
+          "Không corrupt"
+         ],
+         "stats": [
+          "K.NT tổng ≥ 7"
+         ],
+         "need": 1,
+         "of": 1
+        }
+       }
+      ]
+     },
+     {
+      "mode": {
+       "strict": false,
+       "by_base": false,
+       "all_lines": true
+      },
+      "rows": [
+       {
+        "key": "base",
+        "section": "base",
+        "text": "Đúng base: Ruby Ring",
+        "on": true,
+        "enabled": true,
+        "tag": null,
+        "show_min": null
+       },
+       {
+        "key": "ilvl",
+        "section": "base",
+        "text": "Item level 80",
+        "on": true,
+        "enabled": true,
+        "tag": null,
+        "show_min": 80
+       },
+       {
+        "key": "m0",
+        "section": "implicit",
+        "text": "+27% to Fire Resistance",
+        "on": true,
+        "enabled": true,
+        "tag": "→ gộp vào K.NT tổng",
+        "show_min": 24
+       }
+      ],
+      "slots": 0,
+      "n_explicit": 0,
+      "need": 1,
+      "m0": 1,
+      "builds": [
+       {
+        "sel": {
+         "on": {},
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "accessory.ring"
+             },
+             "ilvl": {
+              "min": 80
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": [
+             {
+              "id": "pseudo.pseudo_total_elemental_resistance",
+              "value": {
+               "min": 24
+              }
+             }
+            ]
+           }
+          ],
+          "type": "Ruby Ring"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Ruby Ring",
+          "iLvl ≥ 80",
+          "Không corrupt"
+         ],
+         "stats": [
+          "K.NT tổng ≥ 24"
+         ],
+         "need": 1,
+         "of": 1
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true,
+          "ilvl": true,
+          "m0": true
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "accessory.ring"
+             },
+             "ilvl": {
+              "min": 80
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": [
+             {
+              "id": "pseudo.pseudo_total_elemental_resistance",
+              "value": {
+               "min": 24
+              }
+             }
+            ]
+           }
+          ],
+          "type": "Ruby Ring"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Ruby Ring",
+          "iLvl ≥ 80",
+          "Không corrupt"
+         ],
+         "stats": [
+          "K.NT tổng ≥ 24"
+         ],
+         "need": 1,
+         "of": 1
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true,
+          "ilvl": true,
+          "m0": false
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "accessory.ring"
+             },
+             "ilvl": {
+              "min": 80
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Ruby Ring"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Ruby Ring",
+          "iLvl ≥ 80",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true,
+          "ilvl": true,
+          "m0": true
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "accessory.ring"
+             },
+             "ilvl": {
+              "min": 80
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": [
+             {
+              "id": "pseudo.pseudo_total_elemental_resistance",
+              "value": {
+               "min": 24
+              }
+             }
+            ]
+           }
+          ],
+          "type": "Ruby Ring"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Ruby Ring",
+          "iLvl ≥ 80",
+          "Không corrupt"
+         ],
+         "stats": [
+          "K.NT tổng ≥ 24"
+         ],
+         "need": 1,
+         "of": 1
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "m0": false
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "accessory.ring"
+             },
+             "ilvl": {
+              "min": 80
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Ruby Ring"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Ruby Ring",
+          "iLvl ≥ 80",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "m0": false
+         },
+         "edit": {},
+         "need": 1
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "accessory.ring"
+             },
+             "ilvl": {
+              "min": 80
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Ruby Ring"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Ruby Ring",
+          "iLvl ≥ 80",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "sockets": false,
+          "g_ar": true
+         },
+         "edit": {
+          "quality": 20,
+          "ilvl": 75
+         },
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "accessory.ring"
+             },
+             "ilvl": {
+              "min": 75
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": [
+             {
+              "id": "pseudo.pseudo_total_elemental_resistance",
+              "value": {
+               "min": 24
+              }
+             }
+            ]
+           }
+          ],
+          "type": "Ruby Ring"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Ruby Ring",
+          "iLvl ≥ 75",
+          "Không corrupt"
+         ],
+         "stats": [
+          "K.NT tổng ≥ 24"
+         ],
+         "need": 1,
+         "of": 1
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true
+         },
+         "edit": {
+          "m0": 7
+         },
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "accessory.ring"
+             },
+             "ilvl": {
+              "min": 80
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": [
+             {
+              "id": "pseudo.pseudo_total_elemental_resistance",
+              "value": {
+               "min": 7
+              }
+             }
+            ]
+           }
+          ],
+          "type": "Ruby Ring"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Ruby Ring",
+          "iLvl ≥ 80",
+          "Không corrupt"
+         ],
+         "stats": [
+          "K.NT tổng ≥ 7"
+         ],
+         "need": 1,
+         "of": 1
+        }
+       }
+      ]
+     },
+     {
+      "mode": {
+       "strict": true,
+       "by_base": true,
+       "all_lines": false
+      },
+      "rows": [
+       {
+        "key": "base",
+        "section": "base",
+        "text": "Đúng base: Ruby Ring",
+        "on": true,
+        "enabled": true,
+        "tag": null,
+        "show_min": null
+       },
+       {
+        "key": "ilvl",
+        "section": "base",
+        "text": "Item level 80",
+        "on": true,
+        "enabled": true,
+        "tag": null,
+        "show_min": 80
+       },
+       {
+        "key": "m0",
+        "section": "implicit",
+        "text": "+27% to Fire Resistance",
+        "on": true,
+        "enabled": true,
+        "tag": "→ gộp vào K.NT tổng",
+        "show_min": 27
+       }
+      ],
+      "slots": 0,
+      "n_explicit": 0,
+      "need": 1,
+      "m0": 1,
+      "builds": [
+       {
+        "sel": {
+         "on": {},
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "accessory.ring"
+             },
+             "ilvl": {
+              "min": 80
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": [
+             {
+              "id": "pseudo.pseudo_total_elemental_resistance",
+              "value": {
+               "min": 27
+              }
+             }
+            ]
+           }
+          ],
+          "type": "Ruby Ring"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Ruby Ring",
+          "iLvl ≥ 80",
+          "Không corrupt"
+         ],
+         "stats": [
+          "K.NT tổng ≥ 27"
+         ],
+         "need": 1,
+         "of": 1
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true,
+          "ilvl": true,
+          "m0": true
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "accessory.ring"
+             },
+             "ilvl": {
+              "min": 80
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": [
+             {
+              "id": "pseudo.pseudo_total_elemental_resistance",
+              "value": {
+               "min": 27
+              }
+             }
+            ]
+           }
+          ],
+          "type": "Ruby Ring"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Ruby Ring",
+          "iLvl ≥ 80",
+          "Không corrupt"
+         ],
+         "stats": [
+          "K.NT tổng ≥ 27"
+         ],
+         "need": 1,
+         "of": 1
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true,
+          "ilvl": true,
+          "m0": false
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "accessory.ring"
+             },
+             "ilvl": {
+              "min": 80
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Ruby Ring"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Ruby Ring",
+          "iLvl ≥ 80",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true,
+          "ilvl": true,
+          "m0": true
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "accessory.ring"
+             },
+             "ilvl": {
+              "min": 80
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": [
+             {
+              "id": "pseudo.pseudo_total_elemental_resistance",
+              "value": {
+               "min": 27
+              }
+             }
+            ]
+           }
+          ],
+          "type": "Ruby Ring"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Ruby Ring",
+          "iLvl ≥ 80",
+          "Không corrupt"
+         ],
+         "stats": [
+          "K.NT tổng ≥ 27"
+         ],
+         "need": 1,
+         "of": 1
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "m0": false
+         },
+         "edit": {},
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "accessory.ring"
+             },
+             "ilvl": {
+              "min": 80
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Ruby Ring"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Ruby Ring",
+          "iLvl ≥ 80",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "m0": false
+         },
+         "edit": {},
+         "need": 1
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "accessory.ring"
+             },
+             "ilvl": {
+              "min": 80
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": []
+           }
+          ],
+          "type": "Ruby Ring"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Ruby Ring",
+          "iLvl ≥ 80",
+          "Không corrupt"
+         ],
+         "stats": [],
+         "need": 0,
+         "of": 0
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "sockets": false,
+          "g_ar": true
+         },
+         "edit": {
+          "quality": 20,
+          "ilvl": 75
+         },
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "accessory.ring"
+             },
+             "ilvl": {
+              "min": 75
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": [
+             {
+              "id": "pseudo.pseudo_total_elemental_resistance",
+              "value": {
+               "min": 27
+              }
+             }
+            ]
+           }
+          ],
+          "type": "Ruby Ring"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Ruby Ring",
+          "iLvl ≥ 75",
+          "Không corrupt"
+         ],
+         "stats": [
+          "K.NT tổng ≥ 27"
+         ],
+         "need": 1,
+         "of": 1
+        }
+       },
+       {
+        "sel": {
+         "on": {
+          "base": true
+         },
+         "edit": {
+          "m0": 7
+         },
+         "need": null
+        },
+        "query": {
+         "query": {
+          "status": {
+           "option": "securable"
+          },
+          "filters": {
+           "misc_filters": {
+            "filters": {
+             "corrupted": {
+              "option": "false"
+             }
+            }
+           },
+           "type_filters": {
+            "filters": {
+             "rarity": {
+              "option": "normal"
+             },
+             "category": {
+              "option": "accessory.ring"
+             },
+             "ilvl": {
+              "min": 80
+             }
+            }
+           }
+          },
+          "stats": [
+           {
+            "type": "and",
+            "filters": [
+             {
+              "id": "pseudo.pseudo_total_elemental_resistance",
+              "value": {
+               "min": 7
+              }
+             }
+            ]
+           }
+          ],
+          "type": "Ruby Ring"
+         },
+         "sort": {
+          "price": "asc"
+         }
+        },
+        "summary": {
+         "req": [
+          "Base: Ruby Ring",
+          "iLvl ≥ 80",
+          "Không corrupt"
+         ],
+         "stats": [
+          "K.NT tổng ≥ 7"
+         ],
+         "need": 1,
+         "of": 1
+        }
+       }
+      ]
+     }
+    ]
    }
   }
  ],
@@ -19321,8 +27410,558 @@
     "found": null,
     "lines": null
    }
-  ]
+  ],
+  "rates": {
+   "exalted": 1.0,
+   "divine": 352.4,
+   "chaos": 14.19250906161901
+  }
  },
+ "socket_cases": [
+  {
+   "name": "no 3",
+   "W": 1920,
+   "H": 1080,
+   "w": 2,
+   "h": 4,
+   "box": [
+    1000,
+    398,
+    1380,
+    644
+   ],
+   "frames": [
+    [
+     1080,
+     648,
+     105,
+     210
+    ]
+   ],
+   "rings": [
+    [
+     1106,
+     727,
+     16,
+     21,
+     15
+    ],
+    [
+     1159,
+     727,
+     16,
+     21,
+     15
+    ],
+    [
+     1159,
+     779,
+     16,
+     21,
+     15
+    ]
+   ],
+   "expect": 3
+  },
+  {
+   "name": "gay 2",
+   "W": 1920,
+   "H": 1080,
+   "w": 2,
+   "h": 4,
+   "box": [
+    1000,
+    398,
+    1380,
+    644
+   ],
+   "frames": [
+    [
+     1080,
+     648,
+     105,
+     210
+    ]
+   ],
+   "rings": [
+    [
+     1106,
+     753,
+     16,
+     21,
+     15
+    ],
+    [
+     1159,
+     753,
+     16,
+     21,
+     15
+    ]
+   ],
+   "expect": 2
+  },
+  {
+   "name": "mu 1",
+   "W": 1920,
+   "H": 1080,
+   "w": 2,
+   "h": 2,
+   "box": [
+    1000,
+    398,
+    1380,
+    644
+   ],
+   "frames": [
+    [
+     1080,
+     648,
+     105,
+     105
+    ]
+   ],
+   "rings": [
+    [
+     1132,
+     700,
+     16,
+     21,
+     15
+    ],
+    [
+     1140,
+     388,
+     16,
+     21,
+     15
+    ],
+    [
+     1193,
+     388,
+     16,
+     21,
+     15
+    ]
+   ],
+   "expect": 1
+  },
+  {
+   "name": "ao 3",
+   "W": 1920,
+   "H": 1080,
+   "w": 2,
+   "h": 3,
+   "box": [
+    1000,
+    398,
+    1380,
+    644
+   ],
+   "frames": [
+    [
+     1080,
+     648,
+     105,
+     158
+    ]
+   ],
+   "rings": [
+    [
+     1106,
+     701,
+     16,
+     21,
+     15
+    ],
+    [
+     1159,
+     701,
+     16,
+     21,
+     15
+    ],
+    [
+     1159,
+     753,
+     16,
+     21,
+     15
+    ]
+   ],
+   "expect": 3
+  },
+  {
+   "name": "ao 4",
+   "W": 1920,
+   "H": 1080,
+   "w": 2,
+   "h": 3,
+   "box": [
+    1000,
+    398,
+    1380,
+    644
+   ],
+   "frames": [
+    [
+     1080,
+     648,
+     105,
+     158
+    ]
+   ],
+   "rings": [
+    [
+     1106,
+     701,
+     16,
+     21,
+     15
+    ],
+    [
+     1159,
+     701,
+     16,
+     21,
+     15
+    ],
+    [
+     1159,
+     753,
+     16,
+     21,
+     15
+    ],
+    [
+     1106,
+     753,
+     16,
+     21,
+     15
+    ]
+   ],
+   "expect": 4
+  },
+  {
+   "name": "giao 2",
+   "W": 1920,
+   "H": 1080,
+   "w": 1,
+   "h": 4,
+   "box": [
+    1000,
+    398,
+    1380,
+    644
+   ],
+   "frames": [
+    [
+     1080,
+     648,
+     53,
+     210
+    ]
+   ],
+   "rings": [
+    [
+     1106,
+     727,
+     16,
+     21,
+     15
+    ],
+    [
+     1106,
+     779,
+     16,
+     21,
+     15
+    ]
+   ],
+   "expect": 2
+  },
+  {
+   "name": "dua 1",
+   "W": 1920,
+   "H": 1080,
+   "w": 1,
+   "h": 3,
+   "box": [
+    1000,
+    398,
+    1380,
+    644
+   ],
+   "frames": [
+    [
+     1080,
+     648,
+     53,
+     158
+    ]
+   ],
+   "rings": [
+    [
+     1106,
+     727,
+     16,
+     21,
+     15
+    ]
+   ],
+   "expect": 1
+  },
+  {
+   "name": "giao 3",
+   "W": 1920,
+   "H": 1080,
+   "w": 1,
+   "h": 4,
+   "box": [
+    1000,
+    398,
+    1380,
+    644
+   ],
+   "frames": [
+    [
+     1080,
+     648,
+     53,
+     210
+    ]
+   ],
+   "rings": [
+    [
+     1106,
+     700,
+     16,
+     21,
+     15
+    ],
+    [
+     1106,
+     753,
+     16,
+     21,
+     15
+    ],
+    [
+     1106,
+     806,
+     16,
+     21,
+     15
+    ]
+   ],
+   "expect": 3
+  },
+  {
+   "name": "no 3, 720p",
+   "W": 1280,
+   "H": 720,
+   "w": 2,
+   "h": 4,
+   "box": [
+    640,
+    182,
+    1020,
+    428
+   ],
+   "frames": [
+    [
+     720,
+     432,
+     70,
+     140
+    ]
+   ],
+   "rings": [
+    [
+     737,
+     484,
+     11,
+     14,
+     15
+    ],
+    [
+     773,
+     484,
+     11,
+     14,
+     15
+    ],
+    [
+     773,
+     520,
+     11,
+     14,
+     15
+    ]
+   ],
+   "expect": 3
+  },
+  {
+   "name": "no 3, cua so lech 4%",
+   "W": 1920,
+   "H": 1080,
+   "w": 2,
+   "h": 4,
+   "box": [
+    1000,
+    398,
+    1380,
+    644
+   ],
+   "frames": [
+    [
+     1080,
+     648,
+     101,
+     202
+    ]
+   ],
+   "rings": [
+    [
+     1105,
+     724,
+     16,
+     20,
+     15
+    ],
+    [
+     1156,
+     724,
+     16,
+     20,
+     15
+    ],
+    [
+     1156,
+     774,
+     16,
+     20,
+     15
+    ]
+   ],
+   "expect": 3
+  },
+  {
+   "name": "khong khung",
+   "W": 1920,
+   "H": 1080,
+   "w": 2,
+   "h": 4,
+   "box": [
+    1000,
+    398,
+    1380,
+    644
+   ],
+   "frames": [],
+   "rings": [
+    [
+     1106,
+     727,
+     16,
+     21,
+     15
+    ],
+    [
+     1159,
+     727,
+     16,
+     21,
+     15
+    ],
+    [
+     1159,
+     779,
+     16,
+     21,
+     15
+    ]
+   ],
+   "expect": null
+  },
+  {
+   "name": "da gan rune",
+   "W": 1920,
+   "H": 1080,
+   "w": 2,
+   "h": 4,
+   "box": [
+    1000,
+    398,
+    1380,
+    644
+   ],
+   "frames": [
+    [
+     1080,
+     648,
+     105,
+     210
+    ]
+   ],
+   "rings": [
+    [
+     1106,
+     753,
+     16,
+     21,
+     150
+    ],
+    [
+     1159,
+     753,
+     16,
+     21,
+     150
+    ]
+   ],
+   "expect": null
+  },
+  {
+   "name": "khong lo",
+   "W": 1920,
+   "H": 1080,
+   "w": 2,
+   "h": 4,
+   "box": [
+    1000,
+    398,
+    1380,
+    644
+   ],
+   "frames": [
+    [
+     1080,
+     648,
+     105,
+     210
+    ]
+   ],
+   "rings": [
+    [
+     1140,
+     388,
+     16,
+     21,
+     15
+    ],
+    [
+     1193,
+     388,
+     16,
+     21,
+     15
+    ]
+   ],
+   "expect": null
+  }
+ ],
  "limit_cases": [
   {
    "name": "mot_minh",

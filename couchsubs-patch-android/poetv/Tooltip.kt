@@ -21,14 +21,16 @@ object TooltipFinder {
      * Tab stash đặc biệt (Abyss, currency…; ảnh TV 26/12/2026) và đồ không gắn được sockets: chỉ có "Unstack",
      * "Bulk Move", "Edit Search". Không dùng "Clear Search": cây passive cũng có. Bảng Runeshape: "Inspect Runes",
      * "Quick Navigate". OCR hay đọc "Inspect" thành "lnspect", "Search" thành "Scarch" nên hai mẫu đó để lỏng.
+     * Cửa sổ Ritual (ảnh TV 01/01/2027): "Reroll Favours", "Defer Mode"; dây chuyền, nhẫn, đai không có "Manage Sockets",
+     * mà tiêu đề "FAVOURS" ở trên cùng chữ vàng nền vàng nên hay đọc hụt.
      */
     val UI_MARKERS = Regex("NAVIGATE|COMPARE|MOREACTIONS|REORDERTABS|PRICECHECK|MANAGESOCKETS|TOGGLEWEAPONSET" +
-        "|UNSTACK|BULKMOVE|EDITS[EC]ARCH|NSPECTRUNES")
+        "|UNSTACK|BULKMOVE|EDITS[EC]ARCH|NSPECTRUNES|FAVOURS|DEFERMODE")
     /** Chỉ đọc phần màn hình từ 70% chiều cao trở xuống để tìm dòng gợi ý đó. */
     const val UI_STRIP = 0.70
     /**
      * Dấu hiệu yếu ở dải đáy (chưa đủ chắc), thấy thì đọc thêm dải trên cùng tìm tiêu đề cửa sổ:
-     * PoE2 đồ đang mặc không có sockets chỉ còn "Pick Up"/"Drop" → "INVENTORY"; cửa sổ Ritual (PoE1, PoE2) có
+     * PoE2 đồ đang mặc không có sockets chỉ còn "Pick Up"/"Drop" → "INVENTORY"; cửa sổ Ritual đọc hụt hai nút trên có
      * "Rituals Remaining"/"Cancel"/"Offer Tribute" ở đáy → tiêu đề "FAVOURS".
      */
     val UI_WEAK = Regex("PICKUP|DROP|TRIBUTE|RITUALS|CANCEL|DEFER|REROLL")
@@ -104,6 +106,8 @@ object TooltipFinder {
                     p !== l && -0.5 * l.h < l.y0 - p.y1 && l.y0 - p.y1 < 2.0 * l.h && p.y0 < l.y0 &&
                         Math.abs(p.cx - l.cx) < 0.04 * W
                 }
+                // dòng loại đồ "Ring" dưới tên base (PoE2 cũng có base tên "Ring"), không phải tiêu đề
+                if (data.game == "poe2" && above.isNotEmpty() && data.findBase(above.last().text) != null) continue
                 cands.add(if (above.isNotEmpty()) listOf(above.last(), l) else listOf(l))
             } else if (data.findGem(l.text) != null || data.findOther(l.text) != null) {
                 // gem, currency: tiêu đề 1 dòng, không ghép dòng phía trên (dòng trên có thể là mục khác của cùng danh sách)

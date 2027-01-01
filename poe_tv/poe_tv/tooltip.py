@@ -42,13 +42,15 @@ def needs_fine(header: list[str], data: Data) -> bool:
 # Tab stash đặc biệt (Abyss, currency…; ảnh TV 26/12/2026) và đồ không gắn được sockets: chỉ có "Unstack", "Bulk Move",
 # "Edit Search". Không dùng "Clear Search": cây passive cũng có. Bảng Runeshape: "Inspect Runes", "Quick Navigate".
 # OCR hay đọc "Inspect" thành "lnspect", "Search" thành "Scarch" nên hai mẫu đó để lỏng.
+# Cửa sổ Ritual (ảnh TV 01/01/2027): "Reroll Favours", "Defer Mode". Món gắn rune được còn có "Manage Sockets", nhưng dây
+# chuyền, nhẫn, đai thì không, mà tiêu đề "FAVOURS" ở trên cùng chữ vàng nền vàng nên hay đọc hụt.
 UI_MARKERS = re.compile(r"NAVIGATE|COMPARE|MOREACTIONS|REORDERTABS|PRICECHECK|MANAGESOCKETS|TOGGLEWEAPONSET"
-                        r"|UNSTACK|BULKMOVE|EDITS[EC]ARCH|NSPECTRUNES")
+                        r"|UNSTACK|BULKMOVE|EDITS[EC]ARCH|NSPECTRUNES|FAVOURS|DEFERMODE")
 UI_STRIP = 0.70        # chỉ đọc phần màn hình từ 70% chiều cao trở xuống (dòng gợi ý nằm ở đáy)
 # Dấu hiệu yếu ở dải đáy (chưa đủ để chắc chắn), thấy thì đọc thêm dải trên cùng tìm tiêu đề cửa sổ:
 # - PoE2 rê vào đồ đang mặc không có sockets: dòng gợi ý chỉ còn "Pick Up"/"Drop" (có thể có cả lúc nhặt đồ dưới đất)
 #   → tiêu đề "INVENTORY" (nhãn tab dưới thanh L1/R1).
-# - Cửa sổ Ritual (PoE1 và PoE2, ảnh bản PC 22/11/2026): đáy có "Rituals Remaining"/"Cancel"/"Offer Tribute"
+# - Cửa sổ Ritual không đọc được hai nút trên (PoE1 và PoE2, ảnh bản PC 22/11/2026): đáy có "Rituals Remaining"/"Cancel"/"Offer Tribute"
 #   → tiêu đề "FAVOURS".
 UI_WEAK = re.compile(r"PICKUP|DROP|TRIBUTE|RITUALS|CANCEL|DEFER|REROLL")
 UI_TITLE = re.compile(r"INVENTORY|STASH|FAVOURS")
@@ -111,6 +113,8 @@ def find(img: np.ndarray, data: Data, fine: bool | None = False, fast: bool = Tr
             # khung chữ 2 dòng tên/loại có thể chạm nhau (khoảng cách 0) khi tìm chữ trên ảnh thu nhỏ
             above = [p for p in lines[:i] if p is not l and -0.5 * l.h < l.y0 - p.y1 < 2.0 * l.h
                      and p.y0 < l.y0 and abs(p.cx - l.cx) < 0.04 * W]
+            if above and data.game == "poe2" and data.find_base(above[-1].text):
+                continue        # dòng loại đồ "Ring" dưới tên base (PoE2 cũng có base tên "Ring"), không phải tiêu đề
             cands.append([above[-1], l] if above else [l])
         elif data.find_gem(l.text) or data.find_other(l.text):
             # gem, currency: tiêu đề 1 dòng, không ghép dòng phía trên (dòng trên có thể là mục khác của cùng danh sách)

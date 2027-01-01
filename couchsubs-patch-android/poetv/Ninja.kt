@@ -33,13 +33,17 @@ class Ninja(private val league: () -> String, private val known: Collection<Stri
     class Table(responses: List<JSONObject>, known: Collection<String>, val at: Long = System.currentTimeMillis()) {
         /** 1 Divine = bấy nhiêu Exalted. */
         val ex: Double
+        /** 1 Divine = bấy nhiêu Chaos. */
+        val chaos: Double
         val entries = HashMap<Pair<String, Int?>, Entry>()
         private val names: Array<String>
 
         init {
             var rate = 0.0
+            var rateChaos = 0.0
             for (o in responses) {
-                rateEx(o).takeIf { it > 0 }?.let { rate = it }
+                rate(o, "exalted").takeIf { it > 0 }?.let { rate = it }
+                rate(o, "chaos").takeIf { it > 0 }?.let { rateChaos = it }
                 val byId = HashMap<String, String>()
                 o.optJSONArray("items")?.let { a ->
                     for (i in 0 until a.length()) a.getJSONObject(i).let { x ->
@@ -58,7 +62,16 @@ class Ninja(private val league: () -> String, private val known: Collection<Stri
                 }
             }
             ex = rate
+            chaos = rateChaos
             names = (entries.keys.map { it.first } + known).toSortedSet().toTypedArray()
+        }
+
+        /** Giá 1 Exalted, Divine, Chaos tính bằng Exalted (để quy giá trên trang trade về một loại tiền). */
+        fun rates(): Map<String, Double>? {
+            if (ex <= 0) return null
+            val r = linkedMapOf("exalted" to 1.0, "divine" to ex)
+            if (chaos > 0) r["chaos"] = ex / chaos
+            return r
         }
 
         /** Tên (chữ cái thường) đã biết khớp với chữ OCR, null nếu không phải tên đồ theo lô. */
@@ -100,7 +113,7 @@ class Ninja(private val league: () -> String, private val known: Collection<Stri
         init {
             var rate = 0.0
             for (o in responses) {
-                rateEx(o).takeIf { it > 0 }?.let { rate = it }
+                rate(o, "exalted").takeIf { it > 0 }?.let { rate = it }
                 val ls = o.optJSONArray("lines") ?: continue
                 for (i in 0 until ls.length()) {
                     val l = ls.getJSONObject(i)
@@ -239,11 +252,11 @@ class Ninja(private val league: () -> String, private val known: Collection<Stri
         /** Base đã nâng bằng rune (chữ cái thường): giá khác hẳn base thường. */
         private val FORGED = Regex("^rune(forged|mastered)")
 
-        /** 1 Divine = bấy nhiêu Exalted (0 = không ghi) trong một phản hồi của poe.ninja. */
-        private fun rateEx(o: JSONObject): Double {
+        /** 1 Divine = bấy nhiêu Exalted hoặc Chaos (0 = không ghi) trong một phản hồi của poe.ninja. */
+        private fun rate(o: JSONObject, currency: String): Double {
             val core = o.optJSONObject("core") ?: JSONObject()
             if (core.optString("primary") != "divine") throw IllegalStateException("poe.ninja đổi đơn vị giá")
-            return core.optJSONObject("rates")?.optDouble("exalted", 0.0)?.takeIf { !it.isNaN() } ?: 0.0
+            return core.optJSONObject("rates")?.optDouble(currency, 0.0)?.takeIf { !it.isNaN() } ?: 0.0
         }
 
         /** Giá ngắn gọn: "2.4 div" / "4.6 ex" / "<0.01 ex"; [ex]: 1 Divine = bấy nhiêu Exalted. */

@@ -59,7 +59,7 @@ PSEUDO_LABEL = {v: k for k, v in {
     "K.NT": "pseudo.pseudo_total_elemental_resistance", "K.Chaos": "pseudo.pseudo_total_chaos_resistance",
     "Str": "pseudo.pseudo_total_strength", "Dex": "pseudo.pseudo_total_dexterity", "Int": "pseudo.pseudo_total_intelligence",
 }.items()}
-EQUIP_LABEL = {"pdps": "pDPS", "edps": "eDPS", "ar": "Giáp", "ev": "Né", "es": "ES"}
+EQUIP_LABEL = {"pdps": "pDPS", "edps": "eDPS", "ar": "Giáp", "ev": "Né", "es": "ES", "rune_sockets": "Lỗ rune"}
 # dòng đã gộp vào tổng (máu, ES cộng thẳng, kháng, thuộc tính): Dòng: TẤT CẢ không lọc riêng lần nữa
 FOLDED = {"# to maximum Life", "# to maximum Energy Shield"}
 # Dòng: TẤT CẢ không lọc riêng các dòng local đã nằm trong DPS (vũ khí) hay Giáp/Né/ES (giáp)
@@ -168,14 +168,20 @@ def labels(q: dict, it: Item, totals: bool = False) -> dict:
             if "min" in f:
                 req.append(f"{EQUIP_LABEL.get(k, k)} ≥ {_num(f['min'])}")
     mf = (flt.get("misc_filters") or {}).get("filters") or {}
-    if "ilvl" in mf:
-        req.append(f"iLvl ≥ {_num(mf['ilvl']['min'])}")
+    tf = (flt.get("type_filters") or {}).get("filters") or {}
+    if "quality" in tf and it.rarity != "Gem":
+        req.append(f"Quality ≥ {_num(tf['quality']['min'])}%")
+    for f in (mf, tf):
+        if "ilvl" in f:
+            req.append(f"iLvl ≥ {_num(f['ilvl']['min'])}")
     if "gem_level" in mf:
         req.append(f"Cấp ≥ {_num(mf['gem_level']['min'])}")
     if "quality" in mf:
         req.append(f"CL ≥ {_num(mf['quality']['min'])}")
     if (mf.get("corrupted") or {}).get("option") == "true":
         req.append("Corrupted")
+    elif it.white and "corrupted" in mf:
+        req.append("Không corrupt")
     refs = {}
     for m in it.mods:
         for sid in (((m.trade_ids or {}).get("explicit") or [None])[0], enchant_id(m)[0]):
@@ -212,7 +218,9 @@ def build(it: Item, status: str = "securable", game: str = "poe1", strict: bool 
     by_base: lọc đúng base (mặc định mọi base cùng loại đồ; đồ trắng luôn lọc đúng base).
     all_lines: lọc mọi dòng explicit đọc được (mặc định chỉ tổng máu/kháng/thuộc tính và mod quan trọng).
     Từ 3 dòng trở lên thì xếp vào nhóm đếm: mặc định cần đủ (số dòng − 1), all_lines cần đủ hết (bên gọi tự nới
-    khi quá ít món). Giáp/Né/ES và DPS vũ khí luôn bắt buộc."""
+    khi quá ít món). Giáp/Né/ES và DPS vũ khí luôn bắt buộc.
+    Đồ trắng PoE2 (it.white): cùng base thì DPS, Giáp như nhau, giá nằm ở số lỗ rune, quality, item level: lọc đúng base,
+    đồ trắng, không corrupt (nếu món không corrupt), lỗ và quality tối thiểu; bỏ DPS và Giáp/Né/ES."""
     rng = 0.0 if strict else RANGE
 
     def mn(v):
@@ -225,8 +233,9 @@ def build(it: Item, status: str = "securable", game: str = "poe1", strict: bool 
     qq = q["query"]
     flt = qq["filters"]
     stats = qq["stats"][0]["filters"]
-    if it.corrupted:
-        flt["misc_filters"] = {"filters": {"corrupted": {"option": "true"}}}
+    white = it.white
+    if it.corrupted or white:
+        flt["misc_filters"] = {"filters": {"corrupted": {"option": "true" if it.corrupted else "false"}}}
 
     unsure = [m for m in it.mods if m.score < MIN_SCORE]
     for m in unsure:
@@ -269,21 +278,29 @@ def build(it: Item, status: str = "securable", game: str = "poe1", strict: bool 
         qq["type"] = it.base or it.name
         return q, notes
 
-    if it.rarity in ("Normal", "Magic") and it.props.get("ilvl"):
+    ilvl = it.rarity in ("Normal", "Magic") and it.props.get("ilvl")
+    if ilvl and not poe2:
         # đồ làm base: item level quyết định mod có thể ra (tooltip chỉ có dòng này khi game hiện)
         flt.setdefault("misc_filters", {"filters": {}})["filters"]["ilvl"] = {"min": int(it.props["ilvl"][0])}
     if (it.rarity == "Normal" or by_base or it.category == "Cluster Jewel") and it.base:
         qq["type"] = it.base            # đồ trắng: giá nằm ở chính base; cluster jewel: Large/Medium/Small giá khác hẳn
 
     cat = trade_category(it.category, game)
-    tf = {"rarity": {"option": "nonunique"}}
+    tf = {"rarity": {"option": "normal" if white else "nonunique"}}
     if cat:
         tf["category"] = {"option": cat}
     else:
         qq["type"] = it.base
+    if ilvl and poe2:                   # trade2 để item level và quality ở nhóm type_filters
+        tf["ilvl"] = {"min": int(it.props["ilvl"][0])}
     flt["type_filters"] = {"filters": tf}
+    if white:
+        if it.sockets:
+            flt["equipment_filters"] = {"filters": {"rune_sockets": {"min": it.sockets}}}
+        if it.props.get("quality"):
+            tf["quality"] = {"min": mn(it.props["quality"][0])}
 
-    if is_weapon(it):
+    if is_weapon(it) and not white:
         wf = {}
         pdps, edps = it.pdps, it.edps
         if pdps >= 30:
@@ -348,7 +365,7 @@ def build(it: Item, status: str = "securable", game: str = "poe1", strict: bool 
         else:
             stats.extend(pool)
 
-    if is_armour(it):
+    if is_armour(it) and not white:
         af = {}
         for key, tkey in (("armour", "ar"), ("evasion", "ev"), ("es", "es")):
             if it.props.get(key):
@@ -359,9 +376,9 @@ def build(it: Item, status: str = "securable", game: str = "poe1", strict: bool 
             else:
                 flt["armour_filters"] = {"filters": af}
 
-    if defensive and life == 0 and es_flat < 40 and not (is_armour(it) and it.props.get("es")):
+    if defensive and not white and life == 0 and es_flat < 40 and not (is_armour(it) and it.props.get("es")):
         notes.append("Món không có máu: giá thật nhiều khả năng THẤP hơn các món tương tự tìm được")
-    gear = any(flt.get(k) for k in ("weapon_filters", "armour_filters", "equipment_filters"))
+    gear = white or any(flt.get(k) for k in ("weapon_filters", "armour_filters", "equipment_filters"))
     if not pool and not gear and not required and not all_lines:
         # không có dòng chính nào (jewel thường, flask…): lọc theo mọi dòng có số, cần đủ (tổng − 1)
         explicit_lines(True)

@@ -45,6 +45,8 @@ Các tùy chọn:
 - `=> 36 món đang bán | rẻ nhất 1 alch | phổ biến 1 chaos (5/10 món rẻ nhất)`: số món tương tự, giá rẻ nhất, mức giá hay gặp nhất trong 10 món rẻ nhất.
 - Dòng mod có `(?)`: OCR đọc chưa chắc (thường do chữ nền đè lên), **không** được dùng để lọc.
 - `! Món không có máu…`: đồ phòng thủ/trang sức không có máu. Công cụ chỉ tìm được món "ít nhất bằng của bạn", nên giá thật thường **thấp hơn** con số tìm được.
+- PoE2, đồ trắng: tra đúng base + số lỗ rune (đếm trên hình món) + quality + không corrupt. Đếm không chắc thì bỏ dòng lỗ.
+- PoE2: tỉ giá để đổi đơn vị (dòng "≈", "Tin cậy") lấy từ poe.ninja; PoE1 vẫn lấy từ sàn trao đổi của trang trade.
 - Đồ unique tra theo tên: chính xác nhất. Vũ khí rare tra theo DPS. Đồ rare phòng thủ chỉ để tham khảo.
 
 ## Giới hạn cần biết

@@ -53,6 +53,10 @@ CHƠI
   PoE1 tra realm Sony, PoE2 dùng chung trade.
 - PoE2, đồ bán theo lô (currency, rune, soul core, xương Abyss, omen, essence, uncut gem, lineage gem...): ô giá lấy từ
   poe.ninja, tải lại mỗi 30 phút. Bảng "Runeshape Combinations": giá hiện ngay trên tên từng dòng.
+- PoE2, đồ trắng (Normal, kể cả tên có chữ "Exceptional"): tìm đúng base, không corrupt, kèm số lỗ rune và quality của
+  món. Số lỗ đếm trên hình món trong ô đồ; đếm không chắc thì bỏ dòng "Lỗ rune" (ô giá không ghi dòng này), lúc đó giá
+  có thể thấp hơn thật, tự sửa ở phần chọn dòng. Đồ magic/rare chưa lọc theo số lỗ.
+- PoE2, cửa sổ Ritual (Favours): đưa con trỏ vào món là lên giá như trong túi đồ.
 - Ảnh và kết quả 30 lần tra gần nhất ở ~/poe_tv/poe_tv/logs (gửi kèm khi báo tra sai).
 
 LƯU Ý
