@@ -139,6 +139,34 @@ SYNTH = [
     ("poe2_white_ring", "poe2", _tooltip("Ruby Ring", [["Ring", "Item Level: 80"], ["+27% to Fire Resistance"]])),
 ]
 
+
+def _hat(es, life, mana, es_pct, fire, light, cold, junk=()):
+    """Mũ Horror Crown trên ảnh TV 01/01/2027, từng dòng ghi như ML Kit đọc. [junk]: ô chữ rác cùng hàng với dòng khác
+    (số mờ của stash phía sau, mảnh nhãn "PREFIX", bậc mod): (chữ, dòng ở cạnh, hoành độ giữa)."""
+    w, h, out = _tooltip(["Horror Crown", "Sorcerous Tiara"], [
+        ["Helmet: Item Level 82", "Quality: +20%", es], ["Requires: Level 70, 99 Int"], ["5% increased maximum Mana"],
+        [life + " to maximum Life", mana + " to maximum Mana", es_pct + " increased Energy Shield",
+         fire + " to Fire Resistance", light + " to Lightning Resistance", cold + " to Cold Resistance"]],
+        hint="Toggle Advanced Info  Navigate")
+    for text, beside, cx in junk:
+        y = next(l.y0 for l in out if beside in l.text)
+        out.append(_T(text, y + 1, cx=cx))
+    return w, h, out
+
+
+# 01/01/2027 (bản 18): ô giá ghi "Máu ≥ 1022, K.NT ≥ 189", thiếu ES. ML Kit đọc dấu "+" thành "1", dấu "(" thành "1", "/"
+# hoặc mất hẳn, "%" thành "9%"; dòng "Energy Shield: 198" dính chữ rác phía trước. Mọi ca phải ra đúng món này.
+HAT = [
+    ("poe2_hat_dung", _hat("Energy Shield: 198", "+136(120-139)", "+126(125-149)", "70(68-79)%", "+36(36-40)%", "+45(41-45)%",
+                           "+30(26-30)%")),
+    ("poe2_hat_cong_thanh_1", _hat("ENERGY SHIELD: 198", "1136(120-139)", "126(125-149)", "70(68-79)9%", "136(36-40)%", "45(41-45)%",
+                                   "30(26-30)%", junk=[("0", "SHIELD: 198", 640), ("IX", "maximum Life", 640), ("T3", "maximum Life", 1290)])),
+    ("poe2_hat_mat_ngoac", _hat("AENERCY SHIELD: 198", "136120-139)", "l126/125-149)", "7068-79)%", "3636-40)%", "+45(41 45)%",
+                                "30126-30)9%")),
+    ("poe2_hat_khong_khoang", _hat("SENERGY SHIELD: 198", "1136", "+126", "70%", "136%", "+45%", "30%")),
+]
+SYNTH += [(n, "poe2", t) for n, t in HAT]
+
 ALL = [(name, game) + sample_lines(name, path) for name, game, path in SAMPLES] + [(n, g) + t for n, g, t in SYNTH]
 for name, game, W, H, lines in ALL:
     D = data.load(game)
@@ -168,6 +196,11 @@ for name, game, W, H, lines in ALL:
                                "filter_lines_all": filter_lines(query.labels(qa, it)), "query_strict_base": qs})
         case["expect"]["picks"] = pick_cases(it, game)
     cases.append(case)
+for c in cases:
+    if c["name"] in dict(HAT):
+        assert c["expect"]["labels"]["req"] == ["ES ≥ 178", "Máu ≥ 122", "K.NT ≥ 99"], (c["name"], c["expect"]["labels"])
+        assert [m["values"] for m in c["expect"]["mods"]] == [[5], [136], [126], [70], [36], [45], [30]], c["name"]
+        assert c["expect"]["notes"] == [], (c["name"], c["expect"]["notes"])
 # kiểm riêng phần khớp: mod, tên món
 D = data.load("poe1")
 checks = []
@@ -198,6 +231,32 @@ for cat, t in [("Body Armour", "8% increased maximum Life"), ("Helmet", "8% incr
     checks.append({"game": "poe2", "cat": cat, "line": t, "clean": parse.clean_numbers(t), "ref": sm.ref if sm else None,
                    "score": sc, "n": sm.n_values if sm else None,
                    "eid": ((sm.trade_ids or {}).get("explicit") or [None])[0] if sm else None})
+UNSURE = {"As(41-45)% to Lightning Resistance", "As41-45)% to Lightning Resistance", "4S(41-45)% to Lightning Resistance",
+          "z0(68-79)% increased Armour", "3303-39) to maximum Mana"}
+# khoảng giá trị "(120-139)" dùng để soát số phía trước; số đúng hoặc không chắc thì giữ nguyên
+for t, want in [("1136(120-139) to maximum Life", "136 TO MAXIMUM LIFE"), ("+136(120-139) to maximum Life", "+136 TO MAXIMUM LIFE"),
+                ("136 (120-139) to maximum Life", "136 TO MAXIMUM LIFE"), ("136120-139) to maximum Life", "136 TO MAXIMUM LIFE"),
+                ("30126-30)% to Cold Resistance", "30% TO COLD RESISTANCE"), ("70168-79)9% increased Armour", "70% INCREASED ARMOUR"),
+                ("36/36-40)% to Fire Resistance", "36% TO FIRE RESISTANCE"), ("36(36 40)% to Fire Resistance", "36% TO FIRE RESISTANCE"),
+                ("45(41-45)2% to Lightning Resistance", "45% TO LIGHTNING RESISTANCE"),
+                ("Adds 15(4-6) to 13(11-16) Physical Damage", "ADDS 5 TO 13 PHYSICAL DAMAGE"),
+                ("8.3(7.5-9)% increased maximum Life", "8.3% INCREASED MAXIMUM LIFE"),
+                # ngoài khoảng mà bỏ số 1 vẫn không khớp (đồ tăng theo quality): giữ nguyên
+                ("112(80-91)% increased Armour", "112% INCREASED ARMOUR"), ("15(4-9)% increased Armour", "5% INCREASED ARMOUR"),
+                ("105(68-79)% increased Armour", "105% INCREASED ARMOUR"),
+                # số phía trước đọc hỏng thành chữ: không được lấy số của khoảng làm giá trị
+                ("As(41-45)% to Lightning Resistance", "AS% TO LIGHTNING RESISTANCE"),
+                ("As41-45)% to Lightning Resistance", "AS41-45)% TO LIGHTNING RESISTANCE"),
+                ("4S(41-45)% to Lightning Resistance", "4S% TO LIGHTNING RESISTANCE"),
+                ("z0(68-79)% increased Armour", "Z0% INCREASED ARMOUR"), ("3303-39) to maximum Mana", "3303-39) TO MAXIMUM MANA"),
+                ("36(36-40)% T0 Fire Resistance", "36% TO FIRE RESISTANCE"),
+                # không phải khoảng giá trị
+                ("Physical Damage: 27-127", "PHYSICAL DAMAGE: 27-127"), ("+136 to maximum Life", "+136 TO MAXIMUM LIFE")]:
+    got, sure = parse.read_numbers(t)
+    assert got == want and sure == (t not in UNSURE), (t, got, want, sure)
+    sm, sc = D2.match_mod(got, None)
+    checks.append({"game": "poe2", "line": t, "clean": got, "sure": sure, "ref": sm.ref if sm else None, "score": sc,
+                   "n": sm.n_values if sm else None, "eid": ((sm.trade_ids or {}).get("explicit") or [None])[0] if sm else None})
 names = []
 for t in ["Heavy Bel", "Vortex Cal", "Sapphire Rng", "Chaos Orh",
           "Heavy Belt", "Vortex Call", "HEAVY BELI", "Chaos Orb", "Sapphire Ring", "Vaal Regalia"]:

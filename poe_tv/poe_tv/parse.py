@@ -45,16 +45,84 @@ PROP_PATTERNS_POE2 = {
 # Chế độ "Advanced Descriptions" (bấm R3 trong game): có thêm dòng mô tả mod và khoảng giá trị "7(6-9)"
 META_LINE = re.compile(r"^\W*(PREFIX|SUFFIX|IMPLICIT|UNIQUE|MASTER\s*CRAFTED|CRAFTED|MONSTER|ENCHANT\w*|FRACTURED|"
                        r"CORRUPTED|FOULBORN|EATER|SEARING|SYNTHESI[SZ]ED|VEILED)\b.*\bMODIFIER\b")
-RANGE = re.compile(r"\s*\(\s*[+-]?\d+(?:\.\d+)?\s*[-–~]\s*[+-]?\d+(?:\.\d+)?\s*\)")
+RANGE = re.compile(r"\s*\(\s*[+-]?\d+(?:\.\d+)?\s*[-–~]\s*[+-]?\d+(?:\.\d+)?\s*\)(?:\d{1,2}(?=%))?")
+# Số đứng trước khoảng giá trị. ML Kit trên điện thoại (01/01/2027: "+136(120-139)" ra 1136) hay đọc dấu "+" thành "1",
+# dấu "(" thành "/", "1" hoặc mất hẳn, dấu "-" mất, "%" thành "9%" → lấy khoảng giá trị để soát lại số.
+RANGED = re.compile(r"(?<![\d.])(\d+(?:\.\d+)?)(?:\s*[(\[\{/]\s*|\s+)[+-]?(\d+(?:\.\d+)?)(?:\s*[-–~]\s*|\s+)[+-]?(\d+(?:\.\d+)?)"
+                    r"\s*[)\]\}](?:\d{1,2}(?=%))?")
+GLUED = re.compile(r"(?<![A-Z\d.(\[\{/])(\d+)\s*[-–~]\s*(\d+)\s*[)\]\}](?:\d{1,2}(?=%))?")       # mất "(": "3636-40)", "30126-30)"
+RANGE_LEFT = re.compile(r"\d\s*[-–~]\s*\d+(?:\.\d+)?\s*[)\]\}]")
+UNSURE = 90          # điểm tối đa của dòng có số lệch hẳn khoảng giá trị: dưới query.MIN_SCORE nên không đưa vào bộ lọc
+# Dòng thuộc tính "Nhãn: số" dính vài ký tự rác phía trước (số mờ của stash phía sau) hoặc OCR sai một chữ của nhãn
+PROP_LABELS = ("PHYSICAL DAMAGE", "ELEMENTAL DAMAGE", "CHAOS DAMAGE", "FIRE DAMAGE", "COLD DAMAGE", "LIGHTNING DAMAGE",
+               "ATTACKS PER SECOND", "ARMOUR", "EVASION RATING", "ENERGY SHIELD")
+# Không thấy khoảng giá trị: số có ba, bốn chữ số bắt đầu bằng 1 mà vô lý với dòng "+#" thì số 1 đó là dấu "+"
+PLUS_LIMIT = ((re.compile(r"^\+?#% to .*Resistances?$", re.I), 100), (re.compile(r"^\+?# to maximum (Life|Mana|Energy Shield)$", re.I), 1000))
 
 
 def is_meta(s: str) -> bool:
     return bool(META_LINE.match(s.upper()))
 
 
-def clean_numbers(s: str) -> str:
-    """Sửa lỗi OCR hay gặp: chữ O/I lẫn vào con số, số 1/0 lẫn vào chữ. Bỏ khoảng giá trị "(6-9)" và đuôi
-    "— Unscalable Value" của chế độ Advanced Descriptions."""
+def _without_plus(v: str) -> str | None:
+    """Số [v] khi coi chữ số 1 đầu tiên là dấu "+" đọc sai; None nếu không thể."""
+    return v[1:] if len(v) > 1 and v[0] == "1" and v[1] in "123456789" else None
+
+
+def _fit(v: str, lo: str, hi: str) -> str | None:
+    """Số [v] nằm trong khoảng [lo]–[hi] thì giữ; không thì thử bỏ số 1 đầu (dấu "+"); không khớp thì None."""
+    a, b = sorted((float(lo), float(hi)))
+    for x in (v, _without_plus(v)):
+        if x and a <= float(x) <= b:
+            return x
+    return None
+
+
+def _split_glued(run: str, hi: str) -> str | None:
+    """Số và đầu dưới của khoảng dính liền vì mất dấu "(" (hoặc "(" thành "1"): số ở chỗ tách duy nhất hợp lý."""
+    if float(run) <= float(hi):
+        return None                     # "41-45)": chỉ là khoảng, không có số nào dính phía trước
+    fits = set()
+    for i in range(1, len(run)):
+        for lo in (run[i:], run[i + 1:] if run[i] == "1" else ""):
+            if lo and not (lo[0] == "0" and len(lo) > 1) and float(lo) <= float(hi):
+                fits.add(_fit(run[:i], lo, hi))
+    fits.discard(None)
+    return fits.pop() if len(fits) == 1 else None
+
+
+def check_range(s: str) -> tuple[str, bool]:
+    """Soát số bằng khoảng giá trị rồi bỏ khoảng: "1136(120-139)" → "136". Trả (dòng chữ, số có tin được không).
+    Lệch khoảng ít thì vẫn tin (đồ tăng chỉ số theo quality); lệch hẳn, hoặc số đọc hỏng thành chữ thì không."""
+    sure = True
+
+    def ranged(m):
+        nonlocal sure
+        v, lo, hi = m.group(1, 2, 3)
+        x = _fit(v, lo, hi)
+        if x is None:
+            a, b = sorted((float(lo), float(hi)))
+            sure = sure and a / 2 <= float(v) <= b * 1.5 + 1
+        return x or v
+
+    s = GLUED.sub(lambda m: _split_glued(*m.group(1, 2)) or m.group(0), RANGED.sub(ranged, s))
+    return RANGE.sub("", s), sure and not RANGE_LEFT.search(s)        # còn sót khoảng: số phía trước đọc hỏng
+
+
+def prop_line(s: str) -> str | None:
+    """Dòng thuộc tính đọc chưa chuẩn ("0 ENERGY SHIELD: 198", "AENERCY SHIELD: 198") → "ENERGY SHIELD: 198"; None nếu
+    không phải. Bắt buộc có dấu ":" và số, để không nhận nhầm dòng mod."""
+    label, colon, rest = s.partition(":")
+    k = letters(label)
+    if not colon or not re.search(r"\d", rest):
+        return None
+    best = max(PROP_LABELS, key=lambda p: fuzz.ratio(k, letters(p)))
+    return f"{best}:{rest}" if fuzz.ratio(k, letters(best)) >= 85 and abs(len(k) - len(letters(best))) <= 3 else None
+
+
+def read_numbers(s: str) -> tuple[str, bool]:
+    """Sửa lỗi OCR hay gặp: chữ O/I lẫn vào con số, số 1/0 lẫn vào chữ. Soát số bằng khoảng giá trị "(6-9)" rồi bỏ
+    khoảng đó và đuôi "— Unscalable Value" của chế độ Advanced Descriptions. Trả (dòng chữ, số có tin được không)."""
     s = s.upper()
     s = re.sub(r"\s*[—–-]+\s*UNSCALABLE\s*VALUE", "", s)
     s = re.sub(r"(?<=[\d.])O", "0", s)
@@ -63,12 +131,33 @@ def clean_numbers(s: str) -> str:
     s = re.sub(r"(?<=\d)[IL|](?=[\d%])", "1", s)
     s = re.sub(r"(?<=[A-Z])1(?=[A-Z])", "I", s)
     s = re.sub(r"(?<=[A-Z])0(?=[A-Z])", "O", s)
-    s = RANGE.sub("", s)
-    return s
+    s = re.sub(r"\bT0\b", "TO", s)
+    return check_range(s)
+
+
+def clean_numbers(s: str) -> str:
+    return read_numbers(s)[0]
 
 
 def numbers(s: str) -> list[float]:
     return [float(x) for x in re.findall(r"\d+(?:\.\d+)?", s)]
+
+
+def mod_values(sm, txt: str) -> list[float]:
+    """Các số của dòng mod [txt] theo mẫu đã khớp [sm]."""
+    vals = numbers(txt)
+    if sm.n_values and len(vals) > sm.n_values:
+        vals = vals[-sm.n_values:]       # bỏ số rác dính phía trước
+    if sm.fixed_value is not None and not vals:
+        vals = [sm.fixed_value]
+    limit = next((n for pat, n in PLUS_LIMIT if pat.match(sm.ref)), None)
+    if limit and "+" not in txt and len(vals) == 1 and vals[0] >= limit and vals[0] == int(vals[0]):
+        fixed = _without_plus(str(int(vals[0])))
+        if fixed:
+            vals = [float(fixed)]
+    if sm.negate:
+        vals = [-v for v in vals]
+    return vals
 
 
 @dataclass
@@ -215,8 +304,12 @@ def parse(header: list[str], lines: list[ocr.Line], data: Data) -> Item:
     for sec in secs:
         texts = [clean_numbers(" ".join(l.text for l in sorted(r, key=lambda l: l.x0))) for r in sec]
         is_prop = False
-        for t in texts:
+        for r, t in zip(sec, texts):
             tt = t.replace(" ", "")
+            if not any(re.match(pat.replace(" ?", ""), tt) for pat in patterns.values()):
+                fixed = next(filter(None, map(prop_line, [t] + [clean_numbers(l.text) for l in r])), None)
+                if fixed:
+                    t, tt = fixed, fixed.replace(" ", "")
             for key, pat in patterns.items():
                 if re.match(pat.replace(" ?", ""), tt):
                     if key in ("phys", "ele", "chaos", "fire", "cold", "lightning"):
@@ -244,8 +337,10 @@ def parse(header: list[str], lines: list[ocr.Line], data: Data) -> Item:
                 continue            # dòng mô tả mod của chế độ Advanced Descriptions, không phải mod
             best = None
             for c in cands:
-                c = clean_numbers(c)
+                c, sure = read_numbers(c)
                 sm, score = data.match_mod(c, it.category)
+                if not sure:
+                    score = min(score, UNSURE)
                 if sm and (best is None or score > best[1]):
                     best = (sm, score, c)
             if best:
@@ -264,14 +359,7 @@ def parse(header: list[str], lines: list[ocr.Line], data: Data) -> Item:
             # dòng trong khối đầu mà trade chỉ có mã enchant (không có mã implicit): enchant, ví dụ 3 dòng đầu của
             # cluster jewel (số passive, loại passive nhỏ, số ô jewel)
             kind = "enchant" if kind0 == "implicit" and ids.get("enchant") and not ids.get("implicit") else kind0
-            vals = numbers(txt)
-            if sm.n_values and len(vals) > sm.n_values:
-                vals = vals[-sm.n_values:]       # bỏ số rác dính phía trước
-            if sm.fixed_value is not None and not vals:
-                vals = [sm.fixed_value]
-            if sm.negate:
-                vals = [-v for v in vals]
-            it.mods.append(Mod(text=txt, ref=sm.ref, kind=kind, values=vals,
+            it.mods.append(Mod(text=txt, ref=sm.ref, kind=kind, values=mod_values(sm, txt),
                                trade_ids=sm.trade_ids, score=score, better=sm.better))
     return it
 
@@ -295,11 +383,4 @@ def add_mutated(it: Item, rows_text: list[str], data: Data, min_score: float = 9
         sm, score = data.match_mod(txt, it.category)
         if not sm or score < min_score:
             continue
-        vals = numbers(txt)
-        if sm.n_values and len(vals) > sm.n_values:
-            vals = vals[-sm.n_values:]
-        if sm.fixed_value is not None and not vals:
-            vals = [sm.fixed_value]
-        if sm.negate:
-            vals = [-v for v in vals]
-        it.mutated.append((sm, vals, txt))
+        it.mutated.append((sm, mod_values(sm, txt), txt))

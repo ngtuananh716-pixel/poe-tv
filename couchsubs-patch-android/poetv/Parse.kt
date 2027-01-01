@@ -80,7 +80,23 @@ object Parse {
     /** Dòng mô tả mod của chế độ "Advanced Descriptions" (R3 trong game), không phải mod. */
     private val META_LINE = Regex("^\\W*(PREFIX|SUFFIX|IMPLICIT|UNIQUE|MASTER\\s*CRAFTED|CRAFTED|MONSTER|ENCHANT\\w*|FRACTURED|" +
         "CORRUPTED|FOULBORN|EATER|SEARING|SYNTHESI[SZ]ED|VEILED)\\b.*\\bMODIFIER\\b")
-    private val RANGE = Regex("\\s*\\(\\s*[+-]?\\d+(?:\\.\\d+)?\\s*[-–~]\\s*[+-]?\\d+(?:\\.\\d+)?\\s*\\)")
+    private val RANGE = Regex("\\s*\\(\\s*[+-]?\\d+(?:\\.\\d+)?\\s*[-–~]\\s*[+-]?\\d+(?:\\.\\d+)?\\s*\\)(?:\\d{1,2}(?=%))?")
+    // Số đứng trước khoảng giá trị. ML Kit (01/01/2027: "+136(120-139)" ra 1136) hay đọc dấu "+" thành "1", dấu "(" thành
+    // "/", "1" hoặc mất hẳn, dấu "-" mất, "%" thành "9%" → lấy khoảng giá trị để soát lại số.
+    private val RANGED = Regex("(?<![\\d.])(\\d+(?:\\.\\d+)?)(?:\\s*[(\\[\\{/]\\s*|\\s+)[+-]?(\\d+(?:\\.\\d+)?)(?:\\s*[-–~]\\s*|\\s+)[+-]?(\\d+(?:\\.\\d+)?)" +
+        "\\s*[)\\]\\}](?:\\d{1,2}(?=%))?")
+    private val GLUED = Regex("(?<![A-Z\\d.(\\[\\{/])(\\d+)\\s*[-–~]\\s*(\\d+)\\s*[)\\]\\}](?:\\d{1,2}(?=%))?")    // mất "(": "3636-40)", "30126-30)"
+    private val RANGE_LEFT = Regex("\\d\\s*[-–~]\\s*\\d+(?:\\.\\d+)?\\s*[)\\]\\}]")
+    /** Điểm tối đa của dòng có số lệch hẳn khoảng giá trị: dưới [Query.MIN_SCORE] nên không đưa vào bộ lọc. */
+    private const val UNSURE = 90.0
+    /** Nhãn dòng thuộc tính "Nhãn: số", để nhận ra cả khi dính ký tự rác phía trước hoặc OCR sai một chữ. */
+    private val PROP_LABELS = listOf("PHYSICAL DAMAGE", "ELEMENTAL DAMAGE", "CHAOS DAMAGE", "FIRE DAMAGE", "COLD DAMAGE",
+        "LIGHTNING DAMAGE", "ATTACKS PER SECOND", "ARMOUR", "EVASION RATING", "ENERGY SHIELD").map { it to PoeData.letters(it) }
+    // Không thấy khoảng giá trị: số bắt đầu bằng 1 mà vô lý với dòng "+#" thì số 1 đó là dấu "+"
+    private val PLUS_LIMIT = listOf(
+        Regex("^\\+?#% to .*Resistances?$", RegexOption.IGNORE_CASE) to 100.0,
+        Regex("^\\+?# to maximum (Life|Mana|Energy Shield)$", RegexOption.IGNORE_CASE) to 1000.0,
+    )
     private val NUM = Regex("\\d+(?:\\.\\d+)?")
     private val PAIR = Regex("(\\d+)\\s*-\\s*(\\d+)")
     private val FOULBORN_NAME = Regex("^\\s*foulborn\\s+(.+)$", RegexOption.IGNORE_CASE)
@@ -93,16 +109,76 @@ object Parse {
         Regex("(?<=\\d)[IL|](?=[\\d%])") to "1",
         Regex("(?<=[A-Z])1(?=[A-Z])") to "I",
         Regex("(?<=[A-Z])0(?=[A-Z])") to "O",
+        Regex("\\bT0\\b") to "TO",
     )
 
     fun isMeta(s: String) = META_LINE.containsMatchIn(s.uppercase())
 
-    /** Sửa lỗi OCR hay gặp (O/I lẫn vào số, 1/0 lẫn vào chữ), bỏ khoảng giá trị "(6-9)" và đuôi "Unscalable Value". */
-    fun cleanNumbers(s: String): String {
+    /** Số [v] khi coi chữ số 1 đầu tiên là dấu "+" đọc sai; null nếu không thể. */
+    private fun withoutPlus(v: String) = if (v.length > 1 && v[0] == '1' && v[1] in '1'..'9') v.drop(1) else null
+
+    /** Số [v] nằm trong khoảng [lo]–[hi] thì giữ; không thì thử bỏ số 1 đầu (dấu "+"); không khớp thì null. */
+    private fun fit(v: String, lo: String, hi: String): String? {
+        val a = minOf(lo.toDouble(), hi.toDouble())
+        val b = maxOf(lo.toDouble(), hi.toDouble())
+        return listOfNotNull(v, withoutPlus(v)).firstOrNull { it.toDouble() in a..b }
+    }
+
+    /** Số và đầu dưới của khoảng dính liền vì mất dấu "(" (hoặc "(" thành "1"): số ở chỗ tách duy nhất hợp lý. */
+    private fun splitGlued(run: String, hi: String): String? {
+        if (run.toDouble() <= hi.toDouble()) return null       // "41-45)": chỉ là khoảng, không có số nào dính phía trước
+        val fits = HashSet<String>()
+        for (i in 1 until run.length) for (lo in listOf(run.drop(i), if (run[i] == '1') run.drop(i + 1) else ""))
+            if (lo.isNotEmpty() && !(lo[0] == '0' && lo.length > 1) && lo.toDouble() <= hi.toDouble())
+                fit(run.take(i), lo, hi)?.let { fits.add(it) }
+        return fits.singleOrNull()
+    }
+
+    /**
+     * Soát số bằng khoảng giá trị rồi bỏ khoảng: "1136(120-139)" → "136". Trả (dòng chữ, số có tin được không).
+     * Lệch khoảng ít thì vẫn tin (đồ tăng chỉ số theo quality); lệch hẳn, hoặc số đọc hỏng thành chữ thì không.
+     */
+    private fun checkRange(s: String): Pair<String, Boolean> {
+        var sure = true
+        var t = RANGED.replace(s) { m ->
+            val (v, lo, hi) = m.destructured
+            val x = fit(v, lo, hi)
+            if (x == null) {
+                val a = minOf(lo.toDouble(), hi.toDouble())
+                val b = maxOf(lo.toDouble(), hi.toDouble())
+                if (v.toDouble() < a / 2 || v.toDouble() > b * 1.5 + 1) sure = false
+            }
+            x ?: v
+        }
+        t = GLUED.replace(t) { m -> splitGlued(m.groupValues[1], m.groupValues[2]) ?: m.value }
+        return RANGE.replace(t, "") to (sure && !RANGE_LEFT.containsMatchIn(t))     // còn sót khoảng: số phía trước đọc hỏng
+    }
+
+    /**
+     * Dòng thuộc tính đọc chưa chuẩn ("0 ENERGY SHIELD: 198", "AENERCY SHIELD: 198") → "ENERGY SHIELD: 198"; null nếu không
+     * phải. Bắt buộc có dấu ":" và số, để không nhận nhầm dòng mod.
+     */
+    private fun propLine(s: String): String? {
+        val at = s.indexOf(':')
+        if (at < 0) return null
+        val rest = s.substring(at + 1)
+        if (!NUM.containsMatchIn(rest)) return null
+        val k = PoeData.letters(s.substring(0, at))
+        val (label, key) = PROP_LABELS.maxByOrNull { Fuzz.ratio(k, it.second) }!!
+        return if (Fuzz.ratio(k, key) >= 85 && Math.abs(k.length - key.length) <= 3) "$label:$rest" else null
+    }
+
+    /**
+     * Sửa lỗi OCR hay gặp (O/I lẫn vào số, 1/0 lẫn vào chữ), soát số bằng khoảng giá trị "(6-9)" rồi bỏ khoảng đó và đuôi
+     * "Unscalable Value". Trả (dòng chữ, số có tin được không).
+     */
+    fun readNumbers(s: String): Pair<String, Boolean> {
         var t = s.uppercase()
         for ((re, rep) in CLEAN) t = re.replace(t, rep)
-        return RANGE.replace(t, "")
+        return checkRange(t)
     }
+
+    fun cleanNumbers(s: String): String = readNumbers(s).first
 
     fun numbers(s: String): List<Double> = NUM.findAll(s).map { it.value.toDouble() }.toList()
 
@@ -155,6 +231,9 @@ object Parse {
         var vals = numbers(txt)
         if (sm.nValues > 0 && vals.size > sm.nValues) vals = vals.takeLast(sm.nValues)     // bỏ số rác phía trước
         if (sm.fixedValue != null && vals.isEmpty()) vals = listOf(sm.fixedValue)
+        val limit = PLUS_LIMIT.firstOrNull { it.first.containsMatchIn(sm.ref) }?.second
+        if (limit != null && '+' !in txt && vals.size == 1 && vals[0] >= limit && vals[0] == Math.floor(vals[0]))
+            withoutPlus(vals[0].toLong().toString())?.let { vals = listOf(it.toDouble()) }
         if (sm.negate) vals = vals.map { -it }
         return vals
     }
@@ -209,8 +288,12 @@ object Parse {
         for (sec in sections(rows)) {
             val texts = sec.map { cleanNumbers(joined(it)) }
             var isProp = false
-            for (t in texts) {
-                val tt = t.replace(" ", "")
+            for ((r, t0) in sec.zip(texts)) {
+                var t = t0
+                var tt = t.replace(" ", "")
+                if (patterns.values.none { it.containsMatchIn(tt) })
+                    (listOf(t) + r.map { cleanNumbers(it.text) }).firstNotNullOfOrNull { propLine(it) }
+                        ?.let { t = it; tt = it.replace(" ", "") }
                 for ((key, pat) in patterns) {
                     if (pat.containsMatchIn(tt)) {
                         if (key in setOf("phys", "ele", "chaos", "fire", "cold", "lightning")) {
@@ -235,8 +318,9 @@ object Parse {
                 if (isMeta(cands[0])) continue
                 var best: Triple<PoeData.StatMatch, Double, String>? = null
                 for (c0 in cands) {
-                    val c = cleanNumbers(c0)
-                    val (sm, score) = data.matchMod(c, it.category)
+                    val (c, sure) = readNumbers(c0)
+                    val (sm, score0) = data.matchMod(c, it.category)
+                    val score = if (sure) score0 else minOf(score0, UNSURE)
                     if (sm != null && (best == null || score > best.second)) best = Triple(sm, score, c)
                 }
                 if (best != null) matched.add(best) else it.unmatched.add(cands[0])

@@ -80,6 +80,7 @@ class PoeTvCoreTest {
             val m = mods.getJSONObject(i)
             val line = m.getString("line")
             assertEquals(line, m.getString("clean"), Parse.cleanNumbers(line))
+            if (m.has("sure")) assertEquals(line, m.getBoolean("sure"), Parse.readNumbers(line).second)
             val (sm, score) = data(m.getString("game")).matchMod(m.getString("clean"), str(m, "cat"))
             assertEquals(line, str(m, "ref"), sm?.ref)
             assertEquals(line, m.getDouble("score"), score, 1e-6)
