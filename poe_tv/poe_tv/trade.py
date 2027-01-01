@@ -307,33 +307,28 @@ class Trade:
 
 
 RATE_TTL = 1800          # tỉ giá nhớ 30 phút
+RATE_RETRY = 300         # không lấy được tỉ giá: bấy nhiêu giây sau mới thử lại
 
 
-def _rates_from(trade, small, big):
-    r = {small: 1.0}
-    b = (trade.exchange_any(big).get("best") or {}).get(small)
-    if not b or not b.get("each"):
-        return None
-    r[big] = float(b["each"])
-    return r
-
-
-def get_rates(trade):
-    """Giá các loại tiền tính bằng tiền nhỏ của game (PoE1: chaos, PoE2: exalted), lấy trên sàn trao đổi của league,
-    nhớ 30 phút. Không lấy được thì trả None (ô giá quay về cách hiện cũ)."""
+def get_rates(trade, ninja=None):
+    """Giá các loại tiền tính bằng tiền nhỏ của game (PoE1: chaos, PoE2: exalted). Không lấy được thì trả None (ô giá quay
+    về cách hiện cũ).
+    PoE2: lấy ở bảng giá poe.ninja [ninja], vì sàn trao đổi của trade2 chỉ trả lời khi đã đăng nhập (01/01/2027: lỗi 401).
+    PoE1: lấy trên sàn trao đổi của league, nhớ 30 phút."""
+    if trade.game == "poe2":
+        t = ninja.table() if ninja else None
+        return t.rates() if t else None
     hit = getattr(trade, "_rates", None)
-    if hit and time.time() - hit[0] < RATE_TTL:
+    if hit and time.time() - hit[0] < (RATE_TTL if hit[1] else RATE_RETRY):
         return hit[1]
     (small, _), (big, _) = MAIN_CURRENCY[trade.game]
-    r = _rates_from(trade, small, big)
-    if r and trade.game == "poe2":
-        try:                                   # PoE2 vẫn có người rao giá bằng chaos
-            c = (trade.exchange_any("chaos").get("best") or {}).get(small)
-            if c and c.get("each"):
-                r["chaos"] = float(c["each"])
-        except Exception:
-            pass
-    trade._rates = (time.time(), r)
+    r = None
+    try:
+        b = (trade.exchange_any(big).get("best") or {}).get(small)
+        if b and b.get("each"):
+            r = {small: 1.0, big: float(b["each"])}
+    finally:
+        trade._rates = (time.time(), r)
     return r
 
 

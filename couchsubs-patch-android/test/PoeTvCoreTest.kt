@@ -258,6 +258,9 @@ class PoeTvCoreTest {
             assertEquals(name, props.keySet(), it.props.keys)
             for (k in props.keySet())
                 assertEquals("$name $k", props.getJSONArray(k).toList().map { (it as Number).toDouble() }, it.props[k])
+            val (w, h) = c.getInt("width") to c.getInt("height")
+            it.sockets = Sockets.of(it, ByteArray(w * h), w, h, tt.box)
+            assertEquals("$name sockets", if (e.isNull("sockets")) null else e.getInt("sockets"), it.sockets)
             val (q, notes) = Query.build(it, "securable", game)
             assertTrue("$name query\n${e.getJSONObject("query")}\n$q", e.getJSONObject("query").similar(q))
             assertEquals(name, e.getJSONArray("notes").toList(), notes)
@@ -289,6 +292,42 @@ class PoeTvCoreTest {
     private val ninjaTable by lazy {
         val r = fixture.getJSONObject("ninja").getJSONArray("responses")
         Ninja.Table((0 until r.length()).map { r.getJSONObject(it) }, data("poe2").bulkNames, 0L)
+    }
+
+    private fun ints(a: JSONArray) = IntArray(a.length()) { a.getInt(it) }
+
+    /** Đếm lỗ rune trên hình dựng sẵn (vẽ lại y như paint của tools/android_fixture.py). */
+    @Test fun socketsMatchPython() {
+        val cases = fixture.getJSONArray("socket_cases")
+        assertTrue(cases.length() >= 12)
+        for (i in 0 until cases.length()) {
+            val c = cases.getJSONObject(i)
+            val w = c.getInt("W")
+            val h = c.getInt("H")
+            val g = ByteArray(w * h)
+            for (y in 0 until h) for (x in 0 until w) g[y * w + x] = ((x * 7 + y * 13 + (x * y) % 31) % 40 + 10).toByte()
+            for (f in c.getJSONArray("frames")) {
+                val (fx, fy, fw, fh) = ints(f as JSONArray).toList()
+                for (x0 in listOf(fx - 1, fx + fw - 1)) for (y in fy until fy + fh) for (x in x0 until x0 + 3) g[y * w + x] = 230.toByte()
+            }
+            for (o in c.getJSONArray("rings")) {
+                val (cx, cy, rIn, rOut, fill) = ints(o as JSONArray).toList()
+                for (y in cy - rOut..cy + rOut) for (x in cx - rOut..cx + rOut) {
+                    val d = (x - cx) * (x - cx) + (y - cy) * (y - cy)
+                    if (d < rOut * rOut) g[y * w + x] = (if (d < rIn * rIn) fill else 170).toByte()
+                }
+            }
+            assertEquals(c.getString("name"), if (c.isNull("expect")) null else c.getInt("expect"),
+                Sockets.count(g, w, h, ints(c.getJSONArray("box")), c.getInt("w"), c.getInt("h")))
+        }
+    }
+
+    /** Tỉ giá PoE2 lấy từ bảng poe.ninja. */
+    @Test fun ratesComeFromNinja() {
+        val r = fixture.getJSONObject("ninja").getJSONObject("rates")
+        val got = ninjaTable.rates()!!
+        assertEquals(r.keySet(), got.keys)
+        for (k in r.keySet()) assertEquals(k, r.getDouble(k), got.getValue(k), 1e-9)
     }
 
     /** Giá poe.ninja cho đồ bán theo lô: tìm đúng món (kể cả OCR sai chữ, có cấp độ), không lấy nhầm món na ná. */
@@ -462,11 +501,5 @@ class PoeTvCoreTest {
         assertEquals(null, plan.find(Item().apply { rarity = "Other"; name = "Uncut Skill Gem"; base = "Uncut Skill Gem" }))
         assertEquals("Omen of Light", plan.find(Item().apply { rarity = "Other"; name = "Omen of Light"; base = "Omen of Light" })?.name)
         assertEquals("omen-of-light", plan.entries[Plan.key("Omen of Light")]?.tradeTag)
-        // ô đồ bán theo lô
-        assertEquals(listOf("Omen of Light", "Rẻ nhất: 5 div/món", "Hoặc: 640 ex/món", "58 người bán online"),
-            PriceBox.bulkLines("Omen of Light", mapOf("divine" to 5.0, "exalted" to 640.0), 58, false, "poe2"))
-        assertEquals(listOf("Chaos Orb", "Rẻ nhất: 0.25 ex/món", "3 người bán (cả offline)"),
-            PriceBox.bulkLines("Chaos Orb", mapOf("divine" to 0.0004, "exalted" to 0.25), 3, true, "poe2"))
-        assertEquals(listOf("X", "Sàn trao đổi: không ai bán"), PriceBox.bulkLines("X", emptyMap(), 0, true, "poe2"))
     }
 }

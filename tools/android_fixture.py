@@ -3,7 +3,7 @@ Kiểm thử JVM của bản Android chạy cùng dòng OCR qua mã Kotlin và s
 Chạy: cd poe_tv && python ../tools/android_fixture.py ../couchsubs-patch-android/test/resources/poetv/fixture.json"""
 import json, os, sys, time
 import cv2
-from poe_tv import data, ocr, parse, query, tooltip
+from poe_tv import data, ocr, parse, query, sockets, tooltip
 from poe_tv.serve import filter_lines, price_lines
 from poe_tv import pick
 
@@ -29,6 +29,8 @@ def pick_cases(it, game):
             custom["edit"][one["key"]] = pick.show_min(pn, one) + 5
         sels.append(custom)
         sels.append({**custom, "need": 1})
+        if it.white:
+            sels.append({"on": {"sockets": False, "g_ar": True}, "edit": {"quality": 20, "ilvl": 75}})
         sels.append({"on": {"base": True}, "edit": {r["key"]: 7 for r in pn["rows"] if r["groups"] and r["on"]}})
         builds = []
         for sel in sels:
@@ -123,6 +125,18 @@ SYNTH = [
     ("poe2_caged_mammoth_1_0", "poe2", _tooltip(["Caged Mammoth", "Titan Mitts"], [
         ["Gloves", "Armour: 402"], ["Requires: Level 65, 100 Str"],
         ["20% increased Attack Speed", "+30% to Cold Resistance"]])),
+    # 01/01/2027: dây chuyền trong cửa sổ Ritual: đáy không có "Manage Sockets", chỉ có "Reroll Favours", "Defer Mode"
+    ("poe2_ritual_favours", "poe2", _tooltip(["Fellflight", "Stellar Amulet"], [
+        ["Amulet"], ["Requires: Level 60"], ["+14 to all Attributes"], ["+20% to Chaos Resistance"]], hint="Reroll Favours")),
+    # 01/01/2027: đồ trắng. "Exceptional" quality 14% → dư lỗ (3); quality 24% → không biết số lỗ
+    ("poe2_white_exceptional", "poe2", _tooltip("Exceptional Elegant Crossbow", [
+        ["Crossbow", "Quality: +14%", "Physical Damage: 27-127", "Critical Hit Chance: 8.50%", "Attacks per Second: 1.55",
+         "Reload Time: 0.85"], ["Requires: Level 78, 89 Str, 89 Dex"], ["Bolts Pierce 1 additional Target"]], hint="Manage Sockets")),
+    ("poe2_white_quality_24", "poe2", _tooltip("EXCEPTI0NAL WARLORD CUIRAS", [
+        ["Body Armour", "Quality: +24%", "Armour: 712", "Item Level: 82"], ["Requires: Level 65, 121 Str"]], hint="Defer Mode")),
+    ("poe2_white_superior_corrupted", "poe2", _tooltip("Superior Warlord Cuirass", [
+        ["Body Armour", "Quality: +20%", "Armour: 690"], ["Requires: Level 65, 121 Str"], ["Corrupted"]])),
+    ("poe2_white_ring", "poe2", _tooltip("Ruby Ring", [["Ring", "Item Level: 80"], ["+27% to Fire Resistance"]])),
 ]
 
 ALL = [(name, game) + sample_lines(name, path) for name, game, path in SAMPLES] + [(n, g) + t for n, g, t in SYNTH]
@@ -141,9 +155,10 @@ for name, game, W, H, lines in ALL:
             "lines": [{"text": l.text, "x0": l.x0, "y0": l.y0, "x1": l.x1, "y1": l.y1} for l in lines]}
     if tt:
         it = parse.parse(tt.header, tt.lines, D)
+        it.sockets = sockets.of(it, img[:, :, 0], tt.box)           # ảnh đen: chỉ suy được từ chữ "Exceptional"
         q, notes = query.build(it, status="securable", game=game)
         case["expect"] = {"box": list(tt.box), "header": tt.header, "rarity": it.rarity, "name": it.name, "base": it.base,
-                          "category": it.category, "title": it.title,
+                          "category": it.category, "title": it.title, "sockets": it.sockets,
                           "mods": [{"ref": m.ref, "values": m.values, "kind": m.kind} for m in it.mods],
                           "props": it.props, "query": q, "notes": notes,
                           "labels": query.labels(q, it), "filter_lines": filter_lines(query.labels(q, it))}
@@ -376,8 +391,44 @@ for name, (W, H, lines) in BOARDS:
                         "texts": txt, "boxes": board.place(rows, txt, W, H) if rows else [],
                         "area": list(board.area(rows, lines, W, H)) if rows else None})
 assert [len(c["rows"]) for c in board_cases] == [5, 6, 4, 1, 0, 0, 0], [(c["name"], len(c["rows"])) for c in board_cases]
+
+# đếm lỗ rune: hình dựng bằng số nguyên (hai bản vẽ y hệt): nền tối lốm đốm, khung viền sáng quanh món, mỗi lỗ là vòng sáng
+# quanh lòng tối; kèm hình gây nhầm (lỗ của đồ đang mặc không có khung, lỗ đã gắn rune, khung không có lỗ)
+def paint(c):
+    y, x = np.mgrid[0:c["H"], 0:c["W"]]
+    g = (x * 7 + y * 13 + (x * y) % 31) % 40 + 10
+    for fx, fy, fw, fh in c["frames"]:
+        for x0 in (fx - 1, fx + fw - 1):
+            g[fy:fy + fh, x0:x0 + 3] = 230
+    for cx, cy, r_in, r_out, fill in c["rings"]:
+        d = (x - cx) ** 2 + (y - cy) ** 2
+        g[d < r_out * r_out] = 170
+        g[d < r_in * r_in] = fill
+    return g.astype(np.uint8)
+
+
+def _sock(name, w, h, n, H=1080, cell=52.6, frame=True, fill=15, worn=False):
+    W, x0, y0, fw, fh = H * 16 // 9, H, H * 6 // 10, round(w * cell), round(h * cell)
+    if y0 + fh > H:
+        y0 = H - fh - 2
+    at = [(x0 + round(fw / 2 + dx * cell), y0 + round(fh / 2 + dy * cell)) for dx, dy in sockets.LAYOUT.get((w == 1, n), ())]
+    if worn:                                   # nửa trên màn hình: đồ đang mặc có lỗ trống, không có khung sáng
+        at += [(x0 + 60, y0 - 260), (x0 + 60 + round(cell), y0 - 260)]
+    c = {"name": name, "W": W, "H": H, "w": w, "h": h, "box": [x0 - 80, y0 - 250, x0 + 300, y0 - 4],
+         "frames": [[x0, y0, fw, fh]] if frame else [],
+         "rings": [[x, y, round(0.31 * cell), round(0.40 * cell), fill] for x, y in at]}
+    return {**c, "expect": sockets.count(paint(c), c["box"], w, h)}
+socket_cases = [_sock("no 3", 2, 4, 3), _sock("gay 2", 2, 4, 2), _sock("mu 1", 2, 2, 1, worn=True), _sock("ao 3", 2, 3, 3),
+                _sock("ao 4", 2, 3, 4), _sock("giao 2", 1, 4, 2), _sock("dua 1", 1, 3, 1), _sock("giao 3", 1, 4, 3),
+                _sock("no 3, 720p", 2, 4, 3, H=720, cell=35.1), _sock("no 3, cua so lech 4%", 2, 4, 3, cell=50.5),
+                _sock("khong khung", 2, 4, 3, frame=False), _sock("da gan rune", 2, 4, 2, fill=150),
+                _sock("khong lo", 2, 4, 0, worn=True)]
+print([(c["name"], c["expect"]) for c in socket_cases])
+assert [c["expect"] for c in socket_cases] == [3, 2, 1, 3, 4, 2, 1, 3, 3, 3, None, None, None]
 json.dump({"cases": cases, "parse_cases": parse_cases, "mods": checks, "names": names, "price_cases": price_cases,
-           "ninja": {"responses": NINJA, "finds": ninja_finds, "uniques": UNIQUES, "unique_finds": unique_finds},
+           "ninja": {"responses": NINJA, "finds": ninja_finds, "uniques": UNIQUES, "unique_finds": unique_finds,
+                     "rates": TB.rates()},
+           "socket_cases": socket_cases,
            "limit_cases": limit_cases, "lock_lines": lock_lines, "board_cases": board_cases}, open(sys.argv[1], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("ok", [ (c["name"], c.get("expect", {}).get("title")) for c in cases])
 for f in ninja_finds + unique_finds + lock_lines: print(f)

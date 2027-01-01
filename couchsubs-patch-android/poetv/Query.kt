@@ -62,7 +62,8 @@ object Query {
         "pseudo.pseudo_total_strength" to "Str", "pseudo.pseudo_total_dexterity" to "Dex", "pseudo.pseudo_total_intelligence" to "Int",
     )
     /** Theo đúng thứ tự bản Python thêm vào bộ lọc (vũ khí: pDPS, eDPS; giáp: Giáp, Né, ES). */
-    private val EQUIP_ORDER = listOf("pdps" to "pDPS", "edps" to "eDPS", "ar" to "Giáp", "ev" to "Né", "es" to "ES")
+    private val EQUIP_ORDER = listOf("pdps" to "pDPS", "edps" to "eDPS", "ar" to "Giáp", "ev" to "Né", "es" to "ES",
+        "rune_sockets" to "Lỗ rune")
     /** Dòng đã gộp vào tổng (máu, ES cộng thẳng; kháng, thuộc tính xét riêng): Dòng: TẤT CẢ không lọc riêng lần nữa. */
     private val FOLDED = setOf("# to maximum Life", "# to maximum Energy Shield")
     /** Dòng local đã nằm trong DPS (vũ khí) hay Giáp/Né/ES (giáp): Dòng: TẤT CẢ không lọc riêng. */
@@ -164,10 +165,13 @@ object Query {
             }
         }
         val mf = flt.optJSONObject("misc_filters")?.optJSONObject("filters") ?: JSONObject()
-        mf.optJSONObject("ilvl")?.let { o -> req.add("iLvl ≥ ${num(o.get("min"))}") }
+        val tf = flt.optJSONObject("type_filters")?.optJSONObject("filters") ?: JSONObject()
+        if (it.rarity != "Gem") tf.optJSONObject("quality")?.let { o -> req.add("Quality ≥ ${num(o.get("min"))}%") }
+        for (f in listOf(mf, tf)) f.optJSONObject("ilvl")?.let { o -> req.add("iLvl ≥ ${num(o.get("min"))}") }
         mf.optJSONObject("gem_level")?.let { o -> req.add("Cấp ≥ ${num(o.get("min"))}") }
         mf.optJSONObject("quality")?.let { o -> req.add("CL ≥ ${num(o.get("min"))}") }
         if (mf.optJSONObject("corrupted")?.optString("option") == "true") req.add("Corrupted")
+        else if (it.white && mf.has("corrupted")) req.add("Không corrupt")
         val refs = LinkedHashMap<String, String>()
         for (m in it.mods) for (sid in listOf(m.explicitId, enchantId(m).first)) if (sid != null && sid !in refs) refs[sid] = m.ref
 
@@ -207,6 +211,8 @@ object Query {
      * đồ trắng luôn đúng base). [allLines]: lọc mọi dòng explicit (mặc định chỉ tổng máu/kháng/thuộc tính và mod quan
      * trọng). Từ 3 dòng trở lên thì xếp vào nhóm đếm: mặc định cần đủ (số dòng − 1), allLines cần đủ hết (bên gọi tự nới
      * khi quá ít món). Giáp/Né/ES và DPS vũ khí luôn bắt buộc.
+     * Đồ trắng PoE2 ([Item.white]): cùng base thì DPS, Giáp như nhau, giá nằm ở số lỗ rune, quality, item level: lọc đúng
+     * base, đồ trắng, không corrupt (nếu món không corrupt), lỗ và quality tối thiểu; bỏ DPS và Giáp/Né/ES.
      */
     fun build(it: Item, status: String = "securable", game: String = "poe1", strict: Boolean = false,
               byBase: Boolean = false, allLines: Boolean = false): Pair<JSONObject, MutableList<String>> {
@@ -219,7 +225,9 @@ object Query {
         val groups = JSONArray().put(obj("type" to "and", "filters" to stats))
         val qq = obj("status" to obj("option" to status), "filters" to flt, "stats" to groups)
         val q = obj("query" to qq, "sort" to obj("price" to "asc"))
-        if (it.corrupted) flt.put("misc_filters", obj("filters" to obj("corrupted" to obj("option" to "true"))))
+        val white = it.white
+        if (it.corrupted || white)
+            flt.put("misc_filters", obj("filters" to obj("corrupted" to obj("option" to if (it.corrupted) "true" else "false"))))
 
         for (m in it.mods) if (m.score < MIN_SCORE) notes.add("Dòng đọc chưa chắc, không dùng để lọc: ${m.text}")
         val mods = it.mods.filter { m -> m.score >= MIN_SCORE }
@@ -258,19 +266,23 @@ object Query {
             return q to notes
         }
 
-        if (it.rarity == "Normal" || it.rarity == "Magic") {
-            // đồ làm base: item level quyết định mod có thể ra (tooltip chỉ có dòng này khi game hiện)
-            it.props["ilvl"]?.firstOrNull()?.let { v -> miscFilters(flt).put("ilvl", minOf(v.toLong())) }
-        }
+        // đồ làm base: item level quyết định mod có thể ra (tooltip chỉ có dòng này khi game hiện)
+        val ilvl = if (it.rarity == "Normal" || it.rarity == "Magic") it.props["ilvl"]?.firstOrNull()?.toLong() else null
+        if (ilvl != null && !poe2) miscFilters(flt).put("ilvl", minOf(ilvl))
         // đồ trắng: giá nằm ở base; cluster jewel: Large/Medium/Small giá khác hẳn
         if ((it.rarity == "Normal" || byBase || it.category == "Cluster Jewel") && it.base.isNotEmpty()) qq.put("type", it.base)
 
         val cat = PoeData.tradeCategory(it.category, game)
-        val tf = obj("rarity" to obj("option" to "nonunique"))
+        val tf = obj("rarity" to obj("option" to if (white) "normal" else "nonunique"))
         if (cat != null) tf.put("category", obj("option" to cat)) else qq.put("type", it.base)
+        if (ilvl != null && poe2) tf.put("ilvl", minOf(ilvl))       // trade2 để item level và quality ở nhóm type_filters
         flt.put("type_filters", obj("filters" to tf))
+        if (white) {
+            it.sockets?.takeIf { n -> n > 0 }?.let { n -> flt.put("equipment_filters", obj("filters" to obj("rune_sockets" to minOf(n)))) }
+            it.props["quality"]?.firstOrNull()?.let { v -> tf.put("quality", minOf(mn(v))) }
+        }
 
-        if (it.isWeapon) {
+        if (it.isWeapon && !white) {
             val wf = JSONObject()
             val pdps = it.pdps
             val edps = it.edps
@@ -317,7 +329,7 @@ object Query {
         val required = clusterFilters(mods).map { p -> p.first }    // số passive, loại passive nhỏ, notable: bắt buộc
         for (f in required) stats.put(f)
 
-        if (it.isArmour) {
+        if (it.isArmour && !white) {
             val af = JSONObject()
             for ((key, tkey) in listOf("armour" to "ar", "evasion" to "ev", "es" to "es")) {
                 it.props[key]?.firstOrNull()?.let { v -> af.put(tkey, minOf(mn(v))) }
@@ -331,9 +343,9 @@ object Query {
             }
         }
 
-        if (defensive && life == 0.0 && esFlat < 40 && !(it.isArmour && !it.props["es"].isNullOrEmpty()))
+        if (defensive && !white && life == 0.0 && esFlat < 40 && !(it.isArmour && !it.props["es"].isNullOrEmpty()))
             notes.add("Món không có máu: giá thật nhiều khả năng THẤP hơn các món tương tự tìm được")
-        val anyGear = listOf("weapon_filters", "armour_filters", "equipment_filters").any { key ->
+        val anyGear = white || listOf("weapon_filters", "armour_filters", "equipment_filters").any { key ->
             flt.optJSONObject(key)?.let { o -> o.length() > 0 } == true
         }
         if (pool.isEmpty() && !anyGear && required.isEmpty() && !allLines) {

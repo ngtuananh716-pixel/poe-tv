@@ -74,7 +74,15 @@ class PoeData(json: String) {
     }
 
     // ---------- món đồ ----------
-    fun findBase(text: String, cutoff: Double = 90.0): Base? = lookup(bases, baseKeys, letters(text), cutoff)
+    fun findBase(text: String, cutoff: Double = 90.0): Base? {
+        val k = letters(text)
+        bases[k]?.let { return it }
+        val p = (if (game == "poe2") whitePrefix(k) else null) ?: return lookup(bases, baseKeys, k, cutoff)
+        return lookup(bases, baseKeys, k.substring(p.length), cutoff)
+    }
+
+    /** Đồ trắng PoE2 tên có chữ "Exceptional": quality trên 20% hoặc dư 1 lỗ rune so với mức thường. */
+    fun isExceptional(text: String): Boolean = letters(text).let { k -> k !in bases && whitePrefix(k) == "exceptional" }
 
     /** Base nằm bên trong tên đồ magic (vd. "Heavy Belt of the Whale"). */
     fun findBaseIn(text: String): Base? {
@@ -178,6 +186,13 @@ class PoeData(json: String) {
         /** Mã danh mục trên trade. PoE2 1.0: "Shield" chỉ còn là Tower Shield (PoE1 vẫn là mọi khiên). */
         fun tradeCategory(category: String?, game: String): String? =
             if (game == "poe2" && category == "Shield") "armour.towershield" else TRADE_CATEGORY[category]
+
+        /** PoE2: chữ game ghi trước tên base của đồ trắng. */
+        private val WHITE_PREFIX = listOf("exceptional", "superior")
+
+        /** Chữ đứng trước tên base ([key]: tên đã qua [letters]), OCR sai vài chữ vẫn nhận; null nếu không có. */
+        fun whitePrefix(key: String): String? =
+            WHITE_PREFIX.firstOrNull { p -> key.length >= p.length + 4 && Fuzz.ratio(key.substring(0, p.length), p) >= 80 }
 
         /** Chỉ giữ chữ cái thường a–z (OCR hay làm mất dấu cách). */
         fun letters(s: String): String {

@@ -28,7 +28,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import cv2
 import numpy as np
 
-from . import board, data, ocr, parse, pick, query, tooltip
+from . import board, data, ocr, parse, pick, query, sockets, tooltip
 from .ninja import Ninja, fmt_each
 
 REGION_ID = "poe-price"           # ô giá cạnh tooltip; bảng Runeshape: mỗi dòng một ô "poe-price-1", "poe-price-2"…
@@ -511,9 +511,13 @@ class Watcher:
                 return
             if it.foulborn:
                 parse.add_mutated(it, tooltip.pink_rows(img, tt), D)
+            if it.white:
+                it.sockets = sockets.of(it, cv2.cvtColor(img, cv2.COLOR_BGR2GRAY), tt.box)
             q, notes = query.build(it, status=self.status, game=game, strict=strict, by_base=by_base,
                                    all_lines=all_lines)
             key = "|".join(letters_key(x) for x in tt.header + [l.text for l in tt.lines[:6]])
+            if it.sockets:
+                key += f"|{it.sockets}"         # hai món cùng base, khác số lỗ: giá khác nhau
             rec.update(name=it.name, base=it.base, rarity=it.rarity, notes=notes, game=game)
             title = head(it.title, game)
             wait = [title, "Đang tra giá…"]
@@ -602,7 +606,7 @@ class Watcher:
                         notes = [n for n in notes if not n.startswith("Foulborn")] + ["Foulborn: chưa ai bán đúng dòng đột biến"]
                     try:
                         from .trade import get_rates
-                        rates = get_rates(trade) if res["listings"] else None
+                        rates = get_rates(trade, nj) if res["listings"] else None
                     except Exception:
                         rates = None             # không có tỉ giá: ô giá hiện giá phổ biến như cũ
                     lines = price_lines(title, res, notes, query.labels(q, it), rates, game)
@@ -796,7 +800,7 @@ class Watcher:
         try:
             res = trade.search(q)
             try:
-                rates = get_rates(trade) if res["listings"] else None
+                rates = get_rates(trade, self.ninja_for(self.games[game][0], trade, game)) if res["listings"] else None
             except Exception:
                 rates = None
             rec["result"] = price_lines(rec["item"].title, res, [], None, rates, game)[1:]
@@ -928,7 +932,7 @@ def pick_section(w: Watcher, pid=None) -> str:
         shown = pick.show_min(pn, r)
         if r["eq"] and shown is not None:
             num = f"= {query._num(shown)}"              # số passive: lọc đúng số
-        elif r["section"] != "base" or key == "ilvl":
+        elif key != "base":
             if shown is not None and r["enabled"]:
                 val = edit.get(key, shown)
                 num = (f'≥ <input type="number" step="any" name="min_{key}" value="{query._num(val)}">'

@@ -236,10 +236,12 @@ object PoeTv {
         ex.execute {
             val game = rec.panel.game
             val out = try {
-                val trade = synchronized(lock) { games[game]?.second } ?: throw IllegalStateException("Chưa nạp dữ liệu ${GAME_NAME[game]}")
+                val (data, trade) = synchronized(lock) { games[game] } ?: throw IllegalStateException("Chưa nạp dữ liệu ${GAME_NAME[game]}")
                 val (q, _) = Pick.build(rec.item, rec.panel, sel)
                 val res = trade.search(q)
-                val rates = if (res.listings.isEmpty()) null else try { trade.rates() } catch (e: Exception) { null }
+                val rates = if (res.listings.isEmpty()) null else try {
+                    trade.rates(ninjaFor(game, data, trade))
+                } catch (e: Exception) { null }
                 PickResult(rec.id, false,
                     PriceBox.priceLines(rec.item.title, res.total, res.listings, emptyList(), null, rates, game).drop(1), res.url)
             } catch (e: Trade.RateLimited) {
@@ -456,14 +458,16 @@ object PoeTv {
                 return
             }
             if (item.rarity == "Other") {
-                runBulk(tt, inner, sig, W, H, planTable!!, planEntry!!, planDay, trade, j, t0)
+                showAdvice(tt, inner, sig, W, H, planTable!!, planEntry!!, planDay, j)
                 return
             }
             val planLines = if (planEntry != null) planTable!!.advice(planEntry, planDay) else emptyList()
             if (item.foulborn) px.color?.let { rgb -> Parse.addMutated(item, TooltipFinder.pinkRows(tt, rgb, W, H), data) }
+            if (item.white) item.sockets = Sockets.of(item, px.nv21, W, H, tt.box)
             val (q, notes0) = Query.build(item, "securable", j.game, j.strict, j.byBase, j.allLines)
             var notes: List<String> = notes0
-            val key = PriceBox.key(tt)
+            // hai món cùng base, khác số lỗ: giá khác nhau
+            val key = PriceBox.key(tt) + (item.sockets?.let { n -> "|$n" } ?: "")
             val title = PriceBox.head(item.title, j.game)
             val s = Shown(tt.box, inner, sig, key, false, j.game, W, H)
             synchronized(lock) {
@@ -507,7 +511,7 @@ object PoeTv {
                     res = trade.search(q, alive = alive)
                     notes = notes.filter { n -> !n.startsWith("Foulborn") } + "Foulborn: chưa ai bán đúng dòng đột biến"
                 }
-                val rates = if (res.listings.isEmpty()) null else try { trade.rates() } catch (e: Exception) {
+                val rates = if (res.listings.isEmpty()) null else try { trade.rates(nj) } catch (e: Exception) {
                     null        // không có tỉ giá: ô giá hiện giá phổ biến như cũ
                 }
                 try {
@@ -554,46 +558,16 @@ object PoeTv {
         }
     }
 
-    /**
-     * Đồ bán theo lô có trong bảng giá 0.5.0 (Plan): giá rẻ nhất trên sàn trao đổi (1 lần gọi, Trade nhớ 10 phút) kèm
-     * 2 dòng gợi ý giữ/bán. Món không có mã sàn thì chỉ hiện gợi ý. Chạy trên luồng nền, trong khối try của [run].
-     */
-    private fun runBulk(tt: Tooltip, inner: IntArray, sig: BooleanArray, W: Int, H: Int, table: Plan.Table,
-                        e: Plan.Entry, day: Int, trade: Trade, j: Job, t0: Long) {
-        val key = PriceBox.key(tt)
-        val title = PriceBox.head(e.name, j.game)
-        val s = Shown(tt.box, inner, sig, key, false, j.game, W, H)
+    /** Đồ bán theo lô poe.ninja chưa có giá nhưng có trong bảng giá 0.5.0 (Plan): chỉ hiện 2 dòng gợi ý giữ/bán. */
+    private fun showAdvice(tt: Tooltip, inner: IntArray, sig: BooleanArray, W: Int, H: Int, table: Plan.Table,
+                           e: Plan.Entry, day: Int, j: Job) {
+        val lines = listOf(PriceBox.head(e.name, j.game), "! poe.ninja chưa có giá") + table.advice(e, day)
         synchronized(lock) {
             if (j.stale) return
-            shown = s
+            shown = Shown(tt.box, inner, sig, PriceBox.key(tt), false, j.game, W, H).apply { price(lines) }
             changedFrames = 0
-            val cached = recent[key]
-            if (cached != null && SystemClock.elapsedRealtime() - cached.first < RECENT_MS) {
-                s.price(cached.second)
-                note("${e.name} → ${cached.second.drop(1).joinToString(" · ")} (đã tra)")
-                return
-            }
-            s.price(listOf(title, "Đang tra giá…"))
         }
-        note("${e.name} → đang tra giá…")
-        if (!settled(j, s, t0)) return
-        val advice = table.advice(e, day)
-        val tag = e.tradeTag
-        val lines: List<String> = try {
-            val head = if (tag == null) listOf(title)
-            else trade.exchangeBulk(tag).let { b -> PriceBox.bulkLines(title, b.best, b.sellers, b.offline, j.game) }
-            (head + advice).also { l ->
-                synchronized(lock) { if (j.game == _status.value.game) recent[key] = SystemClock.elapsedRealtime() to l }
-            }
-        } catch (ex: Trade.RateLimited) {
-            listOf(title, Trade.lockedLine(ex.waitSeconds)) + advice
-        } catch (ex: Exception) {
-            Log.w(TAG, "bulk", ex)
-            listOf(title, "Lỗi tra giá") + advice
-        }
-        put(j, s, lines)
-        val secs = (SystemClock.elapsedRealtime() - t0) / 1000.0
-        note("${e.name} → ${lines.drop(1).joinToString(" · ")} (${"%.1f".format(secs)} giây)")
+        note(lines.joinToString(" · "))
         _status.value = _status.value.copy(last = lines.joinToString(" · "))
     }
 

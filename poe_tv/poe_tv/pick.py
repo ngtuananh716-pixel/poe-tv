@@ -59,7 +59,7 @@ def panel(it: Item, game: str = "poe1", strict: bool = False, by_base: bool = Fa
     """Bảng chọn dòng của món (None với unique, gem, đồ bán theo lô: những món này tra theo tên)."""
     if it.rarity in ("Unique", "Gem", "Other") or not it.category:
         return None
-    poe2 = game == "poe2"
+    poe2, white = game == "poe2", it.white
     rng = 0.0 if strict else Q.RANGE
     weapon, armour = is_weapon(it), is_armour(it)
     rows = []
@@ -71,15 +71,20 @@ def panel(it: Item, game: str = "poe1", strict: bool = False, by_base: bool = Fa
     if it.props.get("ilvl"):
         v = float(int(it.props["ilvl"][0]))
         rows.append(_row("ilvl", "base", f"Item level {Q._num(v)}", it.rarity in ("Normal", "Magic"), raw=v, exact=True))
+    if white and it.sockets:
+        rows.append(_row("sockets", "base", f"Lỗ rune {it.sockets}", True, raw=float(it.sockets), exact=True))
+    if white and it.props.get("quality"):
+        v = it.props["quality"][0]
+        rows.append(_row("quality", "base", f"Quality {Q._num(v)}%", True, raw=v, pct=True))
     if weapon:
         for k, name, v in (("g_pdps", "pDPS", it.pdps), ("g_edps", "eDPS", it.edps)):
             if v > 0:
-                rows.append(_row(k, "gear", f"{name} {math.floor(v)}", v >= 30, raw=v))
+                rows.append(_row(k, "gear", f"{name} {math.floor(v)}", v >= 30 and not white, raw=v))
     if armour:
         for prop, k, name in (("armour", "g_ar", "Giáp"), ("evasion", "g_ev", "Né"), ("es", "g_es", "ES")):
             if it.props.get(prop):
                 v = it.props[prop][0]
-                rows.append(_row(k, "gear", f"{name} {Q._num(v)}", True, raw=v))
+                rows.append(_row(k, "gear", f"{name} {Q._num(v)}", not white, raw=v))
 
     # tổng từng thuộc tính (dòng đọc chắc) để biết thuộc tính nào đủ 40 mà chọn sẵn
     attr_total = {a: 0.0 for a in ATTRS}
@@ -178,7 +183,7 @@ def panel(it: Item, game: str = "poe1", strict: bool = False, by_base: bool = Fa
     slots = (JEWEL_SLOTS if it.category in JEWELS else SLOTS).get(it.rarity, 0)
     pn = {"game": game, "title": it.title, "rarity": it.rarity, "base": it.base, "strict": strict,
           "all_lines": all_lines, "rng": rng, "rows": rows, "slots": max(slots, n_expl),
-          "n_explicit": n_expl, "corrupted": it.corrupted, "fallback": fallback}
+          "n_explicit": n_expl, "corrupted": it.corrupted, "white": white, "fallback": fallback}
     m0 = len(_pool(it, pn, _sel_on(pn, None), {})[0])
     pn["m0"] = m0
     need = default_need(m0, all_lines)
@@ -281,15 +286,12 @@ def build(it: Item, pn: dict, sel: dict | None = None, status: str = "securable"
     flt = qq["filters"]
     stats = qq["stats"][0]["filters"]
     req = []
-    if pn["corrupted"]:
-        flt["misc_filters"] = {"filters": {"corrupted": {"option": "true"}}}
-    if "ilvl" in rows and on["ilvl"]:
-        v = _min_of(pn, rows["ilvl"], edit)
-        flt.setdefault("misc_filters", {"filters": {}})["filters"]["ilvl"] = {"min": v}
+    if pn["corrupted"] or pn["white"]:
+        flt["misc_filters"] = {"filters": {"corrupted": {"option": "true" if pn["corrupted"] else "false"}}}
     if on["base"] and it.base:
         qq["type"] = it.base
     cat = trade_category(it.category, pn["game"])
-    tf = {"rarity": {"option": "nonunique"}}
+    tf = {"rarity": {"option": "normal" if pn["white"] else "nonunique"}}
     if cat:
         tf["category"] = {"option": cat}
     else:
@@ -298,16 +300,23 @@ def build(it: Item, pn: dict, sel: dict | None = None, status: str = "securable"
     if qq.get("type"):
         req.append(f"Base: {qq['type']}")
     wf = {}
-    for k, tk, name in (("g_pdps", "pdps", "pDPS"), ("g_edps", "edps", "eDPS")):
+    for k, tk, name in (("g_pdps", "pdps", "pDPS"), ("g_edps", "edps", "eDPS"), ("sockets", "rune_sockets", "Lỗ rune")):
         if k in rows and on[k]:
             wf[tk] = {"min": _min_of(pn, rows[k], edit)}
             req.append(f"{name} ≥ {Q._num(wf[tk]['min'])}")
     if wf:
         flt["equipment_filters" if poe2 else "weapon_filters"] = {"filters": wf}
+    if "quality" in rows and on["quality"]:
+        tf["quality"] = {"min": _min_of(pn, rows["quality"], edit)}
+        req.append(f"Quality ≥ {Q._num(tf['quality']['min'])}%")
     if "ilvl" in rows and on["ilvl"]:
-        req.append(f"iLvl ≥ {Q._num(flt['misc_filters']['filters']['ilvl']['min'])}")
+        v = _min_of(pn, rows["ilvl"], edit)
+        (tf if poe2 else flt.setdefault("misc_filters", {"filters": {}})["filters"])["ilvl"] = {"min": v}
+        req.append(f"iLvl ≥ {Q._num(v)}")
     if pn["corrupted"]:
         req.append("Corrupted")
+    elif pn["white"]:
+        req.append("Không corrupt")
 
     for r in pn["rows"]:                       # enchant, notable: bắt buộc, theo thứ tự dòng
         if not (r["req"] and on[r["key"]] and r["id"]):

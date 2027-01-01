@@ -56,6 +56,15 @@ def trade_category(category: str, game: str) -> str | None:
     return TRADE_CATEGORY.get(category)
 
 
+# PoE2: chữ game ghi trước tên base của đồ trắng. "Exceptional" = quality trên 20% hoặc dư 1 lỗ rune so với mức thường
+WHITE_PREFIX = ("exceptional", "superior")
+
+
+def white_prefix(key: str) -> str | None:
+    """Chữ đứng trước tên base ([key]: tên đã qua letters), OCR sai vài chữ vẫn nhận; None nếu không có."""
+    return next((p for p in WHITE_PREFIX if len(key) >= len(p) + 4 and fuzz.ratio(key[:len(p)], p) >= 80), None)
+
+
 def letters(s: str) -> str:
     """Chỉ giữ chữ cái thường, dùng để so khớp khi OCR làm mất dấu cách."""
     return re.sub(r"[^a-z]", "", s.lower())
@@ -95,6 +104,10 @@ class Data:
         k = letters(text)
         if k in self.bases:
             return self.bases[k]
+        if self.game == "poe2" and (p := white_prefix(k)):
+            k = k[len(p):]
+            if k in self.bases:
+                return self.bases[k]
         hit = process.extractOne(k, self.bases.keys(), scorer=fuzz.ratio, score_cutoff=cutoff)
         return self.bases[hit[0]] if hit else None
 
