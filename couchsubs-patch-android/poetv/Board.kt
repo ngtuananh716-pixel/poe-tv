@@ -2,8 +2,9 @@
 package com.couchsubs.mobile.poetv
 
 /**
- * Bảng "Runeshape Combinations" (PoE2 1.0, bàn rune Kalguur): mỗi dòng "1x <phần thưởng>" → giá từng dòng (bản Kotlin của
- * poe_tv/board.py). Bảng không phải tooltip: tên món căn phải, có số lượng "1x" phía trước, phía trên là hàng ký hiệu
+ * Bảng "Runeshape Combinations" (PoE2 1.0, bàn rune Kalguur): mỗi dòng "1x <phần thưởng>" hoặc "Skill Level 20:
+ * <skill>" → giá từng dòng (bản Kotlin của poe_tv/board.py). Đồ theo lô lấy giá poe.ninja; skill thì poe.ninja không có giá,
+ * phải tra trang trade ([Skills]). Bảng không phải tooltip: tên món căn phải, có số lượng "1x" phía trước, phía trên là hàng ký hiệu
  * rune và một dải trống. Tooltip gem Kalguur cũng có nhãn này nhưng tên món căn giữa, số lượng ghi phía sau ("x3") → không nhận.
  */
 object Board {
@@ -17,8 +18,20 @@ object Board {
     /** Số lượng đứng trước tên: "1x", OCR hay ra "ix", "lx", "x". */
     private val COUNT = Regex("^\\s*([0-9il|!o]{0,3})\\s*[x×]\\s*(?=\\S)", RegexOption.IGNORE_CASE)
 
-    /** [name]: tên đã bỏ số lượng; [entry]: giá, null = poe.ninja không có. */
-    class Row(val line: Line, val count: Int, val name: String, val entry: Ninja.Entry?)
+    /**
+     * Dòng skill: "Skill Level 20: Rain of Blades"; OCR hay ra "2o", "20o", mất chữ đầu ("evel 2o:Explosive…"). Có dấu
+     * ngoặc phía trước ("1x Thaumaturgic Flux (Level 18)") thì không phải.
+     */
+    private val SKILL = Regex("^[^()]{0,12}eve[l1i|]\\s*([0-9il|!o]{1,3})\\s*[:;.,]?\\s*(?=[a-z])", RegexOption.IGNORE_CASE)
+    const val WAIT = "…"             // ô giá của skill đang chờ tra
+    const val NONE = "0 tin"         // skill chưa ai bán
+
+    /**
+     * [name]: tên đã bỏ số lượng; [entry]: giá, null = không có. Dòng skill: [level] = cấp (0 = đồ theo lô), [key] = chữ
+     * cái của tên (đã sửa lỗi OCR), [note] = chữ hiện thay giá khi chưa có giá ("…", "khóa 20:39").
+     */
+    class Row(val line: Line, val count: Int, val name: String, var entry: Ninja.Entry?,
+              val level: Int = 0, val key: String = "", var note: String = "")
 
     /** Tên trong bảng viết hoa đầu từ. Tooltip và lịch sử bán của NPC ("FOR: 1X CHAOS ORB") viết hoa hết → không phải bảng. */
     fun mixedCase(name: String): Boolean = name.count { it.isLowerCase() } > name.count { it.isUpperCase() }
@@ -28,6 +41,15 @@ object Board {
         val m = COUNT.find(text) ?: return null
         val name = text.substring(m.range.last + 1)
         return if (mixedCase(name)) maxOf(1, Ninja.digits(m.groupValues[1]) ?: 1) to name else null
+    }
+
+    /** "Skill Level 20: Rain of Blades" → (20, "Rain of Blades"); không phải dòng skill → null. */
+    fun skillOf(text: String): Pair<Int, String>? {
+        val m = SKILL.find(text) ?: return null
+        val name = text.substring(m.range.last + 1)
+        if (!mixedCase(name)) return null
+        val lv = Ninja.digits(m.groupValues[1].take(2)) ?: 0        // "20o" → 20
+        return if (lv > 0) lv to name else null
     }
 
     /** Dòng nhãn "Runeshape Combinations" (tiêu đề bảng), null nếu không thấy. */
@@ -42,9 +64,9 @@ object Board {
         return best
     }
 
-    /** Có thể đang mở bảng không (chưa cần bảng giá): có dòng "1x …" kèm nhãn, hoặc đủ nhiều dòng "1x …". */
+    /** Có thể đang mở bảng không (chưa cần bảng giá): có dòng "1x …" hoặc dòng skill kèm nhãn, hoặc đủ nhiều dòng như vậy. */
     fun maybe(lines: List<Line>): Boolean {
-        val n = lines.count { countOf(it.text) != null }
+        val n = lines.count { countOf(it.text) != null || skillOf(it.text) != null }
         return n >= MIN_NO_LABEL || (n >= 1 && label(lines) != null)
     }
 
@@ -55,6 +77,14 @@ object Board {
         val plain = ArrayList<Row>()
         for (l in lines) {
             if (lb != null && (l.y0 <= lb.y0 || l.x1 <= lb.x1)) continue
+            val sk = skillOf(l.text)
+            if (sk != null) {
+                // căn giữa dưới nhãn là danh sách trong tooltip gem, không phải bảng (bảng căn phải)
+                val centred = lb != null && Math.abs(l.x0 + l.x1 - lb.x0 - lb.x1) / 2 <= ALIGN * width
+                val key = if (centred) null else table.resolve(sk.second)
+                if (key != null) counted.add(Row(l, 1, sk.second, null, sk.first, key))
+                continue
+            }
             val c = countOf(l.text)
             val (n, name) = c ?: (1 to l.text)
             if (!mixedCase(name) || table.resolve(name) == null) continue
@@ -70,16 +100,29 @@ object Board {
         return (counted + plain.filter { near(it) }).sortedBy { it.line.y0 }
     }
 
+    /** Điền giá cho các dòng skill; [look]: xem [Skills.look]. */
+    fun fill(rows: List<Row>, look: (String, Int) -> Skills.Look, table: Ninja.Table) {
+        for (r in rows) if (r.level > 0) {
+            val s = look(r.key, r.level)
+            r.note = s.note
+            r.entry = if (s.ex != null && s.ex > 0 && table.ex > 0)
+                Ninja.Entry(r.name, s.ex / table.ex, if (s.low) 0.0 else Double.POSITIVE_INFINITY) else null
+        }
+    }
+
+    /** Có dòng nào có giá hoặc đang chờ giá không (không có thì không coi là bảng cần hiện). */
+    fun priced(rows: List<Row>) = rows.any { it.entry != null || it.note.isNotEmpty() }
+
     /**
-     * Chữ ô giá từng dòng (null = không có giá, không vẽ): giá × số lượng, ★ dòng đắt nhất khi có từ 2 dòng có giá, "?" khi
-     * món ít giao dịch (giá dễ sai).
+     * Chữ ô giá từng dòng (null = không có giá, không vẽ): giá × số lượng, ★ dòng đắt nhất khi có từ 2 dòng có giá và không
+     * còn skill nào chưa tra được giá, "?" khi món ít giao dịch (giá dễ sai).
      */
     fun texts(rows: List<Row>, table: Ninja.Table): List<String?> {
         val v = rows.map { r -> r.entry?.let { it.div * r.count } }
         val have = v.filterNotNull()
-        val top = if (have.size >= 2) v.indexOf(have.maxOrNull()) else -1
+        val top = if (have.size >= 2 && rows.all { it.note.isEmpty() || it.note == NONE }) v.indexOf(have.maxOrNull()) else -1
         return v.mapIndexed { i, x ->
-            if (x == null) null else (if (i == top) "★ " else "") + table.money(x) + if (rows[i].entry!!.low) " ?" else ""
+            if (x == null) rows[i].note.ifEmpty { null } else (if (i == top) "★ " else "") + table.money(x) + if (rows[i].entry!!.low) " ?" else ""
         }
     }
 
@@ -109,6 +152,7 @@ object Board {
 
     /** Hai lần đọc có phải cùng một bảng không (tên, số lượng, vị trí từng dòng; OCR lệch vài điểm ảnh thì vẫn là một). */
     fun same(a: List<Row>, b: List<Row>, height: Int): Boolean = a.size == b.size && a.zip(b).all { (p, q) ->
-        PoeData.letters(p.name) == PoeData.letters(q.name) && p.count == q.count && Math.abs(p.line.y0 - q.line.y0) < 0.008 * height
+        p.key.ifEmpty { PoeData.letters(p.name) } == q.key.ifEmpty { PoeData.letters(q.name) } && p.count == q.count &&
+            p.level == q.level && Math.abs(p.line.y0 - q.line.y0) < 0.008 * height
     }
 }

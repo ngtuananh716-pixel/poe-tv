@@ -1,4 +1,5 @@
-"""Bảng "Runeshape Combinations" (PoE2 1.0, bàn rune Kalguur): mỗi dòng "1x <phần thưởng>" → giá từng dòng.
+"""Bảng "Runeshape Combinations" (PoE2 1.0, bàn rune Kalguur): mỗi dòng "1x <phần thưởng>" hoặc "Skill Level 20: <skill>"
+→ giá từng dòng. Đồ theo lô lấy giá poe.ninja; skill thì poe.ninja không có giá, phải tra trang trade (skills.py).
 
 Bảng không phải tooltip: tên món căn phải, có số lượng "1x" phía trước, phía trên là hàng ký hiệu rune và một dải trống.
 Tooltip gem Kalguur cũng có nhãn "Runeshape Combinations" nhưng tên món căn giữa, số lượng ghi phía sau ("x3") → không
@@ -12,12 +13,18 @@ from statistics import median
 from rapidfuzz import fuzz
 
 from .data import letters
+from .ninja import Entry
 
 LABEL = "runeshapecombinations"
 LABEL_MIN = 80          # điểm khớp nhãn (chữ viết tay, OCR hay sai 1–2 chữ)
 # số lượng đứng trước tên: "1x", OCR hay ra "ix", "lx", "x"
 COUNT = re.compile(r"^\s*([0-9il|!o]{0,3})\s*[x×]\s*(?=\S)", re.I)
 _DIGIT = str.maketrans({"l": "1", "i": "1", "|": "1", "!": "1", "o": "0"})
+# dòng skill: "Skill Level 20: Rain of Blades"; OCR hay ra "2o", "20o", mất chữ đầu ("evel 2o:Explosive…"). Có dấu ngoặc phía
+# trước ("1x Thaumaturgic Flux (Level 18)") thì không phải.
+SKILL = re.compile(r"^[^()]{0,12}eve[l1i|]\s*([0-9il|!o]{1,3})\s*[:;.,]?\s*(?=[a-z])", re.I)
+WAIT = "…"              # ô giá của skill đang chờ tra
+NONE = "0 tin"          # skill chưa ai bán
 ALIGN = 0.015           # mép phải các dòng lệch nhau tối đa bấy nhiêu bề ngang màn hình
 # ô giá một dòng chữ vừa khít dải trống (đo trên app TV 0.9.150: app TV tự nới thêm 0,004 mỗi phía)
 BOX_H, BOX_CHAR = 0.026, 0.0058
@@ -30,6 +37,9 @@ class Row:
     count: int
     name: str               # tên đã bỏ số lượng
     entry: object = None    # giá (ninja.Entry), None = poe.ninja không có
+    level: int = 0          # dòng skill: cấp của skill (0 = đồ theo lô)
+    key: str = ""           # dòng skill: chữ cái của tên skill (đã sửa lỗi OCR)
+    note: str = ""          # chữ hiện thay giá khi skill chưa có giá ("…", "khóa 20:39")
 
 
 def mixed_case(name: str) -> bool:
@@ -46,6 +56,15 @@ def count_of(text: str) -> tuple[int, str] | None:
     return max(1, int(d) if d else 1), text[m.end():]
 
 
+def skill_of(text: str) -> tuple[int, str] | None:
+    """"Skill Level 20: Rain of Blades" → (20, "Rain of Blades"); không phải dòng skill → None."""
+    m = SKILL.match(text)
+    if not m or not mixed_case(text[m.end():]):
+        return None
+    lv = int(m.group(1).lower().translate(_DIGIT)[:2])      # "20o" → 20
+    return (lv, text[m.end():]) if lv > 0 else None
+
+
 def label(lines):
     """Dòng nhãn "Runeshape Combinations" (tiêu đề bảng), None nếu không thấy."""
     best = None
@@ -57,8 +76,9 @@ def label(lines):
 
 
 def maybe(lines) -> bool:
-    """Có thể đang mở bảng không (chưa cần bảng giá): có dòng "1x …" kèm nhãn, hoặc đủ nhiều dòng "1x …"."""
-    n = sum(1 for l in lines if count_of(l.text))
+    """Có thể đang mở bảng không (chưa cần bảng giá): có dòng "1x …" hoặc dòng skill kèm nhãn, hoặc đủ nhiều dòng như
+    vậy."""
+    n = sum(1 for l in lines if count_of(l.text) or skill_of(l.text))
     return n >= MIN_NO_LABEL or (n >= 1 and label(lines) is not None)
 
 
@@ -68,6 +88,14 @@ def find(lines, W: int, table) -> list[Row]:
     counted, plain = [], []
     for l in lines:
         if lb is not None and (l.y0 <= lb.y0 or l.x1 <= lb.x1):
+            continue
+        sk = skill_of(l.text)
+        if sk:
+            # căn giữa dưới nhãn là danh sách trong tooltip gem, không phải bảng (bảng căn phải)
+            centred = lb is not None and abs(l.x0 + l.x1 - lb.x0 - lb.x1) / 2 <= ALIGN * W
+            key = None if centred else table.resolve(sk[1])
+            if key is not None:
+                counted.append(Row(l, 1, sk[1], level=sk[0], key=key))
             continue
         c = count_of(l.text)
         n, name = c if c else (1, l.text)
@@ -85,13 +113,27 @@ def find(lines, W: int, table) -> list[Row]:
     return sorted(counted + [r for r in plain if near(r)], key=lambda r: r.line.y0)
 
 
+def fill(rows: list[Row], look, table) -> None:
+    """Điền giá cho các dòng skill. look(chữ cái của tên, cấp) → (giá tính bằng Exalted hoặc None, ít người bán, chữ hiện
+    khi chưa có giá), xem skills.Skills.look."""
+    for r in rows:
+        if r.level:
+            ex, low, r.note = look(r.key, r.level)
+            r.entry = Entry(r.name, ex / table.ex, 0.0 if low else float("inf")) if ex and table.ex else None
+
+
+def priced(rows: list[Row]) -> bool:
+    """Có dòng nào có giá hoặc đang chờ giá không (không có thì không coi là bảng cần hiện)."""
+    return any(r.entry or r.note for r in rows)
+
+
 def texts(rows: list[Row], table) -> list[str | None]:
-    """Chữ ô giá từng dòng (None = không có giá, không vẽ): giá × số lượng, ★ dòng đắt nhất khi có từ 2 dòng có giá,
-    "?" khi món ít giao dịch (giá dễ sai)."""
+    """Chữ ô giá từng dòng (None = không có giá, không vẽ): giá × số lượng, ★ dòng đắt nhất khi có từ 2 dòng có giá và
+    không còn skill nào chưa tra được giá, "?" khi món ít giao dịch (giá dễ sai)."""
     val = [r.entry.div * r.count if r.entry else None for r in rows]
     have = [v for v in val if v is not None]
-    top = val.index(max(have)) if len(have) >= 2 else -1
-    return [None if v is None else ("★ " if i == top else "") + table.money(v) + (" ?" if rows[i].entry.low else "")
+    top = val.index(max(have)) if len(have) >= 2 and all(r.note in ("", NONE) for r in rows) else -1
+    return [(rows[i].note or None) if v is None else ("★ " if i == top else "") + table.money(v) + (" ?" if rows[i].entry.low else "")
             for i, v in enumerate(val)]
 
 
@@ -123,5 +165,5 @@ def area(rows: list[Row], lines, W: int, H: int) -> tuple[int, int, int, int]:
 
 def same(a: list[Row], b: list[Row], H: int) -> bool:
     """Hai lần đọc có phải cùng một bảng không (tên, số lượng, vị trí từng dòng; OCR lệch vài điểm ảnh thì vẫn là một)."""
-    return len(a) == len(b) and all(letters(p.name) == letters(q.name) and p.count == q.count
-                                    and abs(p.line.y0 - q.line.y0) < 0.008 * H for p, q in zip(a, b))
+    return len(a) == len(b) and all((p.key or letters(p.name)) == (q.key or letters(q.name)) and p.count == q.count
+                                    and p.level == q.level and abs(p.line.y0 - q.line.y0) < 0.008 * H for p, q in zip(a, b))

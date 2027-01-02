@@ -210,6 +210,13 @@ def _min(v, rng=RANGE):
     return math.floor(v * (1 - rng)) if v > 0 else v
 
 
+def skill(name: str, level: int, status: str = "securable") -> dict:
+    """Bộ lọc tra một skill gem PoE2 nhận ở bảng Runeshape: đúng tên, từ cấp [level], chưa corrupt (như gem vừa nhận)."""
+    return {"query": {"status": {"option": status}, "type": name, "stats": [{"type": "and", "filters": []}],
+                      "filters": {"misc_filters": {"filters": {"gem_level": {"min": level}, "corrupted": {"option": "false"}}}}},
+            "sort": {"price": "asc"}}
+
+
 def build(it: Item, status: str = "securable", game: str = "poe1", strict: bool = False, by_base: bool = False,
           all_lines: bool = False):
     """Trả về (query, ghi_chú[]) để gửi lên /api/trade/search (PoE1) hoặc /api/trade2/search (PoE2).

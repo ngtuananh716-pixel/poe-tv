@@ -112,6 +112,9 @@ class PoeData(json: String) {
 
     fun findGem(text: String, cutoff: Double = 90.0): String? = lookup(gems, gemKeys, letters(text), cutoff)
     /** Tên (chữ cái thường) mọi đồ bán theo lô và gem: cho [Ninja] biết cả món poe.ninja chưa có giá. */
+    /** Tên trên trang trade của gem có chữ cái [key] (đúng nguyên), null = không phải gem. */
+    fun gemName(key: String): String? = gems[key]
+
     val bulkNames: Set<String> get() = others.keys + gems.keys
     /**
      * Thêm tên đồ bán theo lô có trên poe.ninja mà dữ liệu có sẵn chưa có (món mới của bản 1.0), để nhận ra tooltip.

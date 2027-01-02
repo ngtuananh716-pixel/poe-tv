@@ -73,17 +73,27 @@ object PriceBox {
     }
 
     /**
+     * Trung vị giá (tính bằng tiền nhỏ của game) của các món rẻ nhất, kèm các giá đã quy đổi, xếp tăng dần; món rao bằng
+     * tiền chưa biết tỉ giá thì bỏ.
+     */
+    fun middle(listings: List<Listing>, rates: Map<String, Double>): Pair<Double?, List<Double>> {
+        val vals = listings.filter { l -> l.amount != null && l.amount != 0.0 && l.currency != null && l.currency in rates }
+            .map { l -> l.amount!! * rates.getValue(l.currency!!) }.sorted()
+        val n = vals.size
+        if (n == 0) return null to vals
+        return (if (n % 2 == 1) vals[n / 2] else (vals[n / 2 - 1] + vals[n / 2]) / 2) to vals
+    }
+
+    /**
      * Giá ước tính kiểu PoE Overlay: quy các món rẻ nhất (tối đa 10) về tiền nhỏ của game theo tỉ giá, lấy trung vị;
      * khoảng giá bỏ các giá "câu khách" thấp hơn 1/5 trung vị; độ tin cậy theo số món đang bán và độ chênh giá.
      * Không ước tính được (chưa có tỉ giá) thì trả null.
      */
     fun estimate(listings: List<Listing>, total: Int, rates: Map<String, Double>?, game: String): List<String>? {
         if (rates.isNullOrEmpty()) return null
-        val vals = listings.filter { l -> l.amount != null && l.amount != 0.0 && l.currency != null && l.currency in rates }
-            .map { l -> l.amount!! * rates.getValue(l.currency!!) }.sorted()
-        if (vals.isEmpty()) return null
+        val (mid, vals) = middle(listings, rates)
+        val med = mid ?: return null
         val n = vals.size
-        val med = if (n % 2 == 1) vals[n / 2] else (vals[n / 2 - 1] + vals[n / 2]) / 2
         val kept = vals.filter { v -> v >= med / 5 }.ifEmpty { vals }
         val lo = kept.first()
         val hi = kept.last()

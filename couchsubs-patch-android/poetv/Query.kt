@@ -200,6 +200,15 @@ object Query {
 
     private fun obj(vararg kv: Pair<String, Any>) = JSONObject().apply { for ((a, b) in kv) put(a, b) }
     private fun minOf(v: Number) = obj("min" to v)
+
+    /** Bộ lọc tra một skill gem PoE2 nhận ở bảng Runeshape: đúng tên, từ cấp [level], chưa corrupt (như gem vừa nhận). */
+    fun skill(name: String, level: Int, status: String = "securable"): JSONObject = obj(
+        "query" to obj("status" to obj("option" to status), "type" to name,
+            "stats" to JSONArray().put(obj("type" to "and", "filters" to JSONArray())),
+            "filters" to obj("misc_filters" to obj("filters" to obj("gem_level" to minOf(level),
+                "corrupted" to obj("option" to "false"))))),
+        "sort" to obj("price" to "asc"))
+
     private fun miscFilters(flt: JSONObject): JSONObject {
         if (!flt.has("misc_filters")) flt.put("misc_filters", obj("filters" to JSONObject()))
         return flt.getJSONObject("misc_filters").getJSONObject("filters")

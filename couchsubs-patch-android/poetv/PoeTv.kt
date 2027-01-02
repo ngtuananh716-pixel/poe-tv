@@ -116,6 +116,8 @@ object PoeTv {
     private var ocr: PoeOcr? = null
     private val games = HashMap<String, Pair<PoeData, Trade>>()
     private var ninja: Ninja? = null
+    private var skills: Skills? = null               // giá skill ở bảng Runeshape (tra trang trade từng skill)
+    private var filling = false                      // đang có luồng tra giá skill
     private var learned: Ninja.Table? = null         // bảng giá đã thêm tên món mới vào dữ liệu (chỉ luồng nền dùng)
     private var job: Job? = null
     private var shown: Shown? = null
@@ -319,8 +321,9 @@ object PoeTv {
         if (s.silent || !s.verified) return
         for (o in s.sent) if (s.outs.none { it.id == o.id }) send?.invoke(o.id, "", null)
         for (o in s.outs) if (s.sent.none { it.same(o) }) push(o)
+        // còn ô giữ nguyên (không gửi lại) thì giữ mốc gửi cũ, để ô đó vẫn được gửi lại đúng hạn KEEP_MS
+        if (s.outs.none { o -> s.sent.any { it.same(o) } }) s.sentAt = SystemClock.elapsedRealtime()
         s.sent = s.outs
-        s.sentAt = SystemClock.elapsedRealtime()
     }
 
     // ---------------- tìm tooltip, tra giá (luồng nền) ----------------
@@ -337,6 +340,11 @@ object PoeTv {
     /** Giá đồ bán theo lô (chỉ PoE2). */
     private fun ninjaFor(game: String, data: PoeData, trade: Trade): Ninja? = if (game != "poe2") null else
         synchronized(lock) { ninja ?: Ninja({ trade.pickLeague() }, data.bulkNames).also { ninja = it } }
+
+    /** Giá skill ở bảng Runeshape (chỉ PoE2). */
+    private fun skillsFor(data: PoeData, trade: Trade): Skills = synchronized(lock) {
+        skills ?: Skills(data::gemName, { q, alive -> trade.search(q, alive = alive) }).also { skills = it }
+    }
 
     /** Hiện nội dung mới cho ô [s] nếu tooltip đó vẫn đang mở. */
     private fun put(j: Job, s: Shown, lines: List<String>) = synchronized(lock) {
@@ -385,7 +393,7 @@ object PoeTv {
             val H = px.height
             val nj = ninjaFor(j.game, data, trade)
             if (j.board != null) {
-                nj?.table()?.let { rescan(px, o, j, j.board, it) }
+                nj?.table()?.let { rescan(px, o, j, j.board, it, skillsFor(data, trade)) }
                 return
             }
             // 1) Cổng túi đồ: đọc riêng dải đáy, tìm dòng gợi ý nút "Navigate / Compare / Reorder Tabs".
@@ -410,7 +418,7 @@ object PoeTv {
             }
             val all = o.read(px.nv21, W, H)
             val board = nj != null && Board.maybe(all)
-            if (board && showBoard(px, all, j, nj!!)) return
+            if (board && showBoard(px, all, j, nj!!, skillsFor(data, trade))) return
             val tt0 = TooltipFinder.find(all, W, H, data)
             if (tt0 == null) {
                 note(if (board && nj?.cur == null) "Bảng Runeshape · $NO_NINJA" else "Đã mở túi đồ · chưa thấy tooltip món")
@@ -611,12 +619,13 @@ object PoeTv {
     private fun boardNote(outs: List<Out>) = note("Bảng Runeshape → " + outs.joinToString(" · ") { it.text })
 
     /** Hiện giá từng dòng của bảng. Trả false nếu không phải bảng (tìm tooltip như thường). */
-    private fun showBoard(px: RegionPixels, all: List<Line>, j: Job, nj: Ninja): Boolean {
+    private fun showBoard(px: RegionPixels, all: List<Line>, j: Job, nj: Ninja, skills: Skills): Boolean {
         val W = px.width
         val H = px.height
         val table = nj.table() ?: return false
         val rows = Board.find(all, W, table)
-        if (rows.none { it.entry != null }) return false
+        Board.fill(rows, skills::look, table)
+        if (!Board.priced(rows)) return false
         val text = intArrayOf(rows.minOf { it.line.x0 }.toInt(), rows.first().line.y0.toInt(),
             rows.maxOf { it.line.x1 }.toInt().coerceAtMost(W), rows.last().line.y1.toInt().coerceAtMost(H))
         val s = Shown(text, text, bytesSig(px.nv21, W, text), "", false, j.game, W, H).apply {
@@ -630,28 +639,70 @@ object PoeTv {
             changedFrames = 0
         }
         boardNote(s.outs)
+        fill(table, skills)
         return true
     }
 
+    /** Dòng skill trên cùng đang chờ giá của bảng đang hiện, null nếu không có (gọi khi đang giữ [lock]). */
+    private fun waiting(): Board.Row? = shown?.rows?.firstOrNull { it.note == Board.WAIT }
+
+    /** Bảng đang hiện còn skill chờ giá: mở luồng nền tra lần lượt từ trên xuống, có giá skill nào hiện ngay skill đó. */
+    private fun fill(table: Ninja.Table, skills: Skills) {
+        synchronized(lock) {
+            if (filling || waiting() == null) return
+            filling = true
+        }
+        Thread({
+            try {
+                fillRun(table, skills)
+            } catch (e: Exception) {
+                Log.w(TAG, "fill", e)
+                synchronized(lock) { filling = false }
+            }
+        }, "poetv-skill").apply { isDaemon = true }.start()
+    }
+
+    private fun fillRun(table: Ninja.Table, skills: Skills) {
+        while (true) {
+            val (s, r) = synchronized(lock) {
+                val r = waiting()
+                if (r == null) { filling = false; return }
+                shown!! to r
+            }
+            skills.load(r.key, r.level, table.rates() ?: emptyMap()) { synchronized(lock) { shown === s } }
+            synchronized(lock) {
+                if (shown === s) {
+                    val rows = s.rows!!
+                    Board.fill(rows, skills::look, table)
+                    s.outs = boardOuts(rows, table, s.width, s.height)
+                    flush(s)
+                    boardNote(s.outs)
+                }
+            }
+        }
+    }
+
     /** Đọc lại riêng vùng bảng đang hiện giá: bảng cuộn hoặc đổi nội dung thì đổi giá theo, hết bảng thì xóa ô. */
-    private fun rescan(px: RegionPixels, o: PoeOcr, j: Job, s: Shown, table: Ninja.Table) {
+    private fun rescan(px: RegionPixels, o: PoeOcr, j: Job, s: Shown, table: Ninja.Table, skills: Skills) {
         val a = s.area ?: return
         if (px.width != s.width || px.height != s.height) return
         val (img, w, h) = PoeOcr.cropScaled(px.nv21, px.width, a[0], a[1], a[2], a[3], 1.0)
         val rows = Board.find(o.read(img, w, h, a[0], a[1]), px.width, table)
+        Board.fill(rows, skills::look, table)
         synchronized(lock) {
             if (j.stale || shown !== s) return
-            if (rows.none { it.entry != null }) {
+            if (!Board.priced(rows)) {
                 if (++s.missed >= 2) clear(s)
                 return
             }
             s.missed = 0
-            if (Board.same(rows, s.rows!!, px.height)) return
-            s.rows = rows
-            s.outs = boardOuts(rows, table, px.width, px.height)
+            // bảng đứng yên: giữ vị trí ô cũ, chỉ cập nhật giá skill (hết khóa, giá hết hạn)
+            if (Board.same(rows, s.rows!!, px.height)) Board.fill(s.rows!!, skills::look, table) else s.rows = rows
+            s.outs = boardOuts(s.rows!!, table, px.width, px.height)
             flush(s)
         }
         boardNote(s.outs)
+        fill(table, skills)
     }
 
     // ---------------- bản đồ chữ vùng tooltip ----------------

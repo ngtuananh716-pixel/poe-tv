@@ -30,6 +30,7 @@ import numpy as np
 
 from . import board, data, ocr, parse, pick, query, sockets, tooltip
 from .ninja import Ninja, fmt_each
+from .skills import Skills, middle
 
 REGION_ID = "poe-price"           # ô giá cạnh tooltip; bảng Runeshape: mỗi dòng một ô "poe-price-1", "poe-price-2"…
 KEEP_S = 5                # app TV tự xóa ô không được gửi lại trong 15 giây: gửi lại ô đang hiện sau mỗi bấy nhiêu giây
@@ -153,12 +154,10 @@ def estimate(listings, total, rates, game="poe1"):
     Trả (các dòng, có ước tính được không)."""
     if not rates:
         return [], False
-    vals = sorted(l["amount"] * rates[l["currency"]] for l in listings
-                  if l.get("amount") and l.get("currency") in rates)
+    med, vals = middle(listings, rates)
     if not vals:
         return [], False
     n = len(vals)
-    med = vals[n // 2] if n % 2 else (vals[n // 2 - 1] + vals[n // 2]) / 2
     kept = [v for v in vals if v >= med / 5] or vals
     lo, hi = kept[0], kept[-1]
     spread = hi / lo if lo > 0 else float("inf")
@@ -334,6 +333,8 @@ class Watcher:
         self.picks = deque(maxlen=10)   # các món vừa tra (khung "Món vừa tra" trên trang để tự chọn dòng)
         self.pick_seq = 0
         self.ninja = None         # bảng giá poe.ninja (đồ bán theo lô PoE2), tạo khi cần
+        self.skills = None        # giá skill ở bảng Runeshape (tra trang trade từng skill), tạo khi cần
+        self.filling = False      # đang có luồng tra giá skill
         self.retries = tooltip.Retries()
         self.learned = None       # bảng giá đã thêm tên món mới vào dữ liệu
         self.warned = None        # lần tải poe.ninja lỗi đã báo
@@ -344,16 +345,20 @@ class Watcher:
             return None
         if self.ninja is None:
             self.ninja = Ninja(trade.pick_league, [*D.others, *D.gems])
+            self.skills = Skills(trade, D.gems, self.status)
         return self.ninja
 
     # ---- ô trên TV (gọi khi đang giữ lock) ----
     def _put(self, regions):
-        """Thay các ô đang hiện bằng [regions]: xóa ô thừa, gửi ô mới hoặc ô đổi nội dung."""
+        """Thay các ô đang hiện bằng [regions]: xóa ô thừa, gửi ô mới hoặc ô đổi nội dung. Còn ô giữ nguyên (không gửi
+        lại) thì giữ mốc gửi cũ, để ô đó vẫn được gửi lại đúng hạn KEEP_S."""
         old = {r["id"]: r for r in self.shown.get("regions", [])}
         new = {r["id"]: r for r in regions}
         self.pending += [region("", id=i) for i in old if i not in new]
         self.pending += [r for i, r in new.items() if old.get(i) != r]
-        self.shown["regions"], self.shown["sent"] = regions, self.clock()
+        if "sent" not in self.shown or not any(old.get(i) == r for i, r in new.items()):
+            self.shown["sent"] = self.clock()
+        self.shown["regions"] = regions
 
     def _hide(self):
         """Xóa mọi ô đang hiện và thôi theo dõi; việc đang chạy cho ô đó thành cũ."""
@@ -693,7 +698,8 @@ class Watcher:
             self.warned = self.ninja.next_try
             print(f"[{rec['at']}] Bảng Runeshape: {NO_NINJA}", flush=True)
         rows = board.find(lines, W, table) if table else []
-        if not any(r.entry for r in rows):
+        board.fill(rows, self.skills.look, table)
+        if not board.priced(rows):
             return False
         area = board.area(rows, lines, W, H)
         text = (min(int(r.line.x0) for r in rows), int(rows[0].line.y0), max(int(r.line.x1) for r in rows), int(rows[-1].line.y1))
@@ -709,7 +715,45 @@ class Watcher:
             self.changed_frames = 0
             self._put(regions)
         rec["shown"] = True
+        self._fill(table)
         return True
+
+    def _fill(self, table):
+        """Bảng đang hiện còn skill chờ giá: mở luồng nền tra lần lượt từ trên xuống, có giá skill nào hiện ngay skill đó."""
+        with self.lock:
+            if self.filling or not self._waiting():
+                return
+            self.filling = True
+        if self.threaded:
+            threading.Thread(target=self._fill_run, args=(table,), daemon=True).start()
+        else:
+            self._fill_run(table)
+
+    def _waiting(self):
+        """Dòng skill trên cùng đang chờ giá của bảng đang hiện, None nếu không có (gọi khi đang giữ lock)."""
+        return next((r for r in (self.shown or {}).get("rows") or [] if r.note == board.WAIT), None)
+
+    def _fill_run(self, table):
+        try:
+            while True:
+                with self.lock:
+                    s, r = self.shown, self._waiting()
+                    if r is None:
+                        self.filling = False
+                        return
+                self.skills.load(r.key, r.level, table.rates(), alive=lambda: self.shown is s)
+                with self.lock:
+                    if self.shown is s:
+                        board.fill(s["rows"], self.skills.look, table)
+                        H, W = self.latest.shape[:2]
+                        self._put(self._board_regions(s["rows"], table, W, H))
+                        if self._waiting() is None:
+                            print("Bảng Runeshape → " + " | ".join(f"{x.name}: {t}" for x, t in
+                                                                   zip(s["rows"], board.texts(s["rows"], table))), flush=True)
+        except Exception:
+            traceback.print_exc()
+            with self.lock:
+                self.filling = False
 
     def _rescan(self, img, job, table):
         """Đọc lại riêng vùng bảng đang hiện giá: bảng cuộn hoặc đổi nội dung thì đổi giá theo, hết bảng thì xóa ô."""
@@ -720,11 +764,12 @@ class Watcher:
         for l in lines:
             l.x0 += x0; l.x1 += x0; l.y0 += y0; l.y1 += y0
         rows = board.find(lines, W, table)
+        board.fill(rows, self.skills.look, table)
         with self.lock:
             if job["stale"] or self.shown is not s:
                 return
             s["area_sig"] = board_sig(img, s["area"])
-            if not any(r.entry for r in rows):
+            if not board.priced(rows):
                 s["missed"] += 1
                 s["again"] = True
                 if s["missed"] >= 2:
@@ -734,7 +779,10 @@ class Watcher:
             s["again"] = not board.same(rows, s["rows"], H)
             if s["again"]:
                 s["rows"] = rows
-                self._put(self._board_regions(rows, table, W, H))
+            else:                       # bảng đứng yên: giữ vị trí ô cũ, chỉ cập nhật giá skill (hết khóa, giá hết hạn)
+                board.fill(s["rows"], self.skills.look, table)
+            self._put(self._board_regions(s["rows"], table, W, H))
+        self._fill(table)
 
     def next_ms(self) -> int:
         """Bao lâu nữa CouchSubs gửi khung kế tiếp: thưa khi không cần, dày khi đang mở túi đồ hoặc đang hiện ô giá."""

@@ -35908,7 +35908,7 @@
    "line": "+85 to maximum Lfe",
    "clean": "+85 TO MAXIMUM LFE",
    "ref": "+# to maximum Life",
-   "score": 96.2962962962963,
+   "score": 96.29629629629629,
    "n": 1,
    "eid": "explicit.stat_3299347043"
   },
@@ -35935,7 +35935,7 @@
    "line": "+30% to Lightning Resistnce",
    "clean": "+30% TO LIGHTNING RESISTNCE",
    "ref": "+#% to Lightning Resistance",
-   "score": 97.67441860465115,
+   "score": 97.67441860465117,
    "n": 1,
    "eid": "explicit.stat_1671376347"
   },
@@ -37646,6 +37646,35 @@
    "exalted": 1.0,
    "divine": 352.4,
    "chaos": 14.19250906161901
+  }
+ },
+ "skill_query": {
+  "query": {
+   "status": {
+    "option": "securable"
+   },
+   "type": "Rain of Blades",
+   "stats": [
+    {
+     "type": "and",
+     "filters": []
+    }
+   ],
+   "filters": {
+    "misc_filters": {
+     "filters": {
+      "gem_level": {
+       "min": 20
+      },
+      "corrupted": {
+       "option": "false"
+      }
+     }
+    }
+   }
+  },
+  "sort": {
+   "price": "asc"
   }
  },
  "socket_cases": [
@@ -40164,27 +40193,226 @@
     {
      "name": "ThaumaturgicFlux (Level18)",
      "count": 1,
-     "price": "Thaumaturgic Flux (Level 18)"
+     "price": "Thaumaturgic Flux (Level 18)",
+     "level": 0,
+     "key": ""
     },
     {
      "name": "Warding Rune of Courage",
      "count": 1,
-     "price": "Warding Rune of Courage"
+     "price": "Warding Rune of Courage",
+     "level": 0,
+     "key": ""
     },
     {
      "name": "Warding Rune of Reinforcement",
      "count": 1,
-     "price": "Warding Rune of Reinforcement"
+     "price": "Warding Rune of Reinforcement",
+     "level": 0,
+     "key": ""
     },
     {
      "name": "GreaterChargingRune",
      "count": 1,
-     "price": "Greater Charging Rune"
+     "price": "Greater Charging Rune",
+     "level": 0,
+     "key": ""
     },
     {
      "name": "GreaterWardRune",
      "count": 1,
-     "price": "Greater Ward Rune"
+     "price": "Greater Ward Rune",
+     "level": 0,
+     "key": ""
+    }
+   ],
+   "steps": [
+    {
+     "look": {
+      "rainofblades": [
+       1.0,
+       false,
+       ""
+      ],
+      "explosivetransmutation": [
+       18.69,
+       false,
+       ""
+      ],
+      "*": [
+       null,
+       false,
+       "…"
+      ]
+     },
+     "priced": true,
+     "texts": [
+      "0.94 ex ?",
+      "1 ex ?",
+      "4.8 ex",
+      "3.1 ex ?",
+      "★ 4.9 ex"
+     ],
+     "boxes": [
+      [
+       0.2274,
+       0.2462,
+       0.2836,
+       0.2722
+      ],
+      [
+       0.2456,
+       0.3179,
+       0.2844,
+       0.3439
+      ],
+      [
+       0.2487,
+       0.387,
+       0.2875,
+       0.413
+      ],
+      [
+       0.2355,
+       0.4655,
+       0.2859,
+       0.4915
+      ],
+      [
+       0.2371,
+       0.5386,
+       0.2875,
+       0.5646
+      ]
+     ]
+    },
+    {
+     "look": {
+      "rainofblades": [
+       1.0,
+       false,
+       ""
+      ],
+      "leylines": [
+       3.5,
+       true,
+       ""
+      ],
+      "*": [
+       null,
+       false,
+       "khóa 20:39"
+      ]
+     },
+     "priced": true,
+     "texts": [
+      "0.94 ex ?",
+      "1 ex ?",
+      "4.8 ex",
+      "3.1 ex ?",
+      "★ 4.9 ex"
+     ],
+     "boxes": [
+      [
+       0.2274,
+       0.2462,
+       0.2836,
+       0.2722
+      ],
+      [
+       0.2456,
+       0.3179,
+       0.2844,
+       0.3439
+      ],
+      [
+       0.2487,
+       0.387,
+       0.2875,
+       0.413
+      ],
+      [
+       0.2355,
+       0.4655,
+       0.2859,
+       0.4915
+      ],
+      [
+       0.2371,
+       0.5386,
+       0.2875,
+       0.5646
+      ]
+     ]
+    },
+    {
+     "look": {
+      "explosivetransmutation": [
+       18.69,
+       false,
+       ""
+      ],
+      "voltaicbarrier": [
+       3.0,
+       false,
+       ""
+      ],
+      "animusexchange": [
+       400.0,
+       true,
+       ""
+      ],
+      "skyfall": [
+       null,
+       false,
+       "0 tin"
+      ],
+      "*": [
+       1.0,
+       false,
+       ""
+      ]
+     },
+     "priced": true,
+     "texts": [
+      "0.94 ex ?",
+      "1 ex ?",
+      "4.8 ex",
+      "3.1 ex ?",
+      "★ 4.9 ex"
+     ],
+     "boxes": [
+      [
+       0.2274,
+       0.2462,
+       0.2836,
+       0.2722
+      ],
+      [
+       0.2456,
+       0.3179,
+       0.2844,
+       0.3439
+      ],
+      [
+       0.2487,
+       0.387,
+       0.2875,
+       0.413
+      ],
+      [
+       0.2355,
+       0.4655,
+       0.2859,
+       0.4915
+      ],
+      [
+       0.2371,
+       0.5386,
+       0.2875,
+       0.5646
+      ]
+     ]
     }
    ],
    "texts": [
@@ -40356,32 +40584,239 @@
     {
      "name": "Ancient Rune of Control",
      "count": 1,
-     "price": "Ancient Rune of Control"
+     "price": "Ancient Rune of Control",
+     "level": 0,
+     "key": ""
     },
     {
      "name": "Runeof Accumulation",
      "count": 1,
-     "price": null
+     "price": null,
+     "level": 0,
+     "key": ""
     },
     {
      "name": "Rune of Liberation",
      "count": 1,
-     "price": "Rune of Liberation"
+     "price": "Rune of Liberation",
+     "level": 0,
+     "key": ""
     },
     {
      "name": "Rune of the Hunt",
      "count": 1,
-     "price": "Rune of the Hunt"
+     "price": "Rune of the Hunt",
+     "level": 0,
+     "key": ""
     },
     {
      "name": "Thaumaturgic Flux (Level 17)",
      "count": 1,
-     "price": "Thaumaturgic Flux (Level 17)"
+     "price": "Thaumaturgic Flux (Level 17)",
+     "level": 0,
+     "key": ""
     },
     {
      "name": "Adaptive Alloy",
      "count": 1,
-     "price": "Adaptive Alloy"
+     "price": "Adaptive Alloy",
+     "level": 0,
+     "key": ""
+    }
+   ],
+   "steps": [
+    {
+     "look": {
+      "rainofblades": [
+       1.0,
+       false,
+       ""
+      ],
+      "explosivetransmutation": [
+       18.69,
+       false,
+       ""
+      ],
+      "*": [
+       null,
+       false,
+       "…"
+      ]
+     },
+     "priced": true,
+     "texts": [
+      "★ 2 div",
+      null,
+      "16 ex",
+      "0.5 div ?",
+      "0.74 ex",
+      "24 ex"
+     ],
+     "boxes": [
+      [
+       0.5296,
+       0.1333,
+       0.5742,
+       0.1593
+      ],
+      null,
+      [
+       0.5443,
+       0.3235,
+       0.5773,
+       0.3495
+      ],
+      [
+       0.5227,
+       0.4161,
+       0.5789,
+       0.4421
+      ],
+      [
+       0.5359,
+       0.5078,
+       0.5805,
+       0.5338
+      ],
+      [
+       0.5498,
+       0.6024,
+       0.5828,
+       0.6284
+      ]
+     ]
+    },
+    {
+     "look": {
+      "rainofblades": [
+       1.0,
+       false,
+       ""
+      ],
+      "leylines": [
+       3.5,
+       true,
+       ""
+      ],
+      "*": [
+       null,
+       false,
+       "khóa 20:39"
+      ]
+     },
+     "priced": true,
+     "texts": [
+      "★ 2 div",
+      null,
+      "16 ex",
+      "0.5 div ?",
+      "0.74 ex",
+      "24 ex"
+     ],
+     "boxes": [
+      [
+       0.5296,
+       0.1333,
+       0.5742,
+       0.1593
+      ],
+      null,
+      [
+       0.5443,
+       0.3235,
+       0.5773,
+       0.3495
+      ],
+      [
+       0.5227,
+       0.4161,
+       0.5789,
+       0.4421
+      ],
+      [
+       0.5359,
+       0.5078,
+       0.5805,
+       0.5338
+      ],
+      [
+       0.5498,
+       0.6024,
+       0.5828,
+       0.6284
+      ]
+     ]
+    },
+    {
+     "look": {
+      "explosivetransmutation": [
+       18.69,
+       false,
+       ""
+      ],
+      "voltaicbarrier": [
+       3.0,
+       false,
+       ""
+      ],
+      "animusexchange": [
+       400.0,
+       true,
+       ""
+      ],
+      "skyfall": [
+       null,
+       false,
+       "0 tin"
+      ],
+      "*": [
+       1.0,
+       false,
+       ""
+      ]
+     },
+     "priced": true,
+     "texts": [
+      "★ 2 div",
+      null,
+      "16 ex",
+      "0.5 div ?",
+      "0.74 ex",
+      "24 ex"
+     ],
+     "boxes": [
+      [
+       0.5296,
+       0.1333,
+       0.5742,
+       0.1593
+      ],
+      null,
+      [
+       0.5443,
+       0.3235,
+       0.5773,
+       0.3495
+      ],
+      [
+       0.5227,
+       0.4161,
+       0.5789,
+       0.4421
+      ],
+      [
+       0.5359,
+       0.5078,
+       0.5805,
+       0.5338
+      ],
+      [
+       0.5498,
+       0.6024,
+       0.5828,
+       0.6284
+      ]
+     ]
     }
    ],
    "texts": [
@@ -40433,6 +40868,1178 @@
    ]
   },
   {
+   "name": "board_skill",
+   "width": 1920,
+   "height": 1080,
+   "lines": [
+    {
+     "text": "Rain of Blades",
+     "x0": 931.5,
+     "y0": 94.5,
+     "x1": 1066.5,
+     "y1": 123.0
+    },
+    {
+     "text": "RAIN OF BLADES",
+     "x0": 667.5,
+     "y0": 106.5,
+     "x1": 817.5,
+     "y1": 132.0
+    },
+    {
+     "text": "Min: 1 regal",
+     "x0": 931.5,
+     "y0": 115.5,
+     "x1": 1044.0,
+     "y1": 148.5
+    },
+    {
+     "text": "Attack",
+     "x0": 664.5,
+     "y0": 130.5,
+     "x1": 724.5,
+     "y1": 156.0
+    },
+    {
+     "text": "= 1 ex (1-1 ex)",
+     "x0": 933.0,
+     "y0": 142.5,
+     "x1": 1071.0,
+     "y1": 171.0
+    },
+    {
+     "text": "Tin cay: cao",
+     "x0": 934.5,
+     "y0": 163.5,
+     "x1": 1044.0,
+     "y1": 196.5
+    },
+    {
+     "text": "Buff, Trigger, AoE, Duration",
+     "x0": 610.5,
+     "y0": 168.0,
+     "x1": 823.5,
+     "y1": 192.0
+    },
+    {
+     "text": "1873 mon dang ban",
+     "x0": 933.0,
+     "y0": 189.0,
+     "x1": 1114.5,
+     "y1": 222.0
+    },
+    {
+     "text": "LEVEL: 20 (MAX)",
+     "x0": 610.5,
+     "y0": 198.0,
+     "x1": 747.0,
+     "y1": 223.5
+    },
+    {
+     "text": "Loc:",
+     "x0": 937.5,
+     "y0": 219.0,
+     "x1": 978.0,
+     "y1": 240.0
+    },
+    {
+     "text": "COST: 59 WARD",
+     "x0": 609.0,
+     "y0": 223.5,
+     "x1": 745.5,
+     "y1": 247.5
+    },
+    {
+     "text": "Runeshape Combinations",
+     "x0": 183.0,
+     "y0": 226.5,
+     "x1": 397.5,
+     "y1": 256.5
+    },
+    {
+     "text": "· Cap ≥ 20",
+     "x0": 934.5,
+     "y0": 237.0,
+     "x1": 1038.0,
+     "y1": 267.0
+    },
+    {
+     "text": "COOLDOWN TIME:10.00S",
+     "x0": 610.5,
+     "y0": 250.5,
+     "x1": 825.0,
+     "y1": 274.5
+    },
+    {
+     "text": "REQUIRES:LEVEL90",
+     "x0": 612.0,
+     "y0": 280.5,
+     "x1": 780.0,
+     "y1": 303.0
+    },
+    {
+     "text": "Skill Level 20: Rain of Blades",
+     "x0": 270.0,
+     "y0": 306.0,
+     "x1": 543.0,
+     "y1": 331.5
+    },
+    {
+     "text": "REQUIRES:ANYMARTIALWEAPON",
+     "x0": 612.0,
+     "y0": 306.0,
+     "x1": 895.5,
+     "y1": 330.0
+    },
+    {
+     "text": "Pour your Runic Ward into conjuring blades. For the duration",
+     "x0": 648.0,
+     "y0": 334.5,
+     "x1": 1162.5,
+     "y1": 361.5
+    },
+    {
+     "text": "of the Buff, these blades fall on enemies Hit by your Projectile",
+     "x0": 648.0,
+     "y0": 361.5,
+     "x1": 1162.5,
+     "y1": 385.5
+    },
+    {
+     "text": "Attacks.",
+     "x0": 871.5,
+     "y0": 385.5,
+     "x1": 942.0,
+     "y1": 411.0
+    },
+    {
+     "text": "Skill Level 20: Wardbound Minions",
+     "x0": 208.5,
+     "y0": 390.0,
+     "x1": 546.0,
+     "y1": 415.5
+    },
+    {
+     "text": "RAIN OF BLADES FALLING BLADE",
+     "x0": 781.5,
+     "y0": 412.5,
+     "x1": 1035.0,
+     "y1": 436.5
+    },
+    {
+     "text": "BUFF DURATION IS 5 SECONDS",
+     "x0": 783.0,
+     "y0": 439.5,
+     "x1": 1035.0,
+     "y1": 466.5
+    },
+    {
+     "text": "Skill Level 20o: Voltaic Barrier",
+     "x0": 268.5,
+     "y0": 471.0,
+     "x1": 546.0,
+     "y1": 496.5
+    },
+    {
+     "text": "THE SKILLS PANEL",
+     "x0": 945.0,
+     "y0": 472.5,
+     "x1": 1077.0,
+     "y1": 493.5
+    },
+    {
+     "text": "SKILLS CAN BE MANAGED IN",
+     "x0": 739.5,
+     "y0": 475.5,
+     "x1": 942.0,
+     "y1": 495.0
+    },
+    {
+     "text": "Skill Level 2o: Hollow Shell",
+     "x0": 280.5,
+     "y0": 550.5,
+     "x1": 549.0,
+     "y1": 580.5
+    },
+    {
+     "text": "evel 2o:Explosive Transmutation",
+     "x0": 228.0,
+     "y0": 639.0,
+     "x1": 549.0,
+     "y1": 661.5
+    },
+    {
+     "text": "Skill Level 20: Animus Splinters",
+     "x0": 244.5,
+     "y0": 718.5,
+     "x1": 550.5,
+     "y1": 744.0
+    },
+    {
+     "text": "RQuickNavigate",
+     "x0": 1087.5,
+     "y0": 1041.0,
+     "x1": 1236.0,
+     "y1": 1063.5
+    },
+    {
+     "text": "Oclose",
+     "x0": 1000.5,
+     "y0": 1044.0,
+     "x1": 1072.5,
+     "y1": 1063.5
+    },
+    {
+     "text": "?select",
+     "x0": 742.5,
+     "y0": 1047.0,
+     "x1": 820.5,
+     "y1": 1071.0
+    },
+    {
+     "text": "InspectRunes",
+     "x0": 861.0,
+     "y0": 1047.0,
+     "x1": 978.0,
+     "y1": 1066.5
+    }
+   ],
+   "maybe": true,
+   "rows": [
+    {
+     "name": "Rain of Blades",
+     "count": 1,
+     "price": "Rain of Blades",
+     "level": 20,
+     "key": "rainofblades"
+    },
+    {
+     "name": "Wardbound Minions",
+     "count": 1,
+     "price": "Wardbound Minions",
+     "level": 20,
+     "key": "wardboundminions"
+    },
+    {
+     "name": "Voltaic Barrier",
+     "count": 1,
+     "price": "Voltaic Barrier",
+     "level": 20,
+     "key": "voltaicbarrier"
+    },
+    {
+     "name": "Hollow Shell",
+     "count": 1,
+     "price": "Hollow Shell",
+     "level": 20,
+     "key": "hollowshell"
+    },
+    {
+     "name": "Explosive Transmutation",
+     "count": 1,
+     "price": "Explosive Transmutation",
+     "level": 20,
+     "key": "explosivetransmutation"
+    },
+    {
+     "name": "Animus Splinters",
+     "count": 1,
+     "price": "Animus Splinters",
+     "level": 20,
+     "key": "animussplinters"
+    }
+   ],
+   "steps": [
+    {
+     "look": {
+      "rainofblades": [
+       1.0,
+       false,
+       ""
+      ],
+      "explosivetransmutation": [
+       18.69,
+       false,
+       ""
+      ],
+      "*": [
+       null,
+       false,
+       "…"
+      ]
+     },
+     "priced": true,
+     "texts": [
+      "1 ex",
+      "…",
+      "…",
+      "…",
+      "19 ex",
+      "…"
+     ],
+     "boxes": [
+      [
+       0.2556,
+       0.2432,
+       0.2828,
+       0.2692
+      ],
+      [
+       0.2746,
+       0.321,
+       0.2844,
+       0.347
+      ],
+      [
+       0.2746,
+       0.396,
+       0.2844,
+       0.422
+      ],
+      [
+       0.2761,
+       0.4696,
+       0.2859,
+       0.4956
+      ],
+      [
+       0.2529,
+       0.5515,
+       0.2859,
+       0.5775
+      ],
+      [
+       0.2769,
+       0.6251,
+       0.2867,
+       0.6511
+      ]
+     ]
+    },
+    {
+     "look": {
+      "rainofblades": [
+       1.0,
+       false,
+       ""
+      ],
+      "leylines": [
+       3.5,
+       true,
+       ""
+      ],
+      "*": [
+       null,
+       false,
+       "khóa 20:39"
+      ]
+     },
+     "priced": true,
+     "texts": [
+      "1 ex",
+      "khóa 20:39",
+      "khóa 20:39",
+      "khóa 20:39",
+      "khóa 20:39",
+      "khóa 20:39"
+     ],
+     "boxes": [
+      [
+       0.2556,
+       0.2432,
+       0.2828,
+       0.2692
+      ],
+      [
+       0.2224,
+       0.321,
+       0.2844,
+       0.347
+      ],
+      [
+       0.2224,
+       0.396,
+       0.2844,
+       0.422
+      ],
+      [
+       0.2239,
+       0.4696,
+       0.2859,
+       0.4956
+      ],
+      [
+       0.2239,
+       0.5515,
+       0.2859,
+       0.5775
+      ],
+      [
+       0.2247,
+       0.6251,
+       0.2867,
+       0.6511
+      ]
+     ]
+    },
+    {
+     "look": {
+      "explosivetransmutation": [
+       18.69,
+       false,
+       ""
+      ],
+      "voltaicbarrier": [
+       3.0,
+       false,
+       ""
+      ],
+      "animusexchange": [
+       400.0,
+       true,
+       ""
+      ],
+      "skyfall": [
+       null,
+       false,
+       "0 tin"
+      ],
+      "*": [
+       1.0,
+       false,
+       ""
+      ]
+     },
+     "priced": true,
+     "texts": [
+      "1 ex",
+      "1 ex",
+      "3 ex",
+      "1 ex",
+      "★ 19 ex",
+      "1 ex"
+     ],
+     "boxes": [
+      [
+       0.2556,
+       0.2432,
+       0.2828,
+       0.2692
+      ],
+      [
+       0.2572,
+       0.321,
+       0.2844,
+       0.347
+      ],
+      [
+       0.2572,
+       0.396,
+       0.2844,
+       0.422
+      ],
+      [
+       0.2587,
+       0.4696,
+       0.2859,
+       0.4956
+      ],
+      [
+       0.2413,
+       0.5515,
+       0.2859,
+       0.5775
+      ],
+      [
+       0.2595,
+       0.6251,
+       0.2867,
+       0.6511
+      ]
+     ]
+    }
+   ],
+   "texts": [
+    "1 ex",
+    "1 ex",
+    "3 ex",
+    "1 ex",
+    "★ 19 ex",
+    "1 ex"
+   ],
+   "boxes": [
+    [
+     0.2556,
+     0.2432,
+     0.2828,
+     0.2692
+    ],
+    [
+     0.2572,
+     0.321,
+     0.2844,
+     0.347
+    ],
+    [
+     0.2572,
+     0.396,
+     0.2844,
+     0.422
+    ],
+    [
+     0.2587,
+     0.4696,
+     0.2859,
+     0.4956
+    ],
+    [
+     0.2413,
+     0.5515,
+     0.2859,
+     0.5775
+    ],
+    [
+     0.2595,
+     0.6251,
+     0.2867,
+     0.6511
+    ]
+   ],
+   "area": [
+    67,
+    201,
+    588,
+    1026
+   ]
+  },
+  {
+   "name": "board_mixed",
+   "width": 1920,
+   "height": 1080,
+   "lines": [
+    {
+     "text": "Runeshape Combinations",
+     "x0": 146.0,
+     "y0": 237.0,
+     "x1": 454.0,
+     "y1": 262.0
+    },
+    {
+     "text": "Skill Level 2O: Leylines",
+     "x0": 238.0,
+     "y0": 316.0,
+     "x1": 550.0,
+     "y1": 342.0
+    },
+    {
+     "text": "Skil1 Leve| 19 Animus Exchange",
+     "x0": 160.0,
+     "y0": 396.0,
+     "x1": 550.0,
+     "y1": 422.0
+    },
+    {
+     "text": "2x Divine Orb",
+     "x0": 381.0,
+     "y0": 476.0,
+     "x1": 550.0,
+     "y1": 502.0
+    },
+    {
+     "text": "1x Thaumaturgic Flux (Level 18)",
+     "x0": 147.0,
+     "y0": 556.0,
+     "x1": 550.0,
+     "y1": 582.0
+    },
+    {
+     "text": "Skill Level 20: Not A Real Skill",
+     "x0": 134.0,
+     "y0": 636.0,
+     "x1": 550.0,
+     "y1": 662.0
+    }
+   ],
+   "maybe": true,
+   "rows": [
+    {
+     "name": "Leylines",
+     "count": 1,
+     "price": "Leylines",
+     "level": 20,
+     "key": "leylines"
+    },
+    {
+     "name": "Animus Exchange",
+     "count": 1,
+     "price": "Animus Exchange",
+     "level": 19,
+     "key": "animusexchange"
+    },
+    {
+     "name": "Divine Orb",
+     "count": 2,
+     "price": "Divine Orb",
+     "level": 0,
+     "key": ""
+    },
+    {
+     "name": "Thaumaturgic Flux (Level 18)",
+     "count": 1,
+     "price": "Thaumaturgic Flux (Level 18)",
+     "level": 0,
+     "key": ""
+    }
+   ],
+   "steps": [
+    {
+     "look": {
+      "rainofblades": [
+       1.0,
+       false,
+       ""
+      ],
+      "explosivetransmutation": [
+       18.69,
+       false,
+       ""
+      ],
+      "*": [
+       null,
+       false,
+       "…"
+      ]
+     },
+     "priced": true,
+     "texts": [
+      "…",
+      "…",
+      "2 div",
+      "0.94 ex ?"
+     ],
+     "boxes": [
+      [
+       0.2767,
+       0.2519,
+       0.2865,
+       0.2779
+      ],
+      [
+       0.2767,
+       0.326,
+       0.2865,
+       0.352
+      ],
+      [
+       0.2535,
+       0.4001,
+       0.2865,
+       0.4261
+      ],
+      [
+       0.2303,
+       0.4741,
+       0.2865,
+       0.5001
+      ]
+     ]
+    },
+    {
+     "look": {
+      "rainofblades": [
+       1.0,
+       false,
+       ""
+      ],
+      "leylines": [
+       3.5,
+       true,
+       ""
+      ],
+      "*": [
+       null,
+       false,
+       "khóa 20:39"
+      ]
+     },
+     "priced": true,
+     "texts": [
+      "3.5 ex ?",
+      "khóa 20:39",
+      "2 div",
+      "0.94 ex ?"
+     ],
+     "boxes": [
+      [
+       0.2361,
+       0.2519,
+       0.2865,
+       0.2779
+      ],
+      [
+       0.2245,
+       0.326,
+       0.2865,
+       0.352
+      ],
+      [
+       0.2535,
+       0.4001,
+       0.2865,
+       0.4261
+      ],
+      [
+       0.2303,
+       0.4741,
+       0.2865,
+       0.5001
+      ]
+     ]
+    },
+    {
+     "look": {
+      "explosivetransmutation": [
+       18.69,
+       false,
+       ""
+      ],
+      "voltaicbarrier": [
+       3.0,
+       false,
+       ""
+      ],
+      "animusexchange": [
+       400.0,
+       true,
+       ""
+      ],
+      "skyfall": [
+       null,
+       false,
+       "0 tin"
+      ],
+      "*": [
+       1.0,
+       false,
+       ""
+      ]
+     },
+     "priced": true,
+     "texts": [
+      "1 ex",
+      "1.1 div ?",
+      "★ 2 div",
+      "0.94 ex ?"
+     ],
+     "boxes": [
+      [
+       0.2593,
+       0.2519,
+       0.2865,
+       0.2779
+      ],
+      [
+       0.2303,
+       0.326,
+       0.2865,
+       0.352
+      ],
+      [
+       0.2419,
+       0.4001,
+       0.2865,
+       0.4261
+      ],
+      [
+       0.2303,
+       0.4741,
+       0.2865,
+       0.5001
+      ]
+     ]
+    }
+   ],
+   "texts": [
+    "1 ex",
+    "1.1 div ?",
+    "★ 2 div",
+    "0.94 ex ?"
+   ],
+   "boxes": [
+    [
+     0.2593,
+     0.2519,
+     0.2865,
+     0.2779
+    ],
+    [
+     0.2303,
+     0.326,
+     0.2865,
+     0.352
+    ],
+    [
+     0.2419,
+     0.4001,
+     0.2865,
+     0.4261
+    ],
+    [
+     0.2303,
+     0.4741,
+     0.2865,
+     0.5001
+    ]
+   ],
+   "area": [
+    30,
+    211,
+    588,
+    1026
+   ]
+  },
+  {
+   "name": "skills_no_label",
+   "width": 1920,
+   "height": 1080,
+   "lines": [
+    {
+     "text": "Skill Level 20: Skyfall",
+     "x0": 251.0,
+     "y0": 340.0,
+     "x1": 550.0,
+     "y1": 366.0
+    },
+    {
+     "text": "SkillLevel20:Refutation",
+     "x0": 251.0,
+     "y0": 420.0,
+     "x1": 550.0,
+     "y1": 446.0
+    },
+    {
+     "text": "Skill Level 20: Hollow Shell",
+     "x0": 186.0,
+     "y0": 500.0,
+     "x1": 550.0,
+     "y1": 526.0
+    }
+   ],
+   "maybe": true,
+   "rows": [
+    {
+     "name": "Skyfall",
+     "count": 1,
+     "price": null,
+     "level": 20,
+     "key": "skyfall"
+    },
+    {
+     "name": "Refutation",
+     "count": 1,
+     "price": "Refutation",
+     "level": 20,
+     "key": "refutation"
+    },
+    {
+     "name": "Hollow Shell",
+     "count": 1,
+     "price": "Hollow Shell",
+     "level": 20,
+     "key": "hollowshell"
+    }
+   ],
+   "steps": [
+    {
+     "look": {
+      "rainofblades": [
+       1.0,
+       false,
+       ""
+      ],
+      "explosivetransmutation": [
+       18.69,
+       false,
+       ""
+      ],
+      "*": [
+       null,
+       false,
+       "…"
+      ]
+     },
+     "priced": true,
+     "texts": [
+      "…",
+      "…",
+      "…"
+     ],
+     "boxes": [
+      [
+       0.2767,
+       0.2741,
+       0.2865,
+       0.3001
+      ],
+      [
+       0.2767,
+       0.3482,
+       0.2865,
+       0.3742
+      ],
+      [
+       0.2767,
+       0.4223,
+       0.2865,
+       0.4483
+      ]
+     ]
+    },
+    {
+     "look": {
+      "rainofblades": [
+       1.0,
+       false,
+       ""
+      ],
+      "leylines": [
+       3.5,
+       true,
+       ""
+      ],
+      "*": [
+       null,
+       false,
+       "khóa 20:39"
+      ]
+     },
+     "priced": true,
+     "texts": [
+      "khóa 20:39",
+      "khóa 20:39",
+      "khóa 20:39"
+     ],
+     "boxes": [
+      [
+       0.2245,
+       0.2741,
+       0.2865,
+       0.3001
+      ],
+      [
+       0.2245,
+       0.3482,
+       0.2865,
+       0.3742
+      ],
+      [
+       0.2245,
+       0.4223,
+       0.2865,
+       0.4483
+      ]
+     ]
+    },
+    {
+     "look": {
+      "explosivetransmutation": [
+       18.69,
+       false,
+       ""
+      ],
+      "voltaicbarrier": [
+       3.0,
+       false,
+       ""
+      ],
+      "animusexchange": [
+       400.0,
+       true,
+       ""
+      ],
+      "skyfall": [
+       null,
+       false,
+       "0 tin"
+      ],
+      "*": [
+       1.0,
+       false,
+       ""
+      ]
+     },
+     "priced": true,
+     "texts": [
+      "0 tin",
+      "★ 1 ex",
+      "1 ex"
+     ],
+     "boxes": [
+      [
+       0.2535,
+       0.2741,
+       0.2865,
+       0.3001
+      ],
+      [
+       0.2477,
+       0.3482,
+       0.2865,
+       0.3742
+      ],
+      [
+       0.2593,
+       0.4223,
+       0.2865,
+       0.4483
+      ]
+     ]
+    }
+   ],
+   "texts": [
+    "0 tin",
+    "★ 1 ex",
+    "1 ex"
+   ],
+   "boxes": [
+    [
+     0.2535,
+     0.2741,
+     0.2865,
+     0.3001
+    ],
+    [
+     0.2477,
+     0.3482,
+     0.2865,
+     0.3742
+    ],
+    [
+     0.2593,
+     0.4223,
+     0.2865,
+     0.4483
+    ]
+   ],
+   "area": [
+    70,
+    236,
+    588,
+    1026
+   ]
+  },
+  {
+   "name": "gem_tooltip_skills",
+   "width": 1920,
+   "height": 1080,
+   "lines": [
+    {
+     "text": "Runeshape Combinations",
+     "x0": 806.0,
+     "y0": 237.0,
+     "x1": 1114.0,
+     "y1": 267.0
+    },
+    {
+     "text": "Skill Level 20: Rain of Blades",
+     "x0": 750.0,
+     "y0": 280.0,
+     "x1": 1170.0,
+     "y1": 310.0
+    },
+    {
+     "text": "Skill Level 20: Explosive Transmutation",
+     "x0": 687.0,
+     "y0": 316.0,
+     "x1": 1233.0,
+     "y1": 346.0
+    }
+   ],
+   "maybe": true,
+   "rows": [],
+   "steps": [
+    {
+     "look": {
+      "rainofblades": [
+       1.0,
+       false,
+       ""
+      ],
+      "explosivetransmutation": [
+       18.69,
+       false,
+       ""
+      ],
+      "*": [
+       null,
+       false,
+       "…"
+      ]
+     },
+     "priced": false,
+     "texts": [],
+     "boxes": []
+    },
+    {
+     "look": {
+      "rainofblades": [
+       1.0,
+       false,
+       ""
+      ],
+      "leylines": [
+       3.5,
+       true,
+       ""
+      ],
+      "*": [
+       null,
+       false,
+       "khóa 20:39"
+      ]
+     },
+     "priced": false,
+     "texts": [],
+     "boxes": []
+    },
+    {
+     "look": {
+      "explosivetransmutation": [
+       18.69,
+       false,
+       ""
+      ],
+      "voltaicbarrier": [
+       3.0,
+       false,
+       ""
+      ],
+      "animusexchange": [
+       400.0,
+       true,
+       ""
+      ],
+      "skyfall": [
+       null,
+       false,
+       "0 tin"
+      ],
+      "*": [
+       1.0,
+       false,
+       ""
+      ]
+     },
+     "priced": false,
+     "texts": [],
+     "boxes": []
+    }
+   ],
+   "texts": [],
+   "boxes": [],
+   "area": null
+  },
+  {
    "name": "board_no_label",
    "width": 1920,
    "height": 1080,
@@ -40471,22 +42078,198 @@
     {
      "name": "Greater Ward Rune",
      "count": 1,
-     "price": "Greater Ward Rune"
+     "price": "Greater Ward Rune",
+     "level": 0,
+     "key": ""
     },
     {
      "name": "Orb of Annulment",
      "count": 3,
-     "price": "Orb of Annulment"
+     "price": "Orb of Annulment",
+     "level": 0,
+     "key": ""
     },
     {
      "name": "Divine Orb",
      "count": 1,
-     "price": "Divine Orb"
+     "price": "Divine Orb",
+     "level": 0,
+     "key": ""
     },
     {
      "name": "Greater Charging Rune",
      "count": 1,
-     "price": "Greater Charging Rune"
+     "price": "Greater Charging Rune",
+     "level": 0,
+     "key": ""
+    }
+   ],
+   "steps": [
+    {
+     "look": {
+      "rainofblades": [
+       1.0,
+       false,
+       ""
+      ],
+      "explosivetransmutation": [
+       18.69,
+       false,
+       ""
+      ],
+      "*": [
+       null,
+       false,
+       "…"
+      ]
+     },
+     "priced": true,
+     "texts": [
+      "4.9 ex",
+      "0.82 div",
+      "★ 1 div",
+      "3.1 ex ?"
+     ],
+     "boxes": [
+      [
+       0.2477,
+       0.2741,
+       0.2865,
+       0.3001
+      ],
+      [
+       0.2361,
+       0.3482,
+       0.2865,
+       0.3742
+      ],
+      [
+       0.2419,
+       0.4223,
+       0.2865,
+       0.4483
+      ],
+      [
+       0.2361,
+       0.4964,
+       0.2865,
+       0.5224
+      ]
+     ]
+    },
+    {
+     "look": {
+      "rainofblades": [
+       1.0,
+       false,
+       ""
+      ],
+      "leylines": [
+       3.5,
+       true,
+       ""
+      ],
+      "*": [
+       null,
+       false,
+       "khóa 20:39"
+      ]
+     },
+     "priced": true,
+     "texts": [
+      "4.9 ex",
+      "0.82 div",
+      "★ 1 div",
+      "3.1 ex ?"
+     ],
+     "boxes": [
+      [
+       0.2477,
+       0.2741,
+       0.2865,
+       0.3001
+      ],
+      [
+       0.2361,
+       0.3482,
+       0.2865,
+       0.3742
+      ],
+      [
+       0.2419,
+       0.4223,
+       0.2865,
+       0.4483
+      ],
+      [
+       0.2361,
+       0.4964,
+       0.2865,
+       0.5224
+      ]
+     ]
+    },
+    {
+     "look": {
+      "explosivetransmutation": [
+       18.69,
+       false,
+       ""
+      ],
+      "voltaicbarrier": [
+       3.0,
+       false,
+       ""
+      ],
+      "animusexchange": [
+       400.0,
+       true,
+       ""
+      ],
+      "skyfall": [
+       null,
+       false,
+       "0 tin"
+      ],
+      "*": [
+       1.0,
+       false,
+       ""
+      ]
+     },
+     "priced": true,
+     "texts": [
+      "4.9 ex",
+      "0.82 div",
+      "★ 1 div",
+      "3.1 ex ?"
+     ],
+     "boxes": [
+      [
+       0.2477,
+       0.2741,
+       0.2865,
+       0.3001
+      ],
+      [
+       0.2361,
+       0.3482,
+       0.2865,
+       0.3742
+      ],
+      [
+       0.2419,
+       0.4223,
+       0.2865,
+       0.4483
+      ],
+      [
+       0.2361,
+       0.4964,
+       0.2865,
+       0.5224
+      ]
+     ]
     }
    ],
    "texts": [
@@ -40553,7 +42336,114 @@
     {
      "name": "Exalted Orb",
      "count": 10,
-     "price": "Exalted Orb"
+     "price": "Exalted Orb",
+     "level": 0,
+     "key": ""
+    }
+   ],
+   "steps": [
+    {
+     "look": {
+      "rainofblades": [
+       1.0,
+       false,
+       ""
+      ],
+      "explosivetransmutation": [
+       18.69,
+       false,
+       ""
+      ],
+      "*": [
+       null,
+       false,
+       "…"
+      ]
+     },
+     "priced": true,
+     "texts": [
+      "10 ex"
+     ],
+     "boxes": [
+      [
+       0.2535,
+       0.2519,
+       0.2865,
+       0.2779
+      ]
+     ]
+    },
+    {
+     "look": {
+      "rainofblades": [
+       1.0,
+       false,
+       ""
+      ],
+      "leylines": [
+       3.5,
+       true,
+       ""
+      ],
+      "*": [
+       null,
+       false,
+       "khóa 20:39"
+      ]
+     },
+     "priced": true,
+     "texts": [
+      "10 ex"
+     ],
+     "boxes": [
+      [
+       0.2535,
+       0.2519,
+       0.2865,
+       0.2779
+      ]
+     ]
+    },
+    {
+     "look": {
+      "explosivetransmutation": [
+       18.69,
+       false,
+       ""
+      ],
+      "voltaicbarrier": [
+       3.0,
+       false,
+       ""
+      ],
+      "animusexchange": [
+       400.0,
+       true,
+       ""
+      ],
+      "skyfall": [
+       null,
+       false,
+       "0 tin"
+      ],
+      "*": [
+       1.0,
+       false,
+       ""
+      ]
+     },
+     "priced": true,
+     "texts": [
+      "10 ex"
+     ],
+     "boxes": [
+      [
+       0.2535,
+       0.2519,
+       0.2865,
+       0.2779
+      ]
+     ]
     }
    ],
    "texts": [
@@ -40596,6 +42486,84 @@
    ],
    "maybe": false,
    "rows": [],
+   "steps": [
+    {
+     "look": {
+      "rainofblades": [
+       1.0,
+       false,
+       ""
+      ],
+      "explosivetransmutation": [
+       18.69,
+       false,
+       ""
+      ],
+      "*": [
+       null,
+       false,
+       "…"
+      ]
+     },
+     "priced": false,
+     "texts": [],
+     "boxes": []
+    },
+    {
+     "look": {
+      "rainofblades": [
+       1.0,
+       false,
+       ""
+      ],
+      "leylines": [
+       3.5,
+       true,
+       ""
+      ],
+      "*": [
+       null,
+       false,
+       "khóa 20:39"
+      ]
+     },
+     "priced": false,
+     "texts": [],
+     "boxes": []
+    },
+    {
+     "look": {
+      "explosivetransmutation": [
+       18.69,
+       false,
+       ""
+      ],
+      "voltaicbarrier": [
+       3.0,
+       false,
+       ""
+      ],
+      "animusexchange": [
+       400.0,
+       true,
+       ""
+      ],
+      "skyfall": [
+       null,
+       false,
+       "0 tin"
+      ],
+      "*": [
+       1.0,
+       false,
+       ""
+      ]
+     },
+     "priced": false,
+     "texts": [],
+     "boxes": []
+    }
+   ],
    "texts": [],
    "boxes": [],
    "area": null
@@ -40636,6 +42604,84 @@
    ],
    "maybe": false,
    "rows": [],
+   "steps": [
+    {
+     "look": {
+      "rainofblades": [
+       1.0,
+       false,
+       ""
+      ],
+      "explosivetransmutation": [
+       18.69,
+       false,
+       ""
+      ],
+      "*": [
+       null,
+       false,
+       "…"
+      ]
+     },
+     "priced": false,
+     "texts": [],
+     "boxes": []
+    },
+    {
+     "look": {
+      "rainofblades": [
+       1.0,
+       false,
+       ""
+      ],
+      "leylines": [
+       3.5,
+       true,
+       ""
+      ],
+      "*": [
+       null,
+       false,
+       "khóa 20:39"
+      ]
+     },
+     "priced": false,
+     "texts": [],
+     "boxes": []
+    },
+    {
+     "look": {
+      "explosivetransmutation": [
+       18.69,
+       false,
+       ""
+      ],
+      "voltaicbarrier": [
+       3.0,
+       false,
+       ""
+      ],
+      "animusexchange": [
+       400.0,
+       true,
+       ""
+      ],
+      "skyfall": [
+       null,
+       false,
+       "0 tin"
+      ],
+      "*": [
+       1.0,
+       false,
+       ""
+      ]
+     },
+     "priced": false,
+     "texts": [],
+     "boxes": []
+    }
+   ],
    "texts": [],
    "boxes": [],
    "area": null
@@ -40718,6 +42764,84 @@
    ],
    "maybe": false,
    "rows": [],
+   "steps": [
+    {
+     "look": {
+      "rainofblades": [
+       1.0,
+       false,
+       ""
+      ],
+      "explosivetransmutation": [
+       18.69,
+       false,
+       ""
+      ],
+      "*": [
+       null,
+       false,
+       "…"
+      ]
+     },
+     "priced": false,
+     "texts": [],
+     "boxes": []
+    },
+    {
+     "look": {
+      "rainofblades": [
+       1.0,
+       false,
+       ""
+      ],
+      "leylines": [
+       3.5,
+       true,
+       ""
+      ],
+      "*": [
+       null,
+       false,
+       "khóa 20:39"
+      ]
+     },
+     "priced": false,
+     "texts": [],
+     "boxes": []
+    },
+    {
+     "look": {
+      "explosivetransmutation": [
+       18.69,
+       false,
+       ""
+      ],
+      "voltaicbarrier": [
+       3.0,
+       false,
+       ""
+      ],
+      "animusexchange": [
+       400.0,
+       true,
+       ""
+      ],
+      "skyfall": [
+       null,
+       false,
+       "0 tin"
+      ],
+      "*": [
+       1.0,
+       false,
+       ""
+      ]
+     },
+     "priced": false,
+     "texts": [],
+     "boxes": []
+    }
+   ],
    "texts": [],
    "boxes": [],
    "area": null

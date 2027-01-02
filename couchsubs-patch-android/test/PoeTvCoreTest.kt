@@ -442,8 +442,23 @@ class PoeTvCoreTest {
                 val r = er.getJSONObject(j)
                 assertEquals("$name $j", r.getString("name"), rows[j].name)
                 assertEquals("$name $j", r.getInt("count"), rows[j].count)
-                assertEquals("$name $j", str(r, "price"), rows[j].entry?.name)
+                assertEquals("$name $j", r.getInt("level"), rows[j].level)
+                assertEquals("$name $j", r.getString("key"), rows[j].key)
             }
+            // giá skill ở vài thời điểm (đang tra, hết lượt, tra xong); bước cuối là lúc tính các giá trị bên dưới
+            val steps = c.getJSONArray("steps")
+            for (k in 0 until steps.length()) {
+                val st = steps.getJSONObject(k)
+                val look = st.getJSONObject("look")
+                Board.fill(rows, { key, _ ->
+                    val a = look.getJSONArray(if (look.has(key)) key else "*")
+                    Skills.Look(if (a.isNull(0)) null else a.getDouble(0), a.getBoolean(1), a.getString(2))
+                }, ninjaTable)
+                assertEquals("$name step $k", st.getBoolean("priced"), Board.priced(rows))
+                val t = st.getJSONArray("texts")
+                assertEquals("$name step $k", (0 until t.length()).map { if (t.isNull(it)) null else t.getString(it) }, Board.texts(rows, ninjaTable))
+            }
+            for (j in rows.indices) assertEquals("$name $j", str(er.getJSONObject(j), "price"), rows[j].entry?.name)
             val texts = Board.texts(rows, ninjaTable)
             val et = c.getJSONArray("texts")
             assertEquals("$name texts", (0 until et.length()).map { if (et.isNull(it)) null else et.getString(it) }, texts)
@@ -459,6 +474,52 @@ class PoeTvCoreTest {
                 assertFalse(name, Board.same(rows, rows.drop(1), H))
             }
         }
+    }
+
+    /** Tra giá skill ở bảng Runeshape: bộ lọc như bản Python; nhớ giá, hết lượt, lỗi mạng, chưa ai bán, đóng bảng giữa chừng. */
+    @Test fun skillPrices() {
+        assertTrue(fixture.getJSONObject("skill_query").similar(Query.skill("Rain of Blades", 20)))
+        var now = 1798885728.0
+        var calls = 0
+        var answer: () -> Trade.Result = { throw Trade.Cancelled() }
+        fun sold(total: Int, vararg p: Pair<Double, String>) =
+            { Trade.Result(total, "L", p.map { PriceBox.Listing(it.first, it.second) }, "u") }
+        val s = Skills({ k -> if (k == "rainofblades") "Rain of Blades" else null }, { q, alive ->
+            calls++
+            assertEquals("Rain of Blades", q.getJSONObject("query").getString("type"))
+            assertTrue(alive())
+            answer()
+        }, { now })
+        val rates = mapOf("exalted" to 1.0, "chaos" to 18.0, "divine" to 330.0)
+        fun look() = s.look("rainofblades", 20)
+        fun load() = s.load("rainofblades", 20, rates) { true }
+        assertEquals("", s.look("khongphaigem", 20).note)
+        assertEquals(Board.WAIT, look().note)
+        load()                                          // đóng bảng lúc đang chờ: vẫn là chưa tra
+        assertEquals(Board.WAIT, look().note)
+        answer = { throw Trade.RateLimited(120.0) }
+        load()
+        assertEquals("khóa ${Trade.openAt(120.0, now)}", look().note)
+        now += 121
+        assertEquals(Board.WAIT, look().note)
+        answer = { throw RuntimeException("403") }
+        load()
+        assertEquals("lỗi trade", look().note)
+        now += 61
+        answer = sold(3, 1.0 to "regal", 1.0 to "chaos", 2.0 to "exalted", 4.0 to "exalted")
+        load()
+        assertEquals(4.0, look().ex!!, 1e-9)            // trung vị của 2, 4, 18 ex; regal chưa biết tỉ giá thì bỏ
+        assertTrue(look().low)
+        assertEquals("", look().note)
+        assertEquals(Board.WAIT, s.look("rainofblades", 19).note)
+        now += Skills.TTL + 1
+        assertEquals(Board.WAIT, look().note)
+        answer = sold(0)
+        load()
+        assertEquals("0 tin", look().note)
+        now += Skills.TTL_NONE + 1
+        assertEquals(Board.WAIT, look().note)
+        assertEquals(5, calls)
     }
 
     /**

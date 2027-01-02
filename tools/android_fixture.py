@@ -431,10 +431,19 @@ def _row(text, y, x1=550.0, h=26.0):
     return ocr.Line(text=text, x0=x1 - 13.0 * len(text), y0=float(y), x1=x1, y1=float(y) + h, conf=0.95)
 
 
-# bảng "Runeshape Combinations": 2 ảnh TV thật (chỉ lưu dòng OCR; tham số 6, 7) và các ca dựng sẵn
+# bảng "Runeshape Combinations": 3 ảnh TV thật (chỉ lưu dòng OCR; tham số 6, 7, 8) và các ca dựng sẵn.
+# board_skill: ảnh 02/01/2027, mọi dòng đều là "Skill Level 20: …" (OCR ra cả "2o", "20o", "evel 2o:") → app không nhận bảng
 _gem = dict((n, t) for n, _, t in SYNTH)["poe2_remnants_of_kalguur"]
 BOARDS = [("board_5", sample_lines("board_5", _sys.argv[6] if len(_sys.argv) > 6 else None)),
           ("board_7", sample_lines("board_7", _sys.argv[7] if len(_sys.argv) > 7 else None)),
+          ("board_skill", sample_lines("board_skill", _sys.argv[8] if len(_sys.argv) > 8 else None)),
+          ("board_mixed", (1920, 1080, [_T("Runeshape Combinations", 237, cx=300, h=25), _row("Skill Level 2O: Leylines", 316),
+                                        _row("Skil1 Leve| 19 Animus Exchange", 396), _row("2x Divine Orb", 476),
+                                        _row("1x Thaumaturgic Flux (Level 18)", 556), _row("Skill Level 20: Not A Real Skill", 636)])),
+          ("skills_no_label", (1920, 1080, [_row("Skill Level 20: Skyfall", 340), _row("SkillLevel20:Refutation", 420),
+                                            _row("Skill Level 20: Hollow Shell", 500)])),
+          ("gem_tooltip_skills", (1920, 1080, [_T("Runeshape Combinations", 237), _T("Skill Level 20: Rain of Blades", 280),
+                                               _T("Skill Level 20: Explosive Transmutation", 316)])),
           ("board_no_label", (1920, 1080, [_row("1x Greater Ward Rune", 340), _row("3x Orb of Annulment", 420),
                                            _row("1x Divine Orb", 500), _row("Greater Charging Rune", 580)])),
           ("board_one_row", (1920, 1080, [_T("Runeshape Combinations", 237, cx=300, h=25), _row("10x Exalted Orb", 316)])),
@@ -443,16 +452,27 @@ BOARDS = [("board_5", sample_lines("board_5", _sys.argv[6] if len(_sys.argv) > 6
                                           enumerate([(1, "CHAOS ORB"), (15, "DIVINE ORB"), (1, "EXALTED ORB"), (2, "DIVINE ORB")])])),
           ("gem_tooltip", _gem)]
 board_cases = []
+# giá skill ở 3 thời điểm: mới tra được vài skill, trang trade hết lượt, tra xong (chữ cái của tên → giá ex, ít người bán, chữ)
+LOOKS = [{"rainofblades": [1.0, False, ""], "explosivetransmutation": [18.69, False, ""], "*": [None, False, board.WAIT]},
+         {"rainofblades": [1.0, False, ""], "leylines": [3.5, True, ""], "*": [None, False, "khóa 20:39"]},
+         {"explosivetransmutation": [18.69, False, ""], "voltaicbarrier": [3.0, False, ""], "animusexchange": [400.0, True, ""],
+          "skyfall": [None, False, "0 tin"], "*": [1.0, False, ""]}]
 for name, (W, H, lines) in BOARDS:
     rows = board.find(lines, W, TB)
+    steps = []
+    for lk in LOOKS:
+        board.fill(rows, lambda key, level: lk.get(key, lk["*"]), TB)
+        t = board.texts(rows, TB)
+        steps.append({"look": lk, "priced": board.priced(rows), "texts": t, "boxes": board.place(rows, t, W, H) if rows else []})
     txt = board.texts(rows, TB)
     board_cases.append({"name": name, "width": W, "height": H,
                         "lines": [{"text": l.text, "x0": l.x0, "y0": l.y0, "x1": l.x1, "y1": l.y1} for l in lines],
                         "maybe": board.maybe(lines),
-                        "rows": [{"name": r.name, "count": r.count, "price": r.entry.name if r.entry else None} for r in rows],
-                        "texts": txt, "boxes": board.place(rows, txt, W, H) if rows else [],
+                        "rows": [{"name": r.name, "count": r.count, "price": r.entry.name if r.entry else None,
+                                  "level": r.level, "key": r.key} for r in rows],
+                        "steps": steps, "texts": txt, "boxes": board.place(rows, txt, W, H) if rows else [],
                         "area": list(board.area(rows, lines, W, H)) if rows else None})
-assert [len(c["rows"]) for c in board_cases] == [5, 6, 4, 1, 0, 0, 0], [(c["name"], len(c["rows"])) for c in board_cases]
+assert [len(c["rows"]) for c in board_cases] == [5, 6, 6, 4, 3, 0, 4, 1, 0, 0, 0], [(c["name"], len(c["rows"])) for c in board_cases]
 
 # đếm lỗ rune: hình dựng bằng số nguyên (hai bản vẽ y hệt): nền tối lốm đốm, khung viền sáng quanh món, mỗi lỗ là vòng sáng
 # quanh lòng tối; kèm hình gây nhầm (lỗ của đồ đang mặc không có khung, lỗ đã gắn rune, khung không có lỗ)
@@ -490,8 +510,8 @@ assert [c["expect"] for c in socket_cases] == [3, 2, 1, 3, 4, 2, 1, 3, 3, 3, Non
 json.dump({"cases": cases, "parse_cases": parse_cases, "mods": checks, "names": names, "price_cases": price_cases,
            "ninja": {"responses": NINJA, "finds": ninja_finds, "uniques": UNIQUES, "unique_finds": unique_finds,
                      "rates": TB.rates()},
-           "socket_cases": socket_cases,
+           "skill_query": query.skill("Rain of Blades", 20), "socket_cases": socket_cases,
            "limit_cases": limit_cases, "lock_lines": lock_lines, "board_cases": board_cases}, open(sys.argv[1], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("ok", [ (c["name"], c.get("expect", {}).get("title")) for c in cases])
 for f in ninja_finds + unique_finds + lock_lines: print(f)
-for c in board_cases: print(c["name"], list(zip([r["name"] for r in c["rows"]], c["texts"])))
+for c in board_cases: print(c["name"], [r["name"] for r in c["rows"]], [s["texts"] for s in c["steps"]])

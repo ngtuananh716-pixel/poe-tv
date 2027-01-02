@@ -55,7 +55,9 @@ CHƠI
   có thể thấp hơn thật, tự sửa ở phần chọn dòng. Đồ magic/rare chưa lọc theo số lỗ.
 - PoE2, cửa sổ Ritual (Favours): đưa con trỏ vào món là lên giá như trong túi đồ.
 - PoE2, bảng "Runeshape Combinations": giá hiện ngay trên tên từng dòng, sao là dòng đắt nhất, dấu "?" là món ít
-  giao dịch nên giá dễ sai.
+  giao dịch nên giá dễ sai. Dòng "Skill Level 20: ..."
+  không có giá ở poe.ninja nên app tự tra trang trade từng skill: hiện "…" rồi ra giá dần, nhớ 3 giờ; hết lượt tra thì
+  ghi giờ mở lại ("khóa 20:39").
   Mặc định tra league Softcore mới nhất (PoE1 realm Sony; PoE2 dùng chung trade), chỉ tính hàng mua ngay.
   PoE2 đang thử nghiệm: dữ liệu và cách đọc tooltip chưa kiểm bằng ảnh PoE2 thật.
 - Ảnh và kết quả 30 lần tra gần nhất nằm ở <thư mục cài>\poe_tv\logs (để báo lỗi khi tra sai).
